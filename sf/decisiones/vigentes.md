@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 29 | 2026-11-30 | [El documento no lleva «Para pensar» ni texto de relleno](029-2026-11-30-el-documento-no-lleva-para-pensar-ni-texto-de-relleno.md) |
 | 28 | 2026-11-30 | [El cuadrado relleno no repite el programa completo](028-2026-11-30-el-cuadrado-relleno-no-repite-el-programa-completo.md) |
 | 27 | 2026-11-30 | [El cuadrado relleno lleva un solo diagrama de flujo](027-2026-11-30-el-cuadrado-relleno-lleva-un-solo-diagrama-de-flujo.md) |
 | 26 | 2026-11-30 | [Los bloques de código se pueden plegar](026-2026-11-30-los-bloques-de-codigo-se-pueden-plegar.md) |

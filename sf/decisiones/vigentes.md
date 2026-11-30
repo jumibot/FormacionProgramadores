@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 31 | 2026-11-30 | [El documento no avisa de errores de sangría](031-2026-11-30-el-documento-no-avisa-de-errores-de-sangria.md) |
 | 30 | 2026-11-30 | [Todas las figuras tienen la misma estructura, con el depurador al final](030-2026-11-30-todas-las-figuras-tienen-la-misma-estructura-con-el-depurador-al-final.md) |
 | 29 | 2026-11-30 | [El documento no lleva «Para pensar» ni texto de relleno](029-2026-11-30-el-documento-no-lleva-para-pensar-ni-texto-de-relleno.md) |
 | 28 | 2026-11-30 | [El cuadrado relleno no repite el programa completo](028-2026-11-30-el-cuadrado-relleno-no-repite-el-programa-completo.md) |

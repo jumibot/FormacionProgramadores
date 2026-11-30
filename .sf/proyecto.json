@@ -1,0 +1,13 @@
+{
+  "sf": "2.0.7",
+  "proyecto": "Formación de Programadores",
+  "descripcion": "Materiales y ejercicios para formar a programadores",
+  "color": "blue",
+  "metodologia": false,
+  "idioma": "es",
+  "commits": "libre",
+  "remoto": "origin",
+  "rama_main": "main",
+  "manifiesto": null,
+  "coautor": null
+}

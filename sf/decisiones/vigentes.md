@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 5 | 2026-11-30 | [Los nombres tienen lógica para el alumnado y la explicación va antes del código](005-2026-11-30-los-nombres-tienen-logica-para-el-alumnado-y-la-explicacion-va-antes-del-codigo.md) |
 | 4 | 2026-11-30 | [Cada posición de la figura ocupa dos caracteres](004-2026-11-30-cada-posicion-de-la-figura-ocupa-dos-caracteres.md) |
 | 3 | 2026-11-30 | [Las fórmulas de las figuras se simplifican con la simetría](003-2026-11-30-las-formulas-de-las-figuras-se-simplifican-con-la-simetria.md) |
 | 2 | 2026-11-30 | [La condición de cada figura usa al menos dos funciones que cambian con la figura](002-2026-11-30-la-condicion-de-cada-figura-usa-al-menos-dos-funciones-que-cambian-con-la-figura.md) |

@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 15 | 2026-11-30 | [El documento tiene una sección por cada figura](015-2026-11-30-el-documento-tiene-una-seccion-por-cada-figura.md) |
 | 14 | 2026-11-30 | [El cuadrado relleno se dibuja solo con los dos bucles, sin if](014-2026-11-30-el-cuadrado-relleno-se-dibuja-solo-con-los-dos-bucles-sin-if.md) |
 | 13 | 2026-11-30 | [La estrategia no se explica: se ve caso a caso, empezando por el cuadrado](013-2026-11-30-la-estrategia-no-se-explica-se-ve-caso-a-caso-empezando-por-el-cuadrado.md) |
 | 12 | 2026-11-30 | [El documento se escribe para quien empieza a programar y explica todo lo necesario para seguirlo](012-2026-11-30-el-documento-se-escribe-para-quien-empieza-a-programar-y-explica-todo-lo-necesario-para-seguirlo.md) |

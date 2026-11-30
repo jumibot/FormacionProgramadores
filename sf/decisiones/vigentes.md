@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 23 | 2026-11-30 | [El documento no lleva índice de secciones](023-2026-11-30-el-documento-no-lleva-indice-de-secciones.md) |
 | 22 | 2026-11-30 | [El documento de bucles son lecciones de algorítmica, no de Python](022-2026-11-30-el-documento-de-bucles-son-lecciones-de-algoritmica-no-de-python.md) |
 | 21 | 2026-11-30 | [El alumnado lleva dos meses programando: no se explica lo básico](021-2026-11-30-el-alumnado-lleva-dos-meses-programando-no-se-explica-lo-basico.md) |
 | 20 | 2026-11-30 | [Las explicaciones van en dos columnas, con las reglas de desplazamiento de la SF](020-2026-11-30-las-explicaciones-van-en-dos-columnas-con-las-reglas-de-desplazamiento-de-la-sf.md) |

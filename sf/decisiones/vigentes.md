@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 27 | 2026-11-30 | [El cuadrado relleno lleva un solo diagrama de flujo](027-2026-11-30-el-cuadrado-relleno-lleva-un-solo-diagrama-de-flujo.md) |
 | 26 | 2026-11-30 | [Los bloques de código se pueden plegar](026-2026-11-30-los-bloques-de-codigo-se-pueden-plegar.md) |
 | 25 | 2026-11-30 | [Todas las figuras tienen depurador](025-2026-11-30-todas-las-figuras-tienen-depurador.md) |
 | 24 | 2026-11-30 | [Los cuadros de código llevan borde](024-2026-11-30-los-cuadros-de-codigo-llevan-borde.md) |

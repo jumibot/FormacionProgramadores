@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 12 | 2026-11-30 | [El documento se escribe para quien empieza a programar y explica todo lo necesario para seguirlo](012-2026-11-30-el-documento-se-escribe-para-quien-empieza-a-programar-y-explica-todo-lo-necesario-para-seguirlo.md) |
 | 11 | 2026-11-30 | [Cada bucle se diagrama con su condición al principio](011-2026-11-30-cada-bucle-se-diagrama-con-su-condicion-al-principio.md) |
 | 10 | 2026-11-30 | [Los diagramas no usan carpetas, y las funciones tienen su propia figura agregadora](010-2026-11-30-los-diagramas-no-usan-carpetas-y-las-funciones-tienen-su-propia-figura-agregadora.md) |
 | 9 | 2026-11-30 | [Los isósceles van solo hacia arriba y hacia abajo, y los rectángulos en las cuatro posiciones](009-2026-11-30-los-isosceles-van-solo-hacia-arriba-y-hacia-abajo-y-los-rectangulos-en-las-cuatro-posiciones.md) |

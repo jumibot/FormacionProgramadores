@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 10 | 2026-11-30 | [Los diagramas no usan carpetas, y las funciones tienen su propia figura agregadora](010-2026-11-30-los-diagramas-no-usan-carpetas-y-las-funciones-tienen-su-propia-figura-agregadora.md) |
 | 9 | 2026-11-30 | [Los isósceles van solo hacia arriba y hacia abajo, y los rectángulos en las cuatro posiciones](009-2026-11-30-los-isosceles-van-solo-hacia-arriba-y-hacia-abajo-y-los-rectangulos-en-las-cuatro-posiciones.md) |
 | 8 | 2026-11-30 | [El HTML se envía por email al alumnado, funciona sin conexión y es autocontenido](008-2026-11-30-el-html-se-envia-por-email-al-alumnado-funciona-sin-conexion-y-es-autocontenido.md) |
 | 7 | 2026-11-30 | [Primero se entiende la idea, con explicación y diagrama interactivo, y después va el código](007-2026-11-30-primero-se-entiende-la-idea-con-explicacion-y-diagrama-interactivo-y-despues-va-el-codigo.md) |

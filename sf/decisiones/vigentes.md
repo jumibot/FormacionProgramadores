@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 19 | 2026-11-30 | [El documento no lleva el bloque «Cómo leer este documento»](019-2026-11-30-el-documento-no-lleva-el-bloque-como-leer-este-documento.md) |
 | 18 | 2026-11-30 | [El documento empieza con un solo recuadro, sin el de primera entrega](018-2026-11-30-el-documento-empieza-con-un-solo-recuadro-sin-el-de-primera-entrega.md) |
 | 17 | 2026-11-30 | [Los fragmentos cortos de código van integrados en la explicación](017-2026-11-30-los-fragmentos-cortos-de-codigo-van-integrados-en-la-explicacion.md) |
 | 16 | 2026-11-30 | [La cuadrícula interactiva va con el código al lado y se recorre como en un depurador](016-2026-11-30-la-cuadricula-interactiva-va-con-el-codigo-al-lado-y-se-recorre-como-en-un-depurador.md) |

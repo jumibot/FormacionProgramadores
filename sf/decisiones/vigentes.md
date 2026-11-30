@@ -4,4 +4,5 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 2 | 2026-11-30 | [La condición de cada figura usa al menos dos funciones que cambian con la figura](002-2026-11-30-la-condicion-de-cada-figura-usa-al-menos-dos-funciones-que-cambian-con-la-figura.md) |
 | 1 | 2026-11-30 | [Todas las figuras se dibujan con dos bucles anidados y un if](001-2026-11-30-todas-las-figuras-se-dibujan-con-dos-bucles-anidados-y-un-if.md) |

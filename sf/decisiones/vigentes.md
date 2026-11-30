@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 33 | 2026-11-30 | [Las funciones no se explican con esquemas de máquinas](033-2026-11-30-las-funciones-no-se-explican-con-esquemas-de-maquinas.md) |
 | 32 | 2026-11-30 | [Los diagramas se explican en dos columnas](032-2026-11-30-los-diagramas-se-explican-en-dos-columnas.md) |
 | 31 | 2026-11-30 | [El documento no avisa de errores de sangría](031-2026-11-30-el-documento-no-avisa-de-errores-de-sangria.md) |
 | 30 | 2026-11-30 | [Todas las figuras tienen la misma estructura, con el depurador al final](030-2026-11-30-todas-las-figuras-tienen-la-misma-estructura-con-el-depurador-al-final.md) |

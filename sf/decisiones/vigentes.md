@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 16 | 2026-11-30 | [La cuadrícula interactiva va con el código al lado y se recorre como en un depurador](016-2026-11-30-la-cuadricula-interactiva-va-con-el-codigo-al-lado-y-se-recorre-como-en-un-depurador.md) |
 | 15 | 2026-11-30 | [El documento tiene una sección por cada figura](015-2026-11-30-el-documento-tiene-una-seccion-por-cada-figura.md) |
 | 14 | 2026-11-30 | [El cuadrado relleno se dibuja solo con los dos bucles, sin if](014-2026-11-30-el-cuadrado-relleno-se-dibuja-solo-con-los-dos-bucles-sin-if.md) |
 | 13 | 2026-11-30 | [La estrategia no se explica: se ve caso a caso, empezando por el cuadrado](013-2026-11-30-la-estrategia-no-se-explica-se-ve-caso-a-caso-empezando-por-el-cuadrado.md) |

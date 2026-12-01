@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 46 | 2026-12-01 | [Los cambios concretos se hacen sin tocar nada más](046-2026-12-01-los-cambios-concretos-se-hacen-sin-tocar-nada-mas.md) |
 | 45 | 2026-12-01 | [El documento se titula «Bucles anidados en Python»](045-2026-12-01-el-documento-se-titula-bucles-anidados-en-python.md) |
 | 44 | 2026-12-01 | [El documento dice sus objetivos](044-2026-12-01-el-documento-dice-sus-objetivos.md) |
 | 43 | 2026-12-01 | [Los resultados llevan un porqué breve](043-2026-12-01-los-resultados-llevan-un-porque-breve.md) |

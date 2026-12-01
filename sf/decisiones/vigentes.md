@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 87 | 2026-12-01 | [La tarjeta de las figuras 11 a 14 nombra la división entera y la suma](087-2026-12-01-la-tarjeta-de-las-figuras-11-a-14-nombra-la-division-entera-y-la-suma.md) |
 | 86 | 2026-12-01 | [El if de la figura 16 se queda con una sola función](086-2026-12-01-el-if-de-la-figura-16-se-queda-con-una-sola-funcion.md) |
 | 85 | 2026-12-01 | [Los ocho razonamientos que solo tienen texto llevan un gráfico](085-2026-12-01-los-ocho-razonamientos-que-solo-tienen-texto-llevan-un-grafico.md) |
 | 84 | 2026-12-01 | [La figura 17 no explica en qué cuadrado está cada posición](084-2026-12-01-la-figura-17-no-explica-en-que-cuadrado-esta-cada-posicion.md) |

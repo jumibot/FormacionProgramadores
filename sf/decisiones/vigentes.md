@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 64 | 2026-12-01 | [El repositorio se organiza por lecciones](064-2026-12-01-el-repositorio-se-organiza-por-lecciones.md) |
 | 63 | 2026-12-01 | [El código no se copia: se remite al repositorio](063-2026-12-01-el-codigo-no-se-copia-se-remite-al-repositorio.md) |
 | 62 | 2026-12-01 | [Los cuadros de código llevan una línea en blanco arriba y otra abajo](062-2026-12-01-los-cuadros-de-codigo-llevan-una-linea-en-blanco-arriba-y-otra-abajo.md) |
 | 61 | 2026-12-01 | [El código lleva algún comentario para crear hábitos de buenas prácticas](061-2026-12-01-el-codigo-lleva-algun-comentario-para-crear-habitos-de-buenas-practicas.md) |

@@ -7,3 +7,5 @@ En el documento de bucles no se muestra el programa completo. En su lugar hay un
 **Interpretación de Claude, sin confirmar:** aplicarlo a las 17 figuras, también al cuadrado relleno, porque una nota con un enlace no repite el código (decisión 028).
 
 **Propuesta de Claude, sin confirmar:** guardar un archivo por figura en `bucles-python/`, con nombres como `02_cuadrado_hueco.py`, y enlazar a la rama `main` del repositorio público. Los bucles van dentro de `main()`. El depurador sigue enseñando el código sin `main()`. Los enlaces funcionarán cuando los archivos se publiquen en `main`, con el OK del propietario. El documento sigue funcionando sin conexión, salvo esos enlaces.
+
+**Cambio posterior:** desde el 2026-12-01, los programas pasan de `bucles-python/` a `lecciones/01-bucles-anidados/`, porque el propietario pidió ordenar el repositorio para muchas lecciones. La ruta nueva es propuesta de Claude, sin confirmar.

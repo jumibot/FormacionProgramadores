@@ -9,3 +9,5 @@ En el documento de bucles, cada figura tiene como mínimo una introducción, con
 **Cambio posterior:** el cuadrado hueco no usa la simetría (decisión 037), así que ya no se razona ahí antes del diagrama.
 
 **Cambio posterior:** «El programa completo» pasa a ser una nota con un enlace al repositorio, también en el cuadrado relleno (decisión 038).
+
+**Cambio posterior:** en los diagramas, cada función es una sola caja y no se muestra su condición (decisión 039).

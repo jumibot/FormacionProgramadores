@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 60 | 2026-12-01 | [El texto que acompaña a una figura o a un código va en su columna de explicación](060-2026-12-01-el-texto-que-acompana-a-una-figura-o-a-un-codigo-va-en-su-columna-de-explicacion.md) |
 | 59 | 2026-12-01 | [Los nombres de las funciones se escriben con paréntesis](059-2026-12-01-los-nombres-de-las-funciones-se-escriben-con-parentesis.md) |
 | 58 | 2026-12-01 | [El documento dice que el algoritmo mantiene su estructura y se va ampliando](058-2026-12-01-el-documento-dice-que-el-algoritmo-mantiene-su-estructura-y-se-va-ampliando.md) |
 | 57 | 2026-12-01 | [Botones flotantes para ir arriba y a una sección](057-2026-12-01-botones-flotantes-para-ir-arriba-y-a-una-seccion.md) |

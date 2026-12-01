@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 104 | 2026-12-01 | [La experiencia del documento de bucles se entrega también como documento de la SF](104-2026-12-01-la-experiencia-del-documento-de-bucles-se-entrega-tambien-como-documento-de-la-sf.md) |
 | 103 | 2026-12-01 | [El material se llama tutoriales y se separa por lenguaje, con su propia numeración](103-2026-12-01-el-material-se-llama-tutoriales-y-se-separa-por-lenguaje-con-su-propia-numeracion.md) |
 | 102 | 2026-12-01 | [En la lección de los sprites se corrigen los textos y también los diagramas](102-2026-12-01-en-la-leccion-de-los-sprites-se-corrigen-los-textos-y-tambien-los-diagramas.md) |
 | 101 | 2026-12-01 | [Claude ejecuta MouseTest una vez, con el riesgo explicado](101-2026-12-01-claude-ejecuta-mousetest-una-vez-con-el-riesgo-explicado.md) |

@@ -9,3 +9,5 @@ En la figura 11 del documento de bucles, la explicación de qué es la simetría
 **Sin decidir:** si la figura 15 lleva otra subsección para la simetría horizontal. Se le ha preguntado al propietario.
 
 **Cambio posterior:** el 2026-12-01, sobre el cálculo del eje en la figura 11, el propietario pidió en la página: «Subseccion para como se cáclula la columna del eje». El cálculo pasa a su propia subsección, «Cómo se calcula la columna del eje», entre «La simetría vertical» y el razonamiento.
+
+**Cambio posterior:** el 2026-12-01, sobre la figura 11, el propietario pidió en la página: «y añade una subseccion de como se calcula la distancia al eje». La subsección «Cómo se calcula la distancia al eje» va después de la del cálculo de la columna del eje y antes del razonamiento. Saldrá con el cambio de algoritmo a la distancia (el lugar, el título y el momento son propuesta de Claude).

@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 93 | 2026-12-01 | [La cuadrícula del depurador conserva su límite de la mitad del ancho](093-2026-12-01-la-cuadricula-del-depurador-conserva-su-limite-de-la-mitad-del-ancho.md) |
 | 92 | 2026-12-01 | [El botón «Guardar» se queda en el documento de bucles hasta que se cambie la herramienta](092-2026-12-01-el-boton-guardar-se-queda-en-el-documento-de-bucles-hasta-que-se-cambie-la-herramienta.md) |
 | 91 | 2026-12-01 | [Se quita el espacio fijo debajo de las explicaciones para centrarlas con su figura](091-2026-12-01-se-quita-el-espacio-fijo-debajo-de-las-explicaciones-para-centrarlas-con-su-figura.md) |
 | 90 | 2026-12-01 | [Al elegir Python o C++ cambia el código, pero no la algorítmica ni las explicaciones](090-2026-12-01-al-elegir-python-o-c-cambia-el-codigo-pero-no-la-algoritmica-ni-las-explicaciones.md) |

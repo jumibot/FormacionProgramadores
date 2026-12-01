@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 43 | 2026-12-01 | [Los resultados llevan un porqué breve](043-2026-12-01-los-resultados-llevan-un-porque-breve.md) |
 | 42 | 2026-12-01 | [La portada lleva la firma «by Jumi»](042-2026-12-01-la-portada-lleva-la-firma-by-jumi.md) |
 | 41 | 2026-12-01 | [La portada no lleva la línea decorativa](041-2026-12-01-la-portada-no-lleva-la-linea-decorativa.md) |
 | 40 | 2026-12-01 | [Los dibujos llevan cabeceras de fila y columna y van explicados en dos columnas](040-2026-12-01-los-dibujos-llevan-cabeceras-de-fila-y-columna-y-van-explicados-en-dos-columnas.md) |

@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 77 | 2026-12-01 | [El repositorio SpriteAnimation se conserva, pero no se actualizará más](077-2026-12-01-el-repositorio-spriteanimation-se-conserva-pero-no-se-actualizara-mas.md) |
 | 76 | 2026-12-01 | [El repositorio de GitHub se llama TutorialesProgramacion](076-2026-12-01-el-repositorio-de-github-se-llama-tutorialesdeprogramacion.md) |
 | 75 | 2026-12-01 | [Los colores de las cabeceras dependen del modo de la página](075-2026-12-01-los-colores-de-las-cabeceras-dependen-del-modo-de-la-pagina.md) |
 | 74 | 2026-12-01 | [Los diagramas del documento no se pueden configurar](074-2026-12-01-los-diagramas-del-documento-no-se-pueden-configurar.md) |

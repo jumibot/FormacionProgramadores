@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 50 | 2026-12-01 | [Las segundas columnas empiezan alineadas](050-2026-12-01-las-segundas-columnas-empiezan-alineadas.md) |
 | 49 | 2026-12-01 | [El documento explica la progresión de dificultad](049-2026-12-01-el-documento-explica-la-progresion-de-dificultad.md) |
 | 48 | 2026-12-01 | [El enlace al programa va al final de cada figura](048-2026-12-01-el-enlace-al-programa-va-al-final-de-cada-figura.md) |
 | 47 | 2026-12-01 | [En el cuadrado relleno, los dos bucles van antes del diagrama de flujo](047-2026-12-01-en-el-cuadrado-relleno-los-dos-bucles-van-antes-del-diagrama-de-flujo.md) |

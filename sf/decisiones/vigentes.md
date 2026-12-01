@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 74 | 2026-12-01 | [Los diagramas del documento no se pueden configurar](074-2026-12-01-los-diagramas-del-documento-no-se-pueden-configurar.md) |
 | 73 | 2026-12-01 | [Las figuras con simetría deciden con la distancia al eje](073-2026-12-01-las-figuras-con-simetria-deciden-con-la-distancia-al-eje.md) |
 | 72 | 2026-12-01 | [La simetría vertical tiene su propia subsección antes del razonamiento](072-2026-12-01-la-simetria-vertical-tiene-su-propia-subseccion-antes-del-razonamiento.md) |
 | 71 | 2026-12-01 | [El documento no se puede anotar ni editar](071-2026-12-01-el-documento-no-se-puede-anotar-ni-editar.md) |

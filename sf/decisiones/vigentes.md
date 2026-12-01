@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 85 | 2026-12-01 | [Los ocho razonamientos que solo tienen texto llevan un gráfico](085-2026-12-01-los-ocho-razonamientos-que-solo-tienen-texto-llevan-un-grafico.md) |
 | 84 | 2026-12-01 | [La figura 17 no explica en qué cuadrado está cada posición](084-2026-12-01-la-figura-17-no-explica-en-que-cuadrado-esta-cada-posicion.md) |
 | 83 | 2026-12-01 | [Los diagramas de flujo repetidos se quitan y queda una frase con un enlace](083-2026-12-01-los-diagramas-de-flujo-repetidos-se-quitan-y-queda-una-frase-con-un-enlace.md) |
 | 82 | 2026-12-01 | [El código que ya está en otra figura no se repite: va una frase con un enlace](082-2026-12-01-el-codigo-que-ya-esta-en-otra-figura-no-se-repite-va-una-frase-con-un-enlace.md) |

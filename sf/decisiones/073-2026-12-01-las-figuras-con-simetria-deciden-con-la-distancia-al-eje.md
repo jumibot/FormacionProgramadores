@@ -1,0 +1,9 @@
+# Las figuras con simetría deciden con la distancia al eje
+
+En las figuras 11 a 17 del documento de bucles, el algoritmo decide si escribe un asterisco o un espacio según la distancia al eje de simetría. Se deja de usar la posición reflejada y `reflejar()`.
+
+**Porqué:** lo pidió el propietario el 2026-12-01 con un comentario en la página, sobre «Para qué sirve» de la figura 11: «los algoritmos quiere que se basen para decidir si * o espacio en la distancia al eje de simetría. El concepto de distancia simplifica la comprensión bastante. Revisalo.»
+
+**Cómo se aplica (propuesta de Claude, sin confirmar):** `distancia_al_eje(posicion, eje)` sustituye a `reflejar()` en los programas, los depuradores, los diagramas y las explicaciones. El eje se calcula en el programa con `(total - 1) // 2`. Las fórmulas de las figuras 11 a 16 dan el mismo dibujo que las anteriores con tamaños de 3 a 7. Las figuras 1 a 10 no cambian.
+
+**Sin decidir:** la condición de la figura 17. La provisional, `distancia % 2 == eje % 2`, da el mismo dibujo que la anterior con los tamaños impares de 5 a 15. La alternativa, `distancia % 2 == 1`, es más sencilla, pero de los tamaños probados, de 5 a 15, solo lo da con 7, 11 y 15. Con tamaños pares no hay fila ni columna central, así que dejan de servir. Se le ha preguntado al propietario.

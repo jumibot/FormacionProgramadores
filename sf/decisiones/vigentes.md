@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 82 | 2026-12-01 | [El código que ya está en otra figura no se repite: va una frase con un enlace](082-2026-12-01-el-codigo-que-ya-esta-en-otra-figura-no-se-repite-va-una-frase-con-un-enlace.md) |
 | 81 | 2026-12-01 | [Las cuadrículas de 9 filas o más se ven un poco más pequeñas](081-2026-12-01-las-cuadriculas-de-9-filas-o-mas-se-ven-un-poco-mas-pequenas.md) |
 | 80 | 2026-12-01 | [Las decisiones pueden seguir publicadas en GitHub; el catálogo de temas no se publica](080-2026-12-01-las-decisiones-y-el-catalogo-de-temas-no-se-publican-en-github.md) |
 | 79 | 2026-12-01 | [El documento de bucles no enlaza a Google Fonts si la letra no cambia](079-2026-12-01-el-documento-de-bucles-no-enlaza-a-google-fonts-si-la-letra-no-cambia.md) |

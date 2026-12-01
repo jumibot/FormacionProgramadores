@@ -1,0 +1,3 @@
+# En la lección de los sprites se corrigen los textos y también los diagramas
+
+El propietario eligió la opción C. Se corrigen los dos datos equivocados (son 14 archivos, no 13, y quien amplía los fotogramas es Model, no SpriteSheet), las frases que aún hablan del repositorio original como si fuera este y los 28 errores de los diagramas que ya tenía el original. Al corregir los diagramas, cambia su aspecto, y el propietario los revisará. Claude hace solo los cambios necesarios, sin rediseñar los diagramas, y prepara el antes y el después de cada uno. El código Java no cambia y el repositorio original tampoco.

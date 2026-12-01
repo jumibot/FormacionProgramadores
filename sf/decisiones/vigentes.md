@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 83 | 2026-12-01 | [Los diagramas de flujo repetidos se quitan y queda una frase con un enlace](083-2026-12-01-los-diagramas-de-flujo-repetidos-se-quitan-y-queda-una-frase-con-un-enlace.md) |
 | 82 | 2026-12-01 | [El código que ya está en otra figura no se repite: va una frase con un enlace](082-2026-12-01-el-codigo-que-ya-esta-en-otra-figura-no-se-repite-va-una-frase-con-un-enlace.md) |
 | 81 | 2026-12-01 | [Las cuadrículas de 9 filas o más se ven un poco más pequeñas](081-2026-12-01-las-cuadriculas-de-9-filas-o-mas-se-ven-un-poco-mas-pequenas.md) |
 | 80 | 2026-12-01 | [Las decisiones pueden seguir publicadas en GitHub; el catálogo de temas no se publica](080-2026-12-01-las-decisiones-y-el-catalogo-de-temas-no-se-publican-en-github.md) |

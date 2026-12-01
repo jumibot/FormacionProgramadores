@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 37 | 2026-12-01 | [El cuadrado hueco no usa la simetría](037-2026-12-01-el-cuadrado-hueco-no-usa-la-simetria.md) |
 | 36 | 2026-12-01 | [Cada figura tiene introducción, razonamiento algorítmico, diagrama de flujo y depurador](036-2026-12-01-cada-figura-tiene-introduccion-razonamiento-algoritmico-diagrama-de-flujo-y-depurador.md) |
 | 35 | 2026-12-01 | [Cada diagrama de flujo explicado tiene su propia subsección](035-2026-12-01-cada-diagrama-de-flujo-explicado-tiene-su-propia-subseccion.md) |
 | 34 | 2026-11-30 | [Cada función tiene su propia subsección](034-2026-11-30-cada-funcion-tiene-su-propia-subseccion.md) |

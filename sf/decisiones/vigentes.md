@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 45 | 2026-12-01 | [El documento se titula «Bucles anidados en Python»](045-2026-12-01-el-documento-se-titula-bucles-anidados-en-python.md) |
 | 44 | 2026-12-01 | [El documento dice sus objetivos](044-2026-12-01-el-documento-dice-sus-objetivos.md) |
 | 43 | 2026-12-01 | [Los resultados llevan un porqué breve](043-2026-12-01-los-resultados-llevan-un-porque-breve.md) |
 | 42 | 2026-12-01 | [La portada lleva la firma «by Jumi»](042-2026-12-01-la-portada-lleva-la-firma-by-jumi.md) |

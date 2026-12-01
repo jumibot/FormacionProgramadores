@@ -1,0 +1,3 @@
+# La lección de los sprites sigue en Java y Claude puede ejecutar sus pruebas sin ventana
+
+El propietario preguntó: «Java? creo que dije c++ o tambien java?». Claude le explicó que Python y C++ son para el documento de bucles (tarea 5), y que SpriteAnimation (tarea 4) ya estaba en Java. Respondió: «ahhh si puedes ejecutar Java». Claude entiende que los sprites se quedan en Java y que puede ejecutar las tres pruebas sin ventana que le había recomendado (opción A): PresenterTest, SpriteSheetTest y ModelTest. Es una interpretación de Claude y se le ha dicho al propietario. No incluye MouseTest, que mueve el ratón y hace clic, ni abrir la demo, que queda para la prueba del propietario.

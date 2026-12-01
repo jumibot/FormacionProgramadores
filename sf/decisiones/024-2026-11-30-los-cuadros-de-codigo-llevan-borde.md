@@ -5,3 +5,5 @@ En el documento de bucles llevan borde los cuadros de código del proyecto: el c
 **Porqué:** el propietario lo pidió el 2026-11-30 con un comentario en la página, sobre el código explicado de «Una fila con un bucle»: «pon los cuadros de código con bordes». Con los bordes ya puestos en los cuadros del proyecto, y pendiente de decidir qué hacer con los recuadros de la SF, dijo: «los marcos del codigo ya están bien».
 
 **Cambio posterior:** los programas completos ya no se muestran en el documento (decisión 038).
+
+**Cambio posterior:** los dibujos de las figuras ya no van en un recuadro de la SF, sino en un componente propio con borde (decisión 040).

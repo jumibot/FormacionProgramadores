@@ -7,3 +7,5 @@ En la figura 11 del documento de bucles, la explicación de qué es la simetría
 **Cómo se aplica (propuesta de Claude, sin confirmar):** la subsección se llama «La simetría vertical» y explica qué es, dónde está el eje, cómo se calcula y qué columnas forman pareja. El razonamiento empieza con en qué nos apoyamos y por qué, y sigue con cómo se usa. Es una excepción a la estructura común de las 17 figuras.
 
 **Sin decidir:** si la figura 15 lleva otra subsección para la simetría horizontal. Se le ha preguntado al propietario.
+
+**Cambio posterior:** el 2026-12-01, sobre el cálculo del eje en la figura 11, el propietario pidió en la página: «Subseccion para como se cáclula la columna del eje». El cálculo pasa a su propia subsección, «Cómo se calcula la columna del eje», entre «La simetría vertical» y el razonamiento.

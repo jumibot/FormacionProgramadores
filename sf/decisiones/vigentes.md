@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 97 | 2026-12-01 | [Claude propone los apuntes de diccionarios a partir de los de bucles](097-2026-12-01-claude-propone-los-apuntes-de-diccionarios-a-partir-de-los-de-bucles.md) |
 | 96 | 2026-12-01 | [El propietario autoriza a Claude a hacer también sus pasos de la tarea 1](096-2026-12-01-el-propietario-autoriza-a-claude-a-hacer-tambien-sus-pasos-de-la-tarea-1.md) |
 | 95 | 2026-12-01 | [El depurador en el móvil y el código que ya no se usa se quedan como están en la primera versión](095-2026-12-01-el-depurador-en-el-movil-y-el-codigo-que-ya-no-se-usa-se-quedan-como-estan-en-la-primera-version.md) |
 | 94 | 2026-12-01 | [La recopilación de la experiencia del documento de bucles va antes de cambiar el nombre de la carpeta](094-2026-12-01-la-recopilacion-de-la-experiencia-del-documento-de-bucles-va-antes-de-cambiar-el-nombre-de-la-carpeta.md) |

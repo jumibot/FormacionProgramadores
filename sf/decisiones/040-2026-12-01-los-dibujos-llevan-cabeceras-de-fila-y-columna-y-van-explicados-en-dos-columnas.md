@@ -7,3 +7,5 @@ En el documento de bucles, los dibujos de las figuras llevan cabeceras de fila y
 **Interpretación de Claude, sin confirmar:** «C1 C2» es un ejemplo del formato. Las filas son F0, F1… y las columnas C0, C1…, empezando en 0 para que coincidan con `fila` y `columna` en el código.
 
 **Propuesta de Claude, sin confirmar:** cada dibujo es una tabla accesible con aspecto de consola. Va en «Introducción» (decisión 036).
+
+**Cambio posterior:** el propietario vio el dibujo con las cabeceras C0 a C4 y dijo el 2026-12-01: «Bien pero más compactas las cabeceras para que la figura se parezca más a la que se verá en la consola...». Claude interpreta que las cabeceras empiezan en 0. Cada posición pasa a medir lo mismo que en la consola, dos caracteres de ancho por una línea de alto, y las cabeceras son más estrechas (propuesta de Claude, sin confirmar).

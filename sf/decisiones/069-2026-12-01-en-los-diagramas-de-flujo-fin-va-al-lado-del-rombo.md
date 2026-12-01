@@ -13,3 +13,5 @@ En los diagramas de flujo del documento de bucles, la caja «Fin» va al lado de
 **Cambio posterior:** el 2026-12-01, en el diagrama de la figura 11, el propietario pidió: «la caja 7 ponla a la derecha de su rombo» (comentario c92 de la página). La caja 7, `print()`, va a la derecha del rombo de las columnas, en su salida FALSO, y de ella baja una flecha a la caja 8. Se aplica de la 2 a la 17, que comparten la estructura (alcance propuesto por Claude), sin cambiar la letra ni el ancho del diagrama.
 
 **Cambio posterior:** el 2026-12-01, con una captura de la figura 2 en la que la caja 7 era estrecha, el propietario pidió en el chat: «hay espacio para una caja de tamaño estándar...» La caja 7 mide lo mismo que las demás (220×54) donde cabe, sin cambiar la letra. En el móvil no cabe sin bajar la letra de 8,1 a 6,8 px, y se queda la estrecha (propuesta de Claude, sin confirmar).
+
+**Cambio posterior:** el mismo día, con una captura del diagrama de la figura 2 en la 0.64 (con la caja 7 estrecha), el propietario dijo: «dejalo así». La caja 7 se queda estrecha, de 90×54, a todos los anchos. Se anula lo de la caja de tamaño estándar.

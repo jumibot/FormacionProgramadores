@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 51 | 2026-12-01 | [La explicación se centra en vertical si su figura es más alta](051-2026-12-01-la-explicacion-se-centra-en-vertical-si-su-figura-es-mas-alta.md) |
 | 50 | 2026-12-01 | [Las segundas columnas empiezan alineadas](050-2026-12-01-las-segundas-columnas-empiezan-alineadas.md) |
 | 49 | 2026-12-01 | [El documento explica la progresión de dificultad](049-2026-12-01-el-documento-explica-la-progresion-de-dificultad.md) |
 | 48 | 2026-12-01 | [El enlace al programa va al final de cada figura](048-2026-12-01-el-enlace-al-programa-va-al-final-de-cada-figura.md) |

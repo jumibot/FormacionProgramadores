@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 100 | 2026-12-01 | [Claude puede abrir la demo de los sprites y mover el ratón para probarla esta vez](100-2026-12-01-claude-puede-abrir-la-demo-de-los-sprites-y-mover-el-raton-para-probarla-esta-vez.md) |
 | 99 | 2026-12-01 | [La lección de los sprites sigue en Java y Claude puede ejecutar sus pruebas sin ventana](099-2026-12-01-la-leccion-de-los-sprites-sigue-en-java-y-claude-puede-ejecutar-sus-pruebas-sin-ventana.md) |
 | 98 | 2026-12-01 | [De SpriteAnimation se trae todo lo necesario para el tutorial, y Claude valora qué es](098-2026-12-01-de-spriteanimation-se-trae-todo-lo-necesario-para-el-tutorial-y-claude-valora-que-es.md) |
 | 97 | 2026-12-01 | [Claude propone los apuntes de diccionarios a partir de los de bucles](097-2026-12-01-claude-propone-los-apuntes-de-diccionarios-a-partir-de-los-de-bucles.md) |

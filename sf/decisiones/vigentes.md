@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 67 | 2026-12-01 | [Cada complejidad se explica bien la primera vez que aparece, con gráficos](067-2026-12-01-cada-complejidad-se-explica-bien-la-primera-vez-que-aparece-con-graficos.md) |
 | 66 | 2026-12-01 | [El código se ve siempre entero, sin desplazamiento](066-2026-12-01-el-codigo-se-ve-siempre-entero-sin-desplazamiento.md) |
 | 65 | 2026-12-01 | [Las introducciones destacan las características de cada figura](065-2026-12-01-las-introducciones-destacan-las-caracteristicas-de-cada-figura.md) |
 | 64 | 2026-12-01 | [El repositorio se organiza por lecciones](064-2026-12-01-el-repositorio-se-organiza-por-lecciones.md) |

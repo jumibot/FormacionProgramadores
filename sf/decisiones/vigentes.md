@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 68 | 2026-12-01 | [Los diagramas de flujo se quedan con su tamaño y su letra](068-2026-12-01-los-diagramas-de-flujo-se-quedan-con-su-tamano-y-su-letra.md) |
 | 67 | 2026-12-01 | [Cada complejidad se explica bien la primera vez que aparece, con gráficos](067-2026-12-01-cada-complejidad-se-explica-bien-la-primera-vez-que-aparece-con-graficos.md) |
 | 66 | 2026-12-01 | [El código se ve siempre entero, sin desplazamiento](066-2026-12-01-el-codigo-se-ve-siempre-entero-sin-desplazamiento.md) |
 | 65 | 2026-12-01 | [Las introducciones destacan las características de cada figura](065-2026-12-01-las-introducciones-destacan-las-caracteristicas-de-cada-figura.md) |

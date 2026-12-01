@@ -5,3 +5,5 @@ En el documento de bucles se quita el espacio fijo de 1rem que había debajo de 
 **Porqué:** en c44, el propietario pidió centrar la explicación cuando la figura es más alta. Ese espacio desviaba algunos bloques unos píxeles y, con la sangría de los textos con círculo, dos de ellos hasta unos 8 px. El 2026-12-01, Claude le recomendó quitarlo y le explicó que la página sería unos 1000 px más corta en ordenador. Él respondió: «ok a tu recomendacion».
 
 **Cómo se aplica (Claude):** antes de publicar, se comprueba que ningún bloque quede demasiado junto al siguiente.
+
+**Cambio posterior:** antes de publicarlo se vio que, sin ese espacio, la separación entre algunos bloques bajaba de unos 29 a 13 px. El mismo día, el propietario eligió la B1 («b1»): se quita el espacio y se dejan al menos 28,8 px entre dos bloques seguidos con explicación, solo en pantalla y desde 860 px de ancho. También separa algunos bloques que ya estaban a 13 px.

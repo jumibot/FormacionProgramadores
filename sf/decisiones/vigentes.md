@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 40 | 2026-12-01 | [Los dibujos llevan cabeceras de fila y columna y van explicados en dos columnas](040-2026-12-01-los-dibujos-llevan-cabeceras-de-fila-y-columna-y-van-explicados-en-dos-columnas.md) |
 | 39 | 2026-12-01 | [En el diagrama de flujo global, cada función es una sola caja](039-2026-12-01-en-el-diagrama-de-flujo-global-cada-funcion-es-una-sola-caja.md) |
 | 38 | 2026-12-01 | [El programa completo va en el repositorio, con un enlace en el documento](038-2026-12-01-el-programa-completo-va-en-el-repositorio-con-un-enlace-en-el-documento.md) |
 | 37 | 2026-12-01 | [El cuadrado hueco no usa la simetría](037-2026-12-01-el-cuadrado-hueco-no-usa-la-simetria.md) |

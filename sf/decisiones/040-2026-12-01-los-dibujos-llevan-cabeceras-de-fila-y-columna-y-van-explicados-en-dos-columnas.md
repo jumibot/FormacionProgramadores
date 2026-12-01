@@ -1,0 +1,9 @@
+# Los dibujos llevan cabeceras de fila y columna y van explicados en dos columnas
+
+En el documento de bucles, los dibujos de las figuras llevan cabeceras de fila y columna, del tipo C1, C2… Van como figuras explicadas, con la explicación a la izquierda y el dibujo a la derecha, como en el resto del documento.
+
+**Porqué:** lo pidió el propietario el 2026-12-01 con un comentario en la página, sobre el dibujo del cuadrado relleno: «los dibujos de las figuras con unas cabeceras de columna y fila que del tipo C1 C2, ... y que como estamos haciendo en el resto dl doc que sean figuras explicadas....»
+
+**Interpretación de Claude, sin confirmar:** «C1 C2» es un ejemplo del formato. Las filas son F0, F1… y las columnas C0, C1…, empezando en 0 para que coincidan con `fila` y `columna` en el código.
+
+**Propuesta de Claude, sin confirmar:** cada dibujo es una tabla accesible con aspecto de consola. Va en «Introducción» (decisión 036).

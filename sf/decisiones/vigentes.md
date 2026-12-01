@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 71 | 2026-12-01 | [El documento no se puede anotar ni editar](071-2026-12-01-el-documento-no-se-puede-anotar-ni-editar.md) |
 | 70 | 2026-12-01 | [Las referencias son siempre números en círculos, como en el código](070-2026-12-01-las-referencias-son-siempre-numeros-en-circulos-como-en-el-codigo.md) |
 | 69 | 2026-12-01 | [En los diagramas de flujo, Fin va al lado del rombo](069-2026-12-01-en-los-diagramas-de-flujo-fin-va-al-lado-del-rombo.md) |
 | 68 | 2026-12-01 | [Los diagramas de flujo se quedan con su tamaño y su letra](068-2026-12-01-los-diagramas-de-flujo-se-quedan-con-su-tamano-y-su-letra.md) |

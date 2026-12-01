@@ -17,3 +17,5 @@ En el documento de bucles, las referencias entre una explicación y su diagrama,
 **Confirmado:** con la captura de las dos opciones, el propietario dijo en el chat: «me gusta más la opción con lo bullets más pequeños». Es la de 16,8 px, publicada en el borrador 0.65.
 
 **Cambio posterior:** el 2026-12-01, el propietario pidió en el chat: «usa también bullets de colores en  el código». En los bloques de código explicado, cada número lleva el mismo color que en los gráficos (1 azul, 2 marrón, 3 violeta y 4 rosa), tanto en la línea como en su explicación. Los tamaños no cambian, y los círculos de los diagramas de flujo se quedan como están. Aplicarlo así es propuesta de Claude.
+
+**Cambio posterior:** el 2026-12-01, con una captura del razonamiento de la figura 10, el propietario pidió en el chat: «ya que estás sangra los textos con bullets porfa». En los párrafos que empiezan con un círculo numerado, todas las líneas empiezan bajo el texto, y el círculo queda solo a la izquierda. No cambian los textos, los colores ni los tamaños. Aplicarlo también a las explicaciones de los diagramas es propuesta de Claude; los diagramas no cambian.

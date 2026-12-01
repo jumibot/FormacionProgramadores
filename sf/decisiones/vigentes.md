@@ -4,7 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
-| 80 | 2026-12-01 | [Las decisiones y el catálogo de temas no se publican en GitHub](080-2026-12-01-las-decisiones-y-el-catalogo-de-temas-no-se-publican-en-github.md) |
+| 80 | 2026-12-01 | [Las decisiones pueden seguir publicadas en GitHub; el catálogo de temas no se publica](080-2026-12-01-las-decisiones-y-el-catalogo-de-temas-no-se-publican-en-github.md) |
 | 79 | 2026-12-01 | [El documento de bucles no enlaza a Google Fonts si la letra no cambia](079-2026-12-01-el-documento-de-bucles-no-enlaza-a-google-fonts-si-la-letra-no-cambia.md) |
 | 78 | 2026-12-01 | [El documento de bucles conserva su estilo actual](078-2026-12-01-el-documento-de-bucles-conserva-su-estilo-actual.md) |
 | 77 | 2026-12-01 | [El repositorio SpriteAnimation se conserva, pero no se actualizará más](077-2026-12-01-el-repositorio-spriteanimation-se-conserva-pero-no-se-actualizara-mas.md) |

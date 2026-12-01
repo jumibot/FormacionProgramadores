@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 106 | 2026-12-01 | [La introducción del documento de la experiencia se orienta a crear una skill nueva en la SF](106-2026-12-01-la-introduccion-del-documento-de-la-experiencia-se-orienta-a-crear-una-skill-nueva-en-la-sf.md) |
 | 105 | 2026-12-01 | [El alumnado de los apuntes de diccionarios ya ha visto las listas](105-2026-12-01-el-alumnado-de-los-apuntes-de-diccionarios-ya-ha-visto-las-listas.md) |
 | 104 | 2026-12-01 | [La experiencia del documento de bucles se entrega también como documento de la SF](104-2026-12-01-la-experiencia-del-documento-de-bucles-se-entrega-tambien-como-documento-de-la-sf.md) |
 | 103 | 2026-12-01 | [El material se llama tutoriales y se separa por lenguaje, con su propia numeración](103-2026-12-01-el-material-se-llama-tutoriales-y-se-separa-por-lenguaje-con-su-propia-numeracion.md) |

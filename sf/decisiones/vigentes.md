@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 90 | 2026-12-01 | [Al elegir Python o C++ cambia el código, pero no la algorítmica ni las explicaciones](090-2026-12-01-al-elegir-python-o-c-cambia-el-codigo-pero-no-la-algoritmica-ni-las-explicaciones.md) |
 | 89 | 2026-12-01 | [Se quitan los textos repetidos y lo que se explica y no se usa](089-2026-12-01-se-quitan-los-textos-repetidos-y-lo-que-se-explica-y-no-se-usa.md) |
 | 88 | 2026-12-01 | [El documento de bucles se presenta como «Apuntes»](088-2026-12-01-el-documento-de-bucles-se-presenta-como-apuntes.md) |
 | 87 | 2026-12-01 | [La tarjeta de las figuras 11 a 14 nombra la división entera y la suma](087-2026-12-01-la-tarjeta-de-las-figuras-11-a-14-nombra-la-division-entera-y-la-suma.md) |

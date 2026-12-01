@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 66 | 2026-12-01 | [El código se ve siempre entero, sin desplazamiento](066-2026-12-01-el-codigo-se-ve-siempre-entero-sin-desplazamiento.md) |
 | 65 | 2026-12-01 | [Las introducciones destacan las características de cada figura](065-2026-12-01-las-introducciones-destacan-las-caracteristicas-de-cada-figura.md) |
 | 64 | 2026-12-01 | [El repositorio se organiza por lecciones](064-2026-12-01-el-repositorio-se-organiza-por-lecciones.md) |
 | 63 | 2026-12-01 | [El código no se copia: se remite al repositorio](063-2026-12-01-el-codigo-no-se-copia-se-remite-al-repositorio.md) |

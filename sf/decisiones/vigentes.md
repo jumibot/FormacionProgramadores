@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 55 | 2026-12-01 | [La progresión de dificultad va en una cuadrícula](055-2026-12-01-la-progresion-de-dificultad-va-en-una-cuadricula.md) |
 | 54 | 2026-12-01 | [Los recuadros no llevan barra vertical](054-2026-12-01-los-recuadros-no-llevan-barra-vertical.md) |
 | 53 | 2026-12-01 | [La portada no lleva el curso](053-2026-12-01-la-portada-no-lleva-el-curso.md) |
 | 52 | 2026-12-01 | [Los botones del depurador no se salen de la primera columna](052-2026-12-01-los-botones-del-depurador-no-se-salen-de-la-primera-columna.md) |

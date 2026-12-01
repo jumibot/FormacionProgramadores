@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 39 | 2026-12-01 | [En el diagrama de flujo global, cada función es una sola caja](039-2026-12-01-en-el-diagrama-de-flujo-global-cada-funcion-es-una-sola-caja.md) |
 | 38 | 2026-12-01 | [El programa completo va en el repositorio, con un enlace en el documento](038-2026-12-01-el-programa-completo-va-en-el-repositorio-con-un-enlace-en-el-documento.md) |
 | 37 | 2026-12-01 | [El cuadrado hueco no usa la simetría](037-2026-12-01-el-cuadrado-hueco-no-usa-la-simetria.md) |
 | 36 | 2026-12-01 | [Cada figura tiene introducción, razonamiento algorítmico, diagrama de flujo y depurador](036-2026-12-01-cada-figura-tiene-introduccion-razonamiento-algoritmico-diagrama-de-flujo-y-depurador.md) |

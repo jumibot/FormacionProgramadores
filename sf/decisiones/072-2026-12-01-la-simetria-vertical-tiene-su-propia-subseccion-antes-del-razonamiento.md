@@ -1,0 +1,9 @@
+# La simetría vertical tiene su propia subsección antes del razonamiento
+
+En la figura 11 del documento de bucles, la explicación de qué es la simetría vertical va en una subsección propia, antes de «El razonamiento algorítmico».
+
+**Porqué:** lo pidió el propietario el 2026-12-01 con un comentario en la página, sobre «Qué es la simetría» de la figura 11: «Qué es la simetría (vertical en este caso) en una subsección propia antes del razonamiento algorítmico....»
+
+**Cómo se aplica (propuesta de Claude, sin confirmar):** la subsección se llama «La simetría vertical» y explica qué es, dónde está el eje, cómo se calcula y qué columnas forman pareja. El razonamiento empieza con en qué nos apoyamos y por qué, y sigue con cómo se usa. Es una excepción a la estructura común de las 17 figuras.
+
+**Sin decidir:** si la figura 15 lleva otra subsección para la simetría horizontal. Se le ha preguntado al propietario.

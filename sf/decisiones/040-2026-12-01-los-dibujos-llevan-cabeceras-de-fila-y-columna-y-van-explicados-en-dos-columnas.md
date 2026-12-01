@@ -13,3 +13,5 @@ En el documento de bucles, los dibujos de las figuras llevan cabeceras de fila y
 **Cambio posterior:** el propietario pidió el 2026-12-01 una letra más grande para los dibujos: «usa una fuente más grande sino queda ridiculamente pequeño al lado de la explicación.» Las proporciones de la consola no cambian.
 
 **Cambio posterior:** el propietario dio por bueno el dibujo el 2026-12-01 y pidió cambiar solo el color de las cabeceras: «Bien solo cambia el color de las cabeceras como si hubieses usado colorama ;-)». Propuesta de Claude, sin confirmar: cian en las columnas y verde en las filas, con contraste suficiente en claro y en oscuro.
+
+**Cambio posterior:** el propietario pidió el 2026-12-01 que la frase inicial («Dibuja un cuadrado de lado 5, relleno.») también forme parte de la explicación: «esto también como explicación de la figura no como row inicial aparte...» Claude lo aplica a las introducciones de las 17 figuras, porque todas tienen la misma estructura.

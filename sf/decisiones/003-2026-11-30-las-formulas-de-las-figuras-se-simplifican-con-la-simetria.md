@@ -5,3 +5,5 @@ En el documento de bucles, las fórmulas tienen que entenderse fácilmente con u
 **Porqué:** lo propuso el propietario el 2026-11-30: «Se requiere que las fórmulas sean facilmente entendibles con una lógica básica. Te propongo simplificarlas en base a la simetria vertical u horizontal de la figura», «o en algunos caso ambas simetrias».
 
 **Propuesta de Claude, sin confirmar:** cómo se programa la simetría (una función `reflejar`) y los nombres y fórmulas de las demás funciones, salvo la idea de tapa y columna en los cuadrados anidados, que es del propietario.
+
+**Cambio posterior:** el cuadrado hueco no usa la simetría (decisión 037).

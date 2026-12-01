@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 108 | 2026-12-01 | [La guía para documentos de programación se guarda en su propia subcarpeta de docs](108-2026-12-01-la-guia-para-documentos-de-programacion-se-guarda-en-su-propia-subcarpeta-de-docs.md) |
 | 107 | 2026-12-01 | [El documento de la experiencia pasa a ser una guía general para documentos de programación](107-2026-12-01-el-documento-de-la-experiencia-pasa-a-ser-una-guia-general-para-documentos-de-programacion.md) |
 | 106 | 2026-12-01 | [La introducción del documento de la experiencia se orienta a crear una skill nueva en la SF](106-2026-12-01-la-introduccion-del-documento-de-la-experiencia-se-orienta-a-crear-una-skill-nueva-en-la-sf.md) |
 | 105 | 2026-12-01 | [El alumnado de los apuntes de diccionarios ya ha visto las listas](105-2026-12-01-el-alumnado-de-los-apuntes-de-diccionarios-ya-ha-visto-las-listas.md) |

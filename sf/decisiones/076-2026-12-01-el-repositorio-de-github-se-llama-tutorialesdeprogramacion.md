@@ -9,3 +9,5 @@ Cambian también las direcciones del documento de bucles: los enlaces a los prog
 Si se crea otro repositorio con uno de los nombres anteriores, GitHub deja de redirigirlo a este: no se deben reutilizar.
 
 La carpeta local también cambiará de nombre. Se hará con el subagente parado y la sesión de Claude cerrada, porque la están usando.
+
+**Cuándo se renombra la carpeta:** el 2026-12-01, el propietario eligió en el chat: «al cerrar t1». Es la tarea 3, en PENDIENTES. Falta su OK para los cambios en `~/.claude`.

@@ -1,0 +1,3 @@
+# Claude ejecuta MouseTest una vez, con el riesgo explicado
+
+Claude no ejecutó MouseTest con el permiso de la decisión 100: si falla a medias, Ctrl o el botón del ratón podrían quedarse pulsados, y podría hacer clic en otra ventana si se pone delante. Se lo explicó al propietario y le dio tres opciones: que él probara los controles, preparar un programa aparte o cambiar MouseTest. Respondió: «haz la prueba te doy permiso». Claude entiende que puede ejecutar MouseTest tal como está, una sola vez y ahora. No se cambia el código ni se hacen capturas. Si la tecla Ctrl o el botón izquierdo siguen pulsados al terminar, Claude solo puede soltarlos. No autoriza a repetir la prueba, a publicar ni a cerrar la tarea.

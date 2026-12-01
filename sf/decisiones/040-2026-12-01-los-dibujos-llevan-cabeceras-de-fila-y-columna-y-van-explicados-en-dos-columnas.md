@@ -11,3 +11,5 @@ En el documento de bucles, los dibujos de las figuras llevan cabeceras de fila y
 **Cambio posterior:** el propietario vio el dibujo con las cabeceras C0 a C4 y dijo el 2026-12-01: «Bien pero más compactas las cabeceras para que la figura se parezca más a la que se verá en la consola...». Claude interpreta que las cabeceras empiezan en 0. Cada posición pasa a medir lo mismo que en la consola, dos caracteres de ancho por una línea de alto, y las cabeceras son más estrechas (propuesta de Claude, sin confirmar).
 
 **Cambio posterior:** el propietario pidió el 2026-12-01 una letra más grande para los dibujos: «usa una fuente más grande sino queda ridiculamente pequeño al lado de la explicación.» Las proporciones de la consola no cambian.
+
+**Cambio posterior:** el propietario dio por bueno el dibujo el 2026-12-01 y pidió cambiar solo el color de las cabeceras: «Bien solo cambia el color de las cabeceras como si hubieses usado colorama ;-)». Propuesta de Claude, sin confirmar: cian en las columnas y verde en las filas, con contraste suficiente en claro y en oscuro.

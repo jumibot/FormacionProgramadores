@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 57 | 2026-12-01 | [Botones flotantes para ir arriba y a una sección](057-2026-12-01-botones-flotantes-para-ir-arriba-y-a-una-seccion.md) |
 | 56 | 2026-12-01 | [El código separa sus bloques con líneas en blanco](056-2026-12-01-el-codigo-separa-sus-bloques-con-lineas-en-blanco.md) |
 | 55 | 2026-12-01 | [La progresión de dificultad va en una cuadrícula](055-2026-12-01-la-progresion-de-dificultad-va-en-una-cuadricula.md) |
 | 54 | 2026-12-01 | [Los recuadros no llevan barra vertical](054-2026-12-01-los-recuadros-no-llevan-barra-vertical.md) |

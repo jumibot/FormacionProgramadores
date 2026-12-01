@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 75 | 2026-12-01 | [Los colores de las cabeceras dependen del modo de la página](075-2026-12-01-los-colores-de-las-cabeceras-dependen-del-modo-de-la-pagina.md) |
 | 74 | 2026-12-01 | [Los diagramas del documento no se pueden configurar](074-2026-12-01-los-diagramas-del-documento-no-se-pueden-configurar.md) |
 | 73 | 2026-12-01 | [Las figuras con simetría deciden con la distancia al eje](073-2026-12-01-las-figuras-con-simetria-deciden-con-la-distancia-al-eje.md) |
 | 72 | 2026-12-01 | [La simetría vertical tiene su propia subsección antes del razonamiento](072-2026-12-01-la-simetria-vertical-tiene-su-propia-subseccion-antes-del-razonamiento.md) |

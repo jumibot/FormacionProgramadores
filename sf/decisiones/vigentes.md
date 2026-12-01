@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 79 | 2026-12-01 | [El documento de bucles no enlaza a Google Fonts si la letra no cambia](079-2026-12-01-el-documento-de-bucles-no-enlaza-a-google-fonts-si-la-letra-no-cambia.md) |
 | 78 | 2026-12-01 | [El documento de bucles conserva su estilo actual](078-2026-12-01-el-documento-de-bucles-conserva-su-estilo-actual.md) |
 | 77 | 2026-12-01 | [El repositorio SpriteAnimation se conserva, pero no se actualizará más](077-2026-12-01-el-repositorio-spriteanimation-se-conserva-pero-no-se-actualizara-mas.md) |
 | 76 | 2026-12-01 | [El repositorio de GitHub se llama TutorialesProgramacion](076-2026-12-01-el-repositorio-de-github-se-llama-tutorialesdeprogramacion.md) |

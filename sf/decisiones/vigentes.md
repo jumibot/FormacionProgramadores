@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 110 | 2026-12-02 | [Cada tutorial guarda todo su material en su propia carpeta](110-2026-12-02-cada-tutorial-guarda-todo-su-material-en-su-propia-carpeta.md) |
 | 109 | 2026-12-02 | [Cómo se adapta a C++ el documento de bucles](109-2026-12-02-como-se-adapta-a-c-el-documento-de-bucles.md) |
 | 108 | 2026-12-01 | [La guía para documentos de programación se guarda en su propia subcarpeta de docs](108-2026-12-01-la-guia-para-documentos-de-programacion-se-guarda-en-su-propia-subcarpeta-de-docs.md) |
 | 107 | 2026-12-01 | [El documento de la experiencia pasa a ser una guía general para documentos de programación](107-2026-12-01-el-documento-de-la-experiencia-pasa-a-ser-una-guia-general-para-documentos-de-programacion.md) |

@@ -1,0 +1,3 @@
+# Cada tutorial guarda todo su material en su propia carpeta
+
+Sobre dónde van los programas del documento de bucles, el propietario dijo: «cada tutorial con todo en su carpeta. Si se necesita separa los codigos por lenguaje dos subcarpetas». Cada tutorial tiene en su carpeta todo su material: el documento, los programas y su README. Si tiene código en varios lenguajes, cada lenguaje va en su propia subcarpeta, por ejemplo python/ y cpp/. Esto choca con la organización por lenguaje de la decisión 103 cuando un tutorial tiene varios lenguajes, como el de bucles. Falta decidir dónde va ese tutorial y cómo se numera. Tampoco se ha decidido qué se hace con los 17 enlaces publicados. No se mueve nada hasta decidirlo.

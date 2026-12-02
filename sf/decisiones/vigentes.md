@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 118 | 2026-12-02 | [El estilo de los tutoriales va a una carpeta común para reutilizarlo](118-2026-12-02-el-estilo-de-los-tutoriales-va-a-una-carpeta-comun-para-reutilizarlo.md) |
 | 117 | 2026-12-02 | [En los diagramas de flujo, una llamada a función que se pregunta es un solo rombo](117-2026-12-02-en-los-diagramas-de-flujo-una-llamada-a-funcion-que-se-pregunta-es-un-solo-rombo.md) |
 | 116 | 2026-12-02 | [La figura 17 se dibuja con la distancia al borde para que valga con cualquier tamaño](116-2026-12-02-la-figura-17-se-dibuja-con-la-distancia-al-borde-para-que-valga-con-cualquier-tamano.md) |
 | 115 | 2026-12-02 | [La guía para documentos de programación se prepara para el commit sin detalles internos](115-2026-12-02-la-guia-para-documentos-de-programacion-se-prepara-para-el-commit-sin-detalles-internos.md) |

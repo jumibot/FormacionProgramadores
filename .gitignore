@@ -7,3 +7,6 @@
 .sf/subagentes.json
 .claude/worktrees/
 sf/decisiones/*.html
+
+# Material de trabajo privado: no se publica
+/privado/

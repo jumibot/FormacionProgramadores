@@ -1,0 +1,3 @@
+# La guía para documentos de programación se prepara para el commit sin detalles internos
+
+El propietario eligió la opción A («A»): antes del commit, se quitan de la guía la sección «Decidir», las instrucciones internas para procesar las respuestas, las menciones al material privado y a las versiones anteriores en «Decidido» y «Fuentes», y «Tarea 6» en la cabecera. Seis consejos marcados como «Usado» sin una fuente que lo respalde pasan a «Propuesta», y el resumen aclara que la marca se refiere a lo principal de cada patrón. Se mantienen los patrones, los ejemplos y la sección sobre la skill. Las preguntas pendientes se hacen fuera del repositorio. El commit necesita después el OK del propietario, y publicarlo en GitHub, otro.

@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 114 | 2026-12-02 | [Los tutoriales de bucles no explican cómo compilar C++](114-2026-12-02-los-tutoriales-de-bucles-no-explican-como-compilar-c.md) |
 | 113 | 2026-12-02 | [El documento de bucles se titula «Bucles anidados en Python y C++»](113-2026-12-02-el-documento-de-bucles-se-titula-bucles-anidados-en-python-y-c.md) |
 | 112 | 2026-12-02 | [Los programas publicados de bucles se conservan también en su ruta antigua](112-2026-12-02-los-programas-publicados-de-bucles-se-conservan-tambien-en-su-ruta-antigua.md) |
 | 111 | 2026-12-02 | [Los tutoriales tienen una carpeta y una numeración comunes](111-2026-12-02-los-tutoriales-tienen-una-carpeta-y-una-numeracion-comunes.md) |

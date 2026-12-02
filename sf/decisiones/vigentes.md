@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 112 | 2026-12-02 | [Los programas publicados de bucles se conservan también en su ruta antigua](112-2026-12-02-los-programas-publicados-de-bucles-se-conservan-tambien-en-su-ruta-antigua.md) |
 | 111 | 2026-12-02 | [Los tutoriales tienen una carpeta y una numeración comunes](111-2026-12-02-los-tutoriales-tienen-una-carpeta-y-una-numeracion-comunes.md) |
 | 110 | 2026-12-02 | [Cada tutorial guarda todo su material en su propia carpeta](110-2026-12-02-cada-tutorial-guarda-todo-su-material-en-su-propia-carpeta.md) |
 | 109 | 2026-12-02 | [Cómo se adapta a C++ el documento de bucles](109-2026-12-02-como-se-adapta-a-c-el-documento-de-bucles.md) |

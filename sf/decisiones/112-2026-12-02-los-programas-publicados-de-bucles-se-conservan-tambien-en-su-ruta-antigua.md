@@ -1,0 +1,3 @@
+# Los programas publicados de bucles se conservan también en su ruta antigua
+
+El propietario confirmó que ya ha enviado el documento de bucles al alumnado: a la pregunta «¿quiere decir que ya has enviado el documento al alumnado? Si es así, al mover los programas dejaría también una copia en la ruta antigua para que no se rompan los 17 enlaces», respondió «si». Al mover los programas a tutoriales/01-bucles-anidados/, se conservan también en lecciones/01-bucles-anidados/, para que funcionen los 17 enlaces del documento enviado. Habrá que mantener las dos copias iguales o indicar en la antigua dónde está la nueva; está por concretar.

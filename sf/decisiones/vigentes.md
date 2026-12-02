@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 116 | 2026-12-02 | [La figura 17 se dibuja con la distancia al borde para que valga con cualquier tamaño](116-2026-12-02-la-figura-17-se-dibuja-con-la-distancia-al-borde-para-que-valga-con-cualquier-tamano.md) |
 | 115 | 2026-12-02 | [La guía para documentos de programación se prepara para el commit sin detalles internos](115-2026-12-02-la-guia-para-documentos-de-programacion-se-prepara-para-el-commit-sin-detalles-internos.md) |
 | 114 | 2026-12-02 | [Los tutoriales de bucles no explican cómo compilar C++](114-2026-12-02-los-tutoriales-de-bucles-no-explican-como-compilar-c.md) |
 | 113 | 2026-12-02 | [El documento de bucles se titula «Bucles anidados en Python y C++»](113-2026-12-02-el-documento-de-bucles-se-titula-bucles-anidados-en-python-y-c.md) |

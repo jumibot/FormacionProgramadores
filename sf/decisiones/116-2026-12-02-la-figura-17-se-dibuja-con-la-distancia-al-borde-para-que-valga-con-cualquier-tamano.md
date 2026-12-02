@@ -1,0 +1,3 @@
+# La figura 17 se dibuja con la distancia al borde para que valga con cualquier tamaño
+
+El algoritmo de la figura 17 (cuadrados huecos anidados) solo dibujaba bien los tamaños 3, 7, 11, 15… El propietario elige el arreglo A: se mide la distancia al borde más cercano (distancia_al_borde()) y se pinta si es par, comparando la menor de las dos distancias; se mantienen es_tapa() y es_lateral(). Con tamaño par el centro es un bloque de 2 × 2, y eso le parece bien. Se descartan B (ejes con dos filas centrales, más difícil de explicar) y C (un bucle por cuadrado, se sale de la línea de las distancias). Cambian el texto y las tablas de la sección 17, las cuadrículas de ejemplo (con un ejemplo par), el diagrama, el depurador (tamaños del 6 al 11) y los programas .py y .cpp.

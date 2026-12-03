@@ -14510,7 +14510,7 @@ html[data-lenguaje="cpp"] .solo-py { display: none !important; }
 
 <p class="solo-py">Para el código completo, ejecutable directamente: <a href="https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/17_cuadrados_huecos_anidados.py" class="externo" target="_blank" rel="noopener noreferrer"><code>17_cuadrados_huecos_anidados.py</code></a>, en el repositorio. Descárgalo, ejecútalo con <code>python 17_cuadrados_huecos_anidados.py</code> y cambia <code>tamano</code>.</p>
 <p class="solo-cpp">Para el código completo: <a href="https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/17_cuadrados_huecos_anidados.cpp" class="externo" target="_blank" rel="noopener noreferrer"><code>17_cuadrados_huecos_anidados.cpp</code></a>, en el repositorio. Descárgalo y cambia <code>tamano</code>.</p></div></details></main>
-  <footer class="pie"><p>Bucles anidados en Python y C++ · Apuntes · Versión 0.86 · 02/12/2026</p><p>Bucles anidados en Python y C++, by Jumi · Materiales y ejercicios para aprender a programar: github.com/jumibot/tutoriales_programacion · Hecho con mi Software Factory para Claude Code: github.com/jumibot/SoftwareFactory</p><p class="procedencia">Generado el 03/12/2026 13:06 · fuente bucles-anidados.md · huella 7df6412d974a · commit 1a09e45 (con cambios sin commit) · estilo v1</p></footer>
+  <footer class="pie"><p>Bucles anidados en Python y C++ · Apuntes · Versión 0.86 · 02/12/2026</p><p>Bucles anidados en Python y C++, by Jumi · Materiales y ejercicios para aprender a programar: github.com/jumibot/tutoriales_programacion · Hecho con mi Software Factory para Claude Code: github.com/jumibot/SoftwareFactory</p><p class="procedencia">Generado el 03/12/2026 13:11 · fuente bucles-anidados.md · huella 9fe189e95808 · commit 3ec838f · estilo v1</p></footer>
 </div>
 <script data-kit="skills/crear_documentos/assets/plegado.js">
 /* Secciones y tarjetas plegables de los documentos del generador común (skill crear_documentos).
@@ -16704,7 +16704,7 @@ html[data-lenguaje="cpp"] .solo-py { display: none !important; }
   window.sfActualizar = { VERSION, trabajo, piezas, planear, cambios, aplicar: ejecutar, ofrecer, aviso, irA, get porVer() { return porVer.length; }, get conectada() { return conectada; }, get pendiente() { return pendiente; } };
 })();
 </script>
-<script type="application/json" id="sf-documento">{"titulo": "Bucles anidados en Python y C++", "tipo": "Apuntes", "version": "0.86", "tarea": "", "fuente": "bucles-anidados.md", "huella": "7df6412d974a", "skill": "", "alResponder": ""}</script>
+<script type="application/json" id="sf-documento">{"titulo": "Bucles anidados en Python y C++", "tipo": "Apuntes", "version": "0.86", "tarea": "", "fuente": "bucles-anidados.md", "huella": "9fe189e95808", "skill": "", "alResponder": ""}</script>
 <script data-kit="tools/kit_documentos/comentarios.js">
 /* Comentarios en la página (kit de la SF, tarea 475): en una página conectada, Ctrl+Mayús+clic (o Cmd+Mayús+clic) sobre cualquier punto
  * abre una ventana para escribir un comentario; al enviarlo, llega a Claude por sf_proxy como un mensaje del propietario
@@ -18002,7 +18002,7 @@ html[data-lenguaje="cpp"] .solo-py { display: none !important; }
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && avisoEl && !avisoEl.hidden) avisoEl.hidden = true; });
     }
     avisoMsg.data = 'Descarga el código completo actualizado en ';
-    if (url) avisoEnl.href = url;
+    if (url) avisoEnl.href = url; else avisoEnl.removeAttribute('href');      // sin dirección, no se queda la de la caja anterior
     avisoEl.hidden = false;
     var r = caja.getBoundingClientRect(), y = window.scrollY + (r.bottom + 90 < window.innerHeight ? r.bottom + 6 : Math.max(r.top, 8) + 8), x = window.scrollX + Math.max(8, r.left);
     avisoEl.style.top = y + 'px'; avisoEl.style.left = x + 'px';
@@ -18668,6 +18668,7 @@ html[data-lenguaje="cpp"] .solo-py { display: none !important; }
   function lenguajeGuardado() { try { return localStorage.getItem(LEN_CLAVE) === 'cpp' ? 'cpp' : 'py'; } catch (e) { return 'py'; } }
   function ponerLenguaje(len, guardar) {
     document.documentElement.setAttribute('data-lenguaje', len);
+    if (avisoEl) avisoEl.hidden = true;      // el aviso de descarga abierto enlaza al programa del otro lenguaje: se cierra
     if (guardar) { try { localStorage.setItem(LEN_CLAVE, len); } catch (e) { /* sin almacenamiento: vale para esta visita */ } }
     document.querySelectorAll('.lenguaje-op').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lenguaje') === len ? 'true' : 'false'); });
   }

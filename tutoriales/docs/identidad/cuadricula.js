@@ -442,7 +442,7 @@
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && avisoEl && !avisoEl.hidden) avisoEl.hidden = true; });
     }
     avisoMsg.data = 'Descarga el código completo actualizado en ';
-    if (url) avisoEnl.href = url;
+    if (url) avisoEnl.href = url; else avisoEnl.removeAttribute('href');      // sin dirección, no se queda la de la caja anterior
     avisoEl.hidden = false;
     var r = caja.getBoundingClientRect(), y = window.scrollY + (r.bottom + 90 < window.innerHeight ? r.bottom + 6 : Math.max(r.top, 8) + 8), x = window.scrollX + Math.max(8, r.left);
     avisoEl.style.top = y + 'px'; avisoEl.style.left = x + 'px';
@@ -1108,6 +1108,7 @@
   function lenguajeGuardado() { try { return localStorage.getItem(LEN_CLAVE) === 'cpp' ? 'cpp' : 'py'; } catch (e) { return 'py'; } }
   function ponerLenguaje(len, guardar) {
     document.documentElement.setAttribute('data-lenguaje', len);
+    if (avisoEl) avisoEl.hidden = true;      // el aviso de descarga abierto enlaza al programa del otro lenguaje: se cierra
     if (guardar) { try { localStorage.setItem(LEN_CLAVE, len); } catch (e) { /* sin almacenamiento: vale para esta visita */ } }
     document.querySelectorAll('.lenguaje-op').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lenguaje') === len ? 'true' : 'false'); });
   }

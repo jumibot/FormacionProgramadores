@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 128 | 2026-12-03 | [Las subsecciones de los documentos de los tutoriales se pliegan](128-2026-12-03-las-subsecciones-de-los-documentos-de-los-tutoriales-se-pliegan.md) |
 | 127 | 2026-12-03 | [La recopilación de la experiencia es un solo documento](127-2026-12-03-la-recopilacion-de-la-experiencia-es-un-solo-documento.md) |
 | 126 | 2026-12-03 | [En la recopilación, las frases del propietario se resumen y solo se citan las que apruebe](126-2026-12-03-en-la-recopilacion-las-frases-del-propietario-se-resumen-y-solo-se-citan-las-que-apruebe.md) |
 | 125 | 2026-12-03 | [No se rescata nada de las carpetas de Claude](125-2026-12-03-no-se-rescata-nada-de-las-carpetas-de-claude.md) |

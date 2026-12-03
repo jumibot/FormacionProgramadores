@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 125 | 2026-12-03 | [No se rescata nada de las carpetas de Claude](125-2026-12-03-no-se-rescata-nada-de-las-carpetas-de-claude.md) |
 | 124 | 2026-12-03 | [La guía 2.2 para documentos de programación se guarda en develop](124-2026-12-03-la-guia-2-2-para-documentos-de-programacion-se-guarda-en-develop.md) |
 | 123 | 2026-12-03 | [El proyecto se llama Tutoriales Programación y el repositorio, tutoriales_programacion](123-2026-12-03-el-proyecto-y-el-repositorio-de-github-se-llaman-tutoriales-programacion.md) |
 | 122 | 2026-12-03 | [La carpeta local se llama tutoriales_programacion](122-2026-12-03-la-carpeta-local-se-llama-tutoriales-programacion.md) |

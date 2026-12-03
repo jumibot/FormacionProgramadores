@@ -1,0 +1,3 @@
+# El proyecto y el repositorio de GitHub se llaman tutoriales_programacion
+
+El propietario pide que el proyecto y el repositorio se llamen como la carpeta local: tutoriales_programacion. El repositorio pasa de jumibot/TutorialesProgramacion a jumibot/tutoriales_programacion, y GitHub redirige las direcciones anteriores. El remoto origin usa ya la dirección nueva. El nombre del proyecto en la configuración de la SF pasa de «Formación de Programadores» a tutoriales_programacion. Esto sustituye lo que decía la decisión 122 de que el repositorio no cambiaba de nombre. Los enlaces a la dirección antigua en el README y en los documentos siguen funcionando por la redirección, y se actualizan en una tarea documental.

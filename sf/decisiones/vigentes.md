@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 123 | 2026-12-03 | [El proyecto y el repositorio de GitHub se llaman tutoriales_programacion](123-2026-12-03-el-proyecto-y-el-repositorio-de-github-se-llaman-tutoriales-programacion.md) |
 | 122 | 2026-12-03 | [La carpeta local se llama tutoriales_programacion](122-2026-12-03-la-carpeta-local-se-llama-tutoriales-programacion.md) |
 | 121 | 2026-12-03 | [Al renombrar la carpeta no se copian la memoria ni el historial de Claude](121-2026-12-03-al-renombrar-la-carpeta-no-se-copian-la-memoria-ni-el-historial-de-claude.md) |
 | 120 | 2026-12-03 | [La carpeta del proyecto se renombra ya, sin esperar a cerrar las demás tareas](120-2026-12-03-la-carpeta-del-proyecto-se-renombra-ya-sin-esperar-a-cerrar-las-demas-tareas.md) |

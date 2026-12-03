@@ -1,14 +1,13 @@
 ---
 antetitulo: Introducción a la programación
 lema: Figuras con asteriscos en la consola. // by Jumi
-subtitulo: Repaso y profundización de bucles con figuras geométricas.
-version: Versión 0.74 · 01/12/2026
+version: Versión 0.80 · 02/12/2026
 tipo: Apuntes
 destino: usuario
 herramientas: -leyenda -notas -nota-texto -nota-seccion -nota-global -nota-a-parrafo -edicion -diagramas
-pie: Bucles anidados en Python, by Jumi · Materiales y ejercicios para aprender a programar: github.com/jumibot/TutorialesProgramacion · Hecho con mi Software Factory para Claude Code: github.com/jumibot/SoftwareFactory
+pie: Bucles anidados en Python y C++, by Jumi · Materiales y ejercicios para aprender a programar: github.com/jumibot/TutorialesProgramacion · Hecho con mi Software Factory para Claude Code: github.com/jumibot/SoftwareFactory
 ---
-# Bucles anidados en Python
+# Bucles anidados en Python y C++
 
 > **Antes de empezar**
 > Objetivos:
@@ -68,6 +67,10 @@ La consola escribe de izquierda a derecha y de arriba abajo, y no puede volver a
 **Un bucle para una fila.** Usamos un bucle `for`, porque en la fila se repite lo mismo en las cinco posiciones. Así la instrucción se escribe una sola vez y vale para cualquier tamaño.
 
 `range(5)` da cinco números, del 0 al 4: empieza en 0 y no llega al 5. En cada vuelta, `columna` vale uno de ellos, en orden.
+{: .solo-py}
+
+El `for` empieza con `columna = 0` y sigue mientras `columna < 5`: da cinco números, del 0 al 4, y no llega al 5. En cada vuelta, `columna` vale uno de ellos, en orden.
+{: .solo-cpp}
 
 En el gráfico, en la vuelta 3 `columna` vale 2 y se escribe `* `. No hay ninguna vuelta en la que valga 5.
 
@@ -86,14 +89,23 @@ En el gráfico, en la vuelta 3 `columna` vale 2 y se escribe `* `. No hay ningun
 <span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>Empieza por una fila. Hay que escribir una posición por cada columna, de la 0 a la última (`total_columnas - 1`, porque se cuenta desde 0): un bucle recorre las columnas.
 
 <span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>En cada vuelta se escribe una posición, `* `. `end=""` evita el salto de línea, así que todas quedan en la misma línea.
+{: .solo-py}
+
+<span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>En cada vuelta se escribe una posición, `* `. `cout` no salta de línea, así que todas quedan en la misma línea.
+{: .solo-cpp}
 
 <span class="cm-m" aria-hidden="true">3</span><span class="cm-sr">Parte 3. </span>Al acabar la fila, `print()` salta a la línea siguiente. Se ejecuta una sola vez, al acabar el bucle de las columnas.
+{: .solo-py}
+
+<span class="cm-m" aria-hidden="true">3</span><span class="cm-sr">Parte 3. </span>Al acabar la fila, `cout << endl;` salta a la línea siguiente. Se ejecuta una sola vez, al acabar el bucle de las columnas.
+{: .solo-cpp}
 
 </div>
 
 |||
 
-<div class="cm" role="group" aria-label="Código de una fila: tres partes, de la 1 a la 3"><pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c"># Medidas de la figura.</span></span><span class="cm-l" style="--h:4ch">tamano = <span class="sx-n">5</span></span><span class="cm-l" style="--h:4ch">total_filas = tamano</span><span class="cm-l" style="--h:4ch">total_columnas = tamano</span><span class="cm-l" style="--h:4ch"><br></span><span class="cm-l" style="--h:4ch"><span class="sx-c"># Recorre las columnas de la fila, de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="7" style="--h:4ch"><span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span></span><span class="cm-l" style="--h:4ch"><span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:4ch"><span class="sx-f">print</span>(<wbr>)</span></span></code></pre></div>
+<div class="cm solo-py" role="group" aria-label="Código de una fila: tres partes, de la 1 a la 3"><pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c"># Medidas de la figura.</span></span><span class="cm-l" style="--h:4ch">tamano = <span class="sx-n">5</span></span><span class="cm-l" style="--h:4ch">total_filas = tamano</span><span class="cm-l" style="--h:4ch">total_columnas = tamano</span><span class="cm-l" style="--h:4ch"><br></span><span class="cm-l" style="--h:4ch"><span class="sx-c"># Recorre las columnas de la fila, de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="7" style="--h:4ch"><span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span></span><span class="cm-l" style="--h:4ch"><span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:4ch"><span class="sx-f">print</span>(<wbr>)</span></span></code></pre></div>
+<div class="cm solo-cpp" role="group" aria-label="Código de una fila: tres partes, de la 1 a la 3"><pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c">// Medidas de la figura.</span></span><span class="cm-l" style="--h:4ch"><span class="sx-k">int</span> tamano = <span class="sx-n">5</span>;</span><span class="cm-l" style="--h:4ch"><span class="sx-k">int</span> total_filas = tamano;</span><span class="cm-l" style="--h:4ch"><span class="sx-k">int</span> total_columnas = tamano;</span><span class="cm-l" style="--h:4ch"><br></span><span class="cm-l" style="--h:4ch"><span class="sx-c">// Recorre las columnas de la fila, de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="7" style="--h:4ch"><span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> columna = <span class="sx-n">0</span>; columna &lt; total_columnas; columna++) {</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span></span><span class="cm-l" style="--h:4ch">}</span><span class="cm-l" style="--h:4ch"><span class="sx-c">// Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:4ch"><span class="sx-f">cout</span> &lt;&lt; <span class="sx-f">endl</span>;</span></span></code></pre></div>
 
 :::
 
@@ -128,12 +140,17 @@ El gráfico lleva el orden en que se escriben. Por ejemplo, la (fila 2, columna 
 <span class="cm-m" aria-hidden="true">3</span><span class="cm-sr">Parte 3. </span>Aquí se escribe cada posición.
 
 <span class="cm-m" aria-hidden="true">4</span><span class="cm-sr">Parte 4. </span>El `print()` va dentro del bucle de las filas pero fuera del de las columnas: se ejecuta una vez por fila, tras la última columna.
+{: .solo-py}
+
+<span class="cm-m" aria-hidden="true">4</span><span class="cm-sr">Parte 4. </span>El `cout << endl;` va dentro del bucle de las filas pero fuera del de las columnas: se ejecuta una vez por fila, tras la última columna.
+{: .solo-cpp}
 
 </div>
 
 |||
 
-<div class="cm" role="group" aria-label="Código de los dos bucles: cuatro partes, de la 1 a la 4"><pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c"># Recorre las filas de arriba abajo.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="6" style="--h:4ch"><span class="sx-k">for</span> fila <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_filas):</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" data-amb="4" style="--h:8ch">    <span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:12ch">        <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 4"><span class="cm-l cm-en" data-n="4" style="--h:8ch">    <span class="sx-f">print</span>(<wbr>)</span></span></code></pre></div>
+<div class="cm solo-py" role="group" aria-label="Código de los dos bucles: cuatro partes, de la 1 a la 4"><pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c"># Recorre las filas de arriba abajo.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="6" style="--h:4ch"><span class="sx-k">for</span> fila <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_filas):</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" data-amb="4" style="--h:8ch">    <span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:12ch">        <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 4"><span class="cm-l cm-en" data-n="4" style="--h:8ch">    <span class="sx-f">print</span>(<wbr>)</span></span></code></pre></div>
+<div class="cm solo-cpp" role="group" aria-label="Código de los dos bucles: cuatro partes, de la 1 a la 4"><pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c">// Recorre las filas de arriba abajo.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="7" style="--h:4ch"><span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> fila = <span class="sx-n">0</span>; fila &lt; total_filas; fila++) {</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c">// En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" data-amb="4" style="--h:8ch">    <span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> columna = <span class="sx-n">0</span>; columna &lt; total_columnas; columna++) {</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:12ch">        <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span></span><span class="cm-l" style="--h:8ch">    }</span><span class="cm-l" style="--h:8ch">    <span class="sx-c">// Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 4"><span class="cm-l cm-en" data-n="4" style="--h:8ch">    <span class="sx-f">cout</span> &lt;&lt; <span class="sx-f">endl</span>;</span></span><span class="cm-l" style="--h:4ch">}</span></code></pre></div>
 
 :::
 
@@ -163,7 +180,7 @@ En Python, el `for` hace <span class="cm-m cm-ref" aria-hidden="true">1</span><s
 
 <figure class="diagrama fd-centro" data-diagrama>
 <svg class="vertical" viewBox="0 0 531 443.0" role="img" aria-label="Diagrama de flujo del bucle de las columnas de una fila: empieza en la columna 0, pregunta si queda alguna columna, escribe una posición y pasa a la siguiente." style="font-family:var(--fuente-texto);display:block;max-width:472px" xml:space="preserve">
-<defs><marker id="pt-f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<defs><marker id="pt-f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f1-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f1-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="155.0" y="10.0" width="140" height="40" rx="20.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
 <text x="225" y="35.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
@@ -182,8 +199,8 @@ En Python, el `for` hace <span class="cm-m cm-ref" aria-hidden="true">1</span><s
 <text x="203.0" y="198.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
 <text x="225" y="220.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
 </g>
-<path data-de="b" data-a="d" d="M225,254.0 L225,288.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f1)"/>
-<text x="237" y="276.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="b" data-a="d">VERDADERO</text>
+<path data-de="b" data-a="d" d="M225,254.0 L225,288.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f1-si)"/>
+<text x="237" y="276.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="b" data-a="d">VERDADERO</text>
 <g data-nodo="d">
 <rect class="d-caja" x="115.0" y="288.0" width="220" height="58" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <circle cx="187.0" cy="306.0" r="10" style="fill:var(--texto);stroke:none"/>
@@ -206,17 +223,17 @@ En Python, el `for` hace <span class="cm-m cm-ref" aria-hidden="true">1</span><s
 <path data-de="a" data-a="b" d="M225,128 L225,154.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f1)"/>
 <path data-de="d" data-a="c" d="M225,346.0 L225,370.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f1)"/>
 <path data-de="c" data-a="b" d="M115,399.0 L10,399.0 L10,204.0 L25,204.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f1)"/>
-<path data-de="b" data-a="fin" d="M425,204.0 L475,204.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f1)"/>
-<text x="450" y="194.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="b" data-a="fin">FALSO</text>
+<path data-de="b" data-a="fin" d="M425,204.0 L475,204.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f1-no)"/>
+<text x="450" y="194.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="b" data-a="fin">FALSO</text>
 </svg>
 <figcaption>El bucle de las columnas de una fila.</figcaption>
 <div class="d-fichas" hidden>
-<div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
-<div data-ficha="a" data-nombre="Paso 1, columnas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="b" data-nombre="Paso 2, columnas: condición">Condición del bucle.</div>
-<div data-ficha="d" data-nombre="Paso 3, columnas: lo que se repite">Lo que se repite.</div>
-<div data-ficha="c" data-nombre="Paso 4, columnas: incremento">Paso a la siguiente.</div>
-<div data-ficha="fin" data-nombre="Fin">Fin.</div>
+<div data-ficha="inicio" data-nombre="Inicio"><p>Empieza el bucle de una fila. Las medidas ya están fijadas: <code>tamano = 5</code>.</p></div>
+<div data-ficha="a" data-nombre="Paso 1, columnas: inicialización"><p>La cuenta empieza en 0, porque la primera columna es la 0. <code>columna</code> dice en qué posición de la fila estamos.</p></div>
+<div data-ficha="b" data-nombre="Paso 2, columnas: condición"><p>Pregunta si quedan columnas por escribir. Con 5 columnas, es verdadero de la 0 a la 4; cuando <code>columna</code> vale 5, es falso y el bucle termina. Así se escriben exactamente 5 posiciones.</p></div>
+<div data-ficha="d" data-nombre="Paso 3, columnas: lo que se repite"><p>Lo que se repite en cada vuelta: escribe «* », un asterisco y un espacio, en la misma línea. Se ejecuta una vez por columna: 5 veces.</p></div>
+<div data-ficha="c" data-nombre="Paso 4, columnas: incremento"><p>Suma 1 a <code>columna</code> para pasar a la posición de la derecha. Sin este paso, <code>columna</code> valdría siempre 0 y el bucle no acabaría nunca.</p></div>
+<div data-ficha="fin" data-nombre="Fin"><p>El bucle termina con las 5 posiciones de la fila escritas. Después, el salto de línea cierra la fila.</p></div>
 </div>
 </figure>
 
@@ -226,7 +243,7 @@ En Python, el `for` hace <span class="cm-m cm-ref" aria-hidden="true">1</span><s
 
 Observa en qué orden se recorren las posiciones. ▶ marca la siguiente línea que se va a ejecutar; «Siguiente posición» salta a la posición siguiente, y pulsar una casilla lleva a ella. La fila y la columna actuales se marcan en los bordes de la cuadrícula.
 
-<div class="cuadricula" data-figura="cuadrado_lleno" data-modos="relleno" data-tamanos="3,4,5,6,7" data-defecto="5">
+<div class="cuadricula solo-py" data-figura="cuadrado_lleno" data-modos="relleno" data-tamanos="3,4,5,6,7" data-defecto="5">
 <div class="cuadricula-fija">
 <figure class="vertical">
 <svg viewBox="0 0 560 294" role="img" aria-label="Cuadrado relleno: cuadrícula de 5 filas y 5 columnas, con las posiciones pintadas y la parte de la figura a la que pertenece cada una">
@@ -296,8 +313,82 @@ Observa en qué orden se recorren las posiciones. ▶ marca la siguiente línea 
 <pre class="cd-s-codigo"><code><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># Medidas de la figura.</span></span><span class="cd-s-l" style="--h:4ch">tamano = <span class="sx-n">5</span></span><span class="cd-s-l" style="--h:4ch">total_filas = tamano</span><span class="cd-s-l" style="--h:4ch">total_columnas = tamano</span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># Recorre las filas de arriba abajo.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">for</span> fila <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_filas):</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c"># En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-f">print</span>(<wbr>)</span></code></pre>
 </div>
 </div>
+<div class="cuadricula solo-cpp" data-lenguaje="cpp" data-figura="cuadrado_lleno" data-modos="relleno" data-tamanos="3,4,5,6,7" data-defecto="5">
+<div class="cuadricula-fija">
+<figure class="vertical">
+<svg viewBox="0 0 560 294" role="img" aria-label="Cuadrado relleno: cuadrícula de 5 filas y 5 columnas, con las posiciones pintadas y la parte de la figura a la que pertenece cada una">
+<text class="cd-s-num" x="192" y="20">0</text>
+<text class="cd-s-num" x="240" y="20">1</text>
+<text class="cd-s-num" x="288" y="20">2</text>
+<text class="cd-s-num" x="336" y="20">3</text>
+<text class="cd-s-num" x="384" y="20">4</text>
+<text class="cd-s-num" x="154" y="60">0</text>
+<text class="cd-s-num" x="154" y="108">1</text>
+<text class="cd-s-num" x="154" y="156">2</text>
+<text class="cd-s-num" x="154" y="204">3</text>
+<text class="cd-s-num" x="154" y="252">4</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="36" width="48" height="48" data-fila="0" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="36" width="48" height="48" data-fila="0" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="36" width="48" height="48" data-fila="0" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="36" width="48" height="48" data-fila="0" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="36" width="48" height="48" data-fila="0" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="84" width="48" height="48" data-fila="1" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="84" width="48" height="48" data-fila="1" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="84" width="48" height="48" data-fila="1" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="84" width="48" height="48" data-fila="1" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="84" width="48" height="48" data-fila="1" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="132" width="48" height="48" data-fila="2" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="132" width="48" height="48" data-fila="2" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="132" width="48" height="48" data-fila="2" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="132" width="48" height="48" data-fila="2" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="132" width="48" height="48" data-fila="2" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="180" width="48" height="48" data-fila="3" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="180" width="48" height="48" data-fila="3" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="180" width="48" height="48" data-fila="3" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="180" width="48" height="48" data-fila="3" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="180" width="48" height="48" data-fila="3" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="228" width="48" height="48" data-fila="4" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="228" width="48" height="48" data-fila="4" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="228" width="48" height="48" data-fila="4" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="228" width="48" height="48" data-fila="4" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="228" width="48" height="48" data-fila="4" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="252">*</text>
+</svg>
+<figcaption>Cuadrado relleno resuelto con tamano = 5.</figcaption>
+</figure>
+<pre class="cd-s-codigo"><code><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// Medidas de la figura.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> tamano = <span class="sx-n">5</span>;</span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> total_filas = tamano;</span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> total_columnas = tamano;</span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// Recorre las filas de arriba abajo.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> fila = <span class="sx-n">0</span>; fila &lt; total_filas; fila++) {</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c">// En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> columna = <span class="sx-n">0</span>; columna &lt; total_columnas; columna++) {</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span><span class="cd-s-l" style="--h:8ch">    }</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c">// Al acabar la fila, salta a la línea siguiente.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-f">cout</span> &lt;&lt; <span class="sx-f">endl</span>;</span><span class="cd-s-l" style="--h:4ch">}</span></code></pre>
+</div>
+</div>
 
 Para el código completo, ejecutable directamente: [`01_cuadrado_relleno.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/01_cuadrado_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 01_cuadrado_relleno.py` y cambia `tamano`.
+{: .solo-py}
+
+Para el código completo: [`01_cuadrado_relleno.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/cpp/01_cuadrado_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+{: .solo-cpp}
 
 ## Cuadrado hueco {#e2}
 
@@ -334,8 +425,16 @@ Con tamaño 5, solo están pintadas las filas F0 y F4 y las columnas C0 y C4.
 **Elegir con un `if`.** Los bucles pasan por todas las posiciones, pero ahora no se escribe lo mismo en todas. Usamos un `if`, porque hace una pregunta en cada posición y, según la respuesta, ejecuta una cosa u otra:
 
 <span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Posición 1. </span>La (fila 0, columna 3) se pinta. La respuesta es `True`: se ejecuta lo de dentro del `if`, que escribe `* `, y no lo del `else`.
+{: .solo-py}
+
+<span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Posición 1. </span>La (fila 0, columna 3) se pinta. La respuesta es `true`: se ejecuta lo de dentro del `if`, que escribe `* `, y no lo del `else`.
+{: .solo-cpp}
 
 <span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Posición 2. </span>La (fila 2, columna 2) no se pinta. La respuesta es `False`: se ejecuta lo del `else`, que escribe dos espacios.
+{: .solo-py}
+
+<span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Posición 2. </span>La (fila 2, columna 2) no se pinta. La respuesta es `false`: se ejecuta lo del `else`, que escribe dos espacios.
+{: .solo-cpp}
 
 </div>
 
@@ -372,10 +471,22 @@ La (fila 2, columna 2) no está ni en una tapa ni en un lateral, y no se pinta.
 <div class="exp-centro" markdown="1">
 
 **Funciones que responden `True` o `False`.** Usamos una función para cada pregunta, porque así cada una tiene nombre y el `if` se lee casi como una frase.
+{: .solo-py}
+
+**Funciones que responden `true` o `false`.** Usamos una función para cada pregunta, porque así cada una tiene nombre y el `if` se lee casi como una frase.
+{: .solo-cpp}
 
 La función [`es_tapa()`](#e2-es_tapa) recibe la fila, la columna y el tamaño de la figura. Responde con `return`: devuelve `True` si la posición está en una tapa y `False` si no. La función [`es_lateral()`](#e2-es_lateral) hace lo mismo con los laterales.
+{: .solo-py}
+
+La función [`es_tapa()`](#e2-es_tapa) recibe la fila, la columna y el tamaño de la figura. Responde con `return`: devuelve `true` si la posición está en una tapa y `false` si no. La función [`es_lateral()`](#e2-es_lateral) hace lo mismo con los laterales.
+{: .solo-cpp}
 
 El `if` usa directamente lo que devuelve la función: no hace falta compararlo con `True`.
+{: .solo-py}
+
+El `if` usa directamente lo que devuelve la función: no hace falta compararlo con `true`.
+{: .solo-cpp}
 
 La tabla tiene tres posiciones, con la respuesta de `es_tapa()` con tamaño 5.
 
@@ -385,9 +496,9 @@ La tabla tiene tres posiciones, con la respuesta de `es_tapa()` con tamaño 5.
 
 | Posición | Su fila | ¿Es la 0 o la 4? | Respuesta |
 | --- | --- | --- | --- |
-| F0, C3 | 0 | sí | `True` |
-| F4, C2 | 4 | sí | `True` |
-| F2, C2 | 2 | no | `False` |
+| F0, C3 | 0 | sí | <span class="solo-py">`True`</span><span class="solo-cpp">`true`</span> |
+| F4, C2 | 4 | sí | <span class="solo-py">`True`</span><span class="solo-cpp">`true`</span> |
+| F2, C2 | 2 | no | <span class="solo-py">`False`</span><span class="solo-cpp">`false`</span> |
 
 :::
 
@@ -396,10 +507,22 @@ La tabla tiene tres posiciones, con la respuesta de `es_tapa()` con tamaño 5.
 <div class="exp-centro" markdown="1">
 
 **Basta con una respuesta, `or`.** Para pintar una posición basta con que esté en una tapa o en un lateral. Por eso unimos las dos funciones con `or`: da `True` si al menos una de las dos es `True`, y `False` solo si las dos son `False`.
+{: .solo-py}
+
+**Basta con una respuesta, `||`.** Para pintar una posición basta con que esté en una tapa o en un lateral. Por eso unimos las dos funciones con `||`: da `true` si al menos una de las dos es `true`, y `false` solo si las dos son `false`.
+{: .solo-cpp}
 
 La tabla tiene los cuatro casos. La segunda función es `es_lateral()`. Si `es_tapa()` devuelve `True`, Python no ejecuta la segunda, porque el resultado ya es `True`. Si devuelve `False`, hay que ejecutarla para saberlo.
+{: .solo-py}
+
+La tabla tiene los cuatro casos. La segunda función es `es_lateral()`. Si `es_tapa()` devuelve `true`, C++ no ejecuta la segunda, porque el resultado ya es `true`. Si devuelve `false`, hay que ejecutarla para saberlo.
+{: .solo-cpp}
 
 Así, las esquinas no se tratan aparte. Dentro de cada función hay otro `or`, que une las dos filas o las dos columnas.
+{: .solo-py}
+
+Así, las esquinas no se tratan aparte. Dentro de cada función hay otro `||`, que une las dos filas o las dos columnas.
+{: .solo-cpp}
 
 </div>
 
@@ -407,10 +530,10 @@ Así, las esquinas no se tratan aparte. Dentro de cada función hay otro `or`, q
 
 | Posición | En una tapa | En un lateral | Segunda función | Resultado |
 | --- | --- | --- | --- | --- |
-| F0, C0 | sí | sí | no se ejecuta | `True` |
-| F0, C3 | sí | no | no se ejecuta | `True` |
-| F2, C0 | no | sí | `True` | `True` |
-| F2, C2 | no | no | `False` | `False` |
+| F0, C0 | sí | sí | no se ejecuta | <span class="solo-py">`True`</span><span class="solo-cpp">`true`</span> |
+| F0, C3 | sí | no | no se ejecuta | <span class="solo-py">`True`</span><span class="solo-cpp">`true`</span> |
+| F2, C0 | no | sí | <span class="solo-py">`True`</span><span class="solo-cpp">`true`</span> | <span class="solo-py">`True`</span><span class="solo-cpp">`true`</span> |
+| F2, C2 | no | no | <span class="solo-py">`False`</span><span class="solo-cpp">`false`</span> | <span class="solo-py">`False`</span><span class="solo-cpp">`false`</span> |
 
 :::
 
@@ -420,17 +543,25 @@ Así, las esquinas no se tratan aparte. Dentro de cada función hay otro `or`, q
 
 <div class="exp-centro" markdown="1">
 
-El algoritmo del cuadrado hueco: los dos bucles y, dentro, la decisión. Cada bucle tiene los mismos pasos que el de la [sección 1](#e1-diagrama), pero con otros números, del 1 al 8, que son los mismos en todas las secciones siguientes. Una caja con una línea vertical a cada lado es la llamada a una función: el diagrama solo dice su nombre y, después de ella, un rombo pregunta por lo que devuelve.
+El algoritmo del cuadrado hueco: los dos bucles y, dentro, la decisión. Cada bucle tiene los mismos pasos que el de la [sección 1](#e1-diagrama), pero con otros números, del 1 al 8, que son los mismos en todas las secciones siguientes. Un rombo con el nombre de una función, como `¿es_tapa()?`, llama a esa función y pregunta por lo que devuelve: sale por VERDADERO o por FALSO.
 
 <span class="cm-m" aria-hidden="true">1</span><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Pasos 1 y 2. </span>**Filas.** La fila empieza en 0 y se repite mientras quede alguna.
 
 <span class="cm-m" aria-hidden="true">3</span><span class="cm-m" aria-hidden="true">4</span><span class="cm-sr">Pasos 3 y 4. </span>**Columnas.** Cada fila empieza otra vez en la columna 0 y recorre todas las columnas.
 
 <span class="cm-m" aria-hidden="true">5</span><span class="cm-sr">Paso 5. </span>**Columnas.** Se llama a [`es_tapa()`](#e2-es_tapa) (¿está en una tapa?). Si devuelve `True`, se escribe `* `; si devuelve `False`, se llama a [`es_lateral()`](#e2-es_lateral) (¿está en un lateral?), y con `True` se escribe `* ` y con `False`, dos espacios. Las dos ramas se juntan y siguen en <span class="cm-m cm-ref" aria-hidden="true">6</span><span class="cm-sr">paso 6</span>.
+{: .solo-py}
+
+<span class="cm-m" aria-hidden="true">5</span><span class="cm-sr">Paso 5. </span>**Columnas.** Se llama a [`es_tapa()`](#e2-es_tapa) (¿está en una tapa?). Si devuelve `true`, se escribe `* `; si devuelve `false`, se llama a [`es_lateral()`](#e2-es_lateral) (¿está en un lateral?), y con `true` se escribe `* ` y con `false`, dos espacios. Las dos ramas se juntan y siguen en <span class="cm-m cm-ref" aria-hidden="true">6</span><span class="cm-sr">paso 6</span>.
+{: .solo-cpp}
 
 <span class="cm-m" aria-hidden="true">6</span><span class="cm-sr">Paso 6. </span>**Columnas.** Pasa a la columna siguiente y vuelve a <span class="cm-m cm-ref" aria-hidden="true">4</span><span class="cm-sr">paso 4</span>. Cuando <span class="cm-m cm-ref" aria-hidden="true">4</span><span class="cm-sr">paso 4</span> es FALSO, se sale a <span class="cm-m cm-ref" aria-hidden="true">7</span><span class="cm-sr">paso 7</span>.
 
 <span class="cm-m" aria-hidden="true">7</span><span class="cm-sr">Paso 7. </span>**Filas.** `print()` salta de línea: se ejecuta una vez por fila, al acabar las columnas.
+{: .solo-py}
+
+<span class="cm-m" aria-hidden="true">7</span><span class="cm-sr">Paso 7. </span>**Filas.** `cout << endl;` salta de línea: se ejecuta una vez por fila, al acabar las columnas.
+{: .solo-cpp}
 
 <span class="cm-m" aria-hidden="true">8</span><span class="cm-sr">Paso 8. </span>**Filas.** Pasa a la fila siguiente y vuelve a <span class="cm-m cm-ref" aria-hidden="true">2</span><span class="cm-sr">paso 2</span>. Cuando <span class="cm-m cm-ref" aria-hidden="true">2</span><span class="cm-sr">paso 2</span> es FALSO, el programa termina.
 
@@ -439,8 +570,8 @@ El algoritmo del cuadrado hueco: los dos bucles y, dentro, la decisión. Cada bu
 |||
 
 <figure class="diagrama fd-centro" data-diagrama>
-<svg class="vertical" viewBox="0 0 660 843.0" role="img" aria-label="Diagrama de flujo del cuadrado hueco: los dos bucles anidados y, dentro, la llamada a es_tapa() y, si devuelve False, la llamada a es_lateral(), cada una como una caja seguida de un rombo que pregunta por lo que devuelve; con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
-<defs><marker id="pt-f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<svg class="vertical solo-py" viewBox="0 0 660 843.0" role="img" aria-label="Diagrama de flujo del cuadrado hueco: los dos bucles anidados y, dentro, un rombo que llama a es_tapa() y, si devuelve False, otro que llama a es_lateral(); cada rombo pregunta por lo que devuelve la función; con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
+<defs><marker id="pt-f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f2-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f2-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
 <text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
@@ -461,8 +592,8 @@ El algoritmo del cuadrado hueco: los dos bucles y, dentro, la decisión. Cada bu
 <text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
 </g>
 <path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f2-si)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
 <g data-nodo="ac">
 <rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
@@ -478,35 +609,21 @@ El algoritmo del cuadrado hueco: los dos bucles y, dentro, la decisión. Cada bu
 <text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
 </g>
 <path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<path data-de="bc" data-a="f1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="f1">VERDADERO</text>
+<path data-de="bc" data-a="f1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f2-si)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bc" data-a="f1">VERDADERO</text>
 <g data-nodo="f1">
-<rect class="d-caja" x="255.0" y="416.0" width="150" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
-<line x1="264.0" y1="416.0" x2="264.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
-<line x1="396.0" y1="416.0" x2="396.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
-<text x="330" y="446.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">es_tapa()</text>
+<polygon class="d-caja" points="330,416.0 425.0,452.0 330,488.0 235.0,452.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="330" y="457.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿es_tapa()?</text>
 </g>
-<circle cx="161.0" cy="441.0" r="10" style="fill:var(--texto);stroke:none"/>
-<text x="161.0" y="446.0" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">5</text>
-<text x="177.0" y="446.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
-<g data-nodo="q1">
-<polygon class="d-caja" points="480,413.0 530.0,441.0 480,469.0 430.0,441.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
-<text x="480" y="446.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿True?</text>
-</g>
-<path data-de="f1" data-a="q1" d="M405.0,441.0 L430.0,441.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
+<circle cx="135.0" cy="452.0" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="135.0" y="457.0" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">5</text>
+<text x="151.0" y="457.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
 <g data-nodo="f2">
-<rect class="d-caja" x="255.0" y="489.0" width="150" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
-<line x1="264.0" y1="489.0" x2="264.0" y2="539.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
-<line x1="396.0" y1="489.0" x2="396.0" y2="539.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
-<text x="330" y="519.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">es_lateral()</text>
+<polygon class="d-caja" points="330,512.0 425.0,548.0 330,584.0 235.0,548.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="330" y="553.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿es_lateral()?</text>
 </g>
-<g data-nodo="q2">
-<polygon class="d-caja" points="480,486.0 530.0,514.0 480,542.0 430.0,514.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
-<text x="480" y="519.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿True?</text>
-</g>
-<path data-de="f2" data-a="q2" d="M405.0,514.0 L430.0,514.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<path data-de="q1" data-a="f2" d="M480,469.0 L480,479.0 L330,479.0 L330,489.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<text x="488" y="477.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
+<path data-de="f1" data-a="f2" d="M330,488.0 L330,512.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f2-no)"/>
+<text x="342" y="505.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="f1" data-a="f2">FALSO</text>
 <g data-nodo="pa">
 <rect class="d-caja" x="350.0" y="612.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="440" y="642.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("* ", end="")</text>
@@ -515,12 +632,12 @@ El algoritmo del cuadrado hueco: los dos bucles y, dentro, la decisión. Cada bu
 <rect class="d-caja" x="130.0" y="612.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="220" y="642.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("  ", end="")</text>
 </g>
-<path data-de="q1" data-a="pa" d="M530.0,441.0 L618,441.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<text x="534.0" y="433.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pa" d="M530.0,514.0 L618,514.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<text x="534.0" y="506.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pe" d="M480,542.0 L480,552.0 L220,552.0 L220,612.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<text x="488" y="550.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
+<path data-de="f1" data-a="pa" d="M425.0,452.0 L618,452.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f2-si)"/>
+<text x="431.0" y="444.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="f1" data-a="pa">VERDADERO</text>
+<path data-de="f2" data-a="pa" d="M425.0,548.0 L618,548.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f2-si)"/>
+<text x="431.0" y="540.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="f2" data-a="pa">VERDADERO</text>
+<path data-de="f2" data-a="pe" d="M330,584.0 L330,596.0 L220,596.0 L220,612.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f2-no)"/>
+<text x="338" y="604.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="f2" data-a="pe">FALSO</text>
 <g><circle cx="330" cy="684.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
 <path data-de="pa" data-a="u" d="M440,662.0 L440,684.0 L336,684.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
 <path data-de="pe" data-a="u" d="M220,662.0 L220,684.0 L324,684.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
@@ -551,30 +668,133 @@ El algoritmo del cuadrado hueco: los dos bucles y, dentro, la decisión. Cada bu
 <text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
 </g>
 <path data-de="cc" data-a="bc" d="M220,731.0 L34,731.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f2-no)"/>
+<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
 <path data-de="pn" data-a="cf" d="M636,376.0 L636,795.0 L440,795.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
 <path data-de="cf" data-a="bf" d="M220,795.0 L10,795.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
-<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f2-no)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+</svg>
+<svg class="vertical solo-cpp" viewBox="0 0 682 843.0" role="img" aria-label="Diagrama de flujo del cuadrado hueco: los dos bucles anidados y, dentro, un rombo que llama a es_tapa() y, si devuelve false, otro que llama a es_lateral(); cada rombo pregunta por lo que devuelve la función; con true se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
+<defs><marker id="pt-f2-cpp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f2-cpp-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f2-cpp-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
+<g data-nodo="inicio">
+<rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
+</g>
+<g data-nodo="af">
+<rect class="d-caja" x="220.0" y="64.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<circle cx="310.0" cy="81.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="310.0" y="86.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">1</text>
+<text x="326.0" y="86.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">filas</text>
+<text x="330" y="105.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila = 0</text>
+</g>
+<path data-de="inicio" data-a="af" d="M330,50 L330,64.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<g data-nodo="bf">
+<polygon class="d-caja" points="330,132.0 510.0,173.0 330,214.0 150.0,173.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<circle cx="310.0" cy="163.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="310.0" y="168.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">2</text>
+<text x="326.0" y="168.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">filas</text>
+<text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
+</g>
+<path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f2-cpp-si)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<g data-nodo="ac">
+<rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="292.0" y="262.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">3</text>
+<text x="308.0" y="262.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
+<text x="330" y="281.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna = 0</text>
+</g>
+<g data-nodo="bc">
+<polygon class="d-caja" points="330,308.0 520.0,349.0 330,390.0 140.0,349.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<circle cx="292.0" cy="339.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="292.0" y="344.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">4</text>
+<text x="308.0" y="344.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
+<text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
+</g>
+<path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="bc" data-a="f1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f2-cpp-si)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bc" data-a="f1">VERDADERO</text>
+<g data-nodo="f1">
+<polygon class="d-caja" points="330,416.0 425.0,452.0 330,488.0 235.0,452.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="330" y="457.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿es_tapa()?</text>
+</g>
+<circle cx="135.0" cy="452.0" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="135.0" y="457.0" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">5</text>
+<text x="151.0" y="457.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
+<g data-nodo="f2">
+<polygon class="d-caja" points="330,512.0 425.0,548.0 330,584.0 235.0,548.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="330" y="553.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿es_lateral()?</text>
+</g>
+<path data-de="f1" data-a="f2" d="M330,488.0 L330,512.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f2-cpp-no)"/>
+<text x="342" y="505.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="f1" data-a="f2">FALSO</text>
+<g data-nodo="pa">
+<rect class="d-caja" x="350.0" y="612.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="440" y="642.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">cout &lt;&lt; "* ";</text>
+</g>
+<g data-nodo="pe">
+<rect class="d-caja" x="130.0" y="612.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="220" y="642.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">cout &lt;&lt; "  ";</text>
+</g>
+<path data-de="f1" data-a="pa" d="M425.0,452.0 L618,452.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f2-cpp-si)"/>
+<text x="431.0" y="444.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="f1" data-a="pa">VERDADERO</text>
+<path data-de="f2" data-a="pa" d="M425.0,548.0 L618,548.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f2-cpp-si)"/>
+<text x="431.0" y="540.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="f2" data-a="pa">VERDADERO</text>
+<path data-de="f2" data-a="pe" d="M330,584.0 L330,596.0 L220,596.0 L220,612.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f2-cpp-no)"/>
+<text x="338" y="604.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="f2" data-a="pe">FALSO</text>
+<g><circle cx="330" cy="684.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
+<path data-de="pa" data-a="u" d="M440,662.0 L440,684.0 L336,684.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="pe" data-a="u" d="M220,662.0 L220,684.0 L324,684.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="u" data-a="cc" d="M330,690.0 L330,704.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<g data-nodo="cc">
+<rect class="d-caja" x="220.0" y="704.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<circle cx="292.0" cy="721.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="292.0" y="726.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">6</text>
+<text x="308.0" y="726.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
+<text x="330" y="745.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna = columna + 1</text>
+</g>
+<g data-nodo="pn">
+<rect class="d-caja" x="554.0" y="322.0" width="126" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<circle cx="579.0" cy="339.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="579.0" y="344.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">7</text>
+<text x="595.0" y="344.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">filas</text>
+<text x="617" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">cout &lt;&lt; endl;</text>
+</g>
+<g data-nodo="cf">
+<rect class="d-caja" x="220.0" y="768.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<circle cx="310.0" cy="785.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="310.0" y="790.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">8</text>
+<text x="326.0" y="790.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">filas</text>
+<text x="330" y="809.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila = fila + 1</text>
+</g>
+<g data-nodo="fin">
+<rect class="d-caja" x="562.0" y="149.0" width="90" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
+</g>
+<path data-de="cc" data-a="bc" d="M220,731.0 L34,731.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="bc" data-a="pn" d="M520,349.0 L554,349.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f2-cpp-no)"/>
+<text x="530" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="pn" data-a="cf" d="M636,376.0 L636,795.0 L440,795.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="cf" data-a="bf" d="M220,795.0 L10,795.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f2-cpp-no)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
 </svg>
 <figcaption>El algoritmo del cuadrado hueco.</figcaption>
 <div class="d-fichas" hidden>
-<div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
-<div data-ficha="af" data-nombre="Paso 1, filas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bf" data-nombre="Paso 2, filas: condición">Condición del bucle.</div>
-<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bc" data-nombre="Paso 4, columnas: condición">Condición del bucle.</div>
-<div data-ficha="pa" data-nombre="Escribir un asterisco">Escribe un asterisco.</div>
-<div data-ficha="pe" data-nombre="Escribir dos espacios">Escribe dos espacios.</div>
-<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento">Paso a la siguiente.</div>
-<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea">Lo que se repite en las filas.</div>
-<div data-ficha="cf" data-nombre="Paso 8, filas: incremento">Paso a la siguiente.</div>
-<div data-ficha="fin" data-nombre="Fin">Fin.</div>
-<div data-ficha="f1" data-nombre="Paso 5, columnas: es_tapa()">Llamada a la función.</div>
-<div data-ficha="q1" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
-<div data-ficha="f2" data-nombre="es_lateral()">Llamada a la función.</div>
-<div data-ficha="q2" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
+<div data-ficha="inicio" data-nombre="Inicio"><p>Empieza el programa, con las medidas ya fijadas: <code>tamano = 5</code>, con 5 filas y 5 columnas.</p></div>
+<div data-ficha="af" data-nombre="Paso 1, filas: inicialización"><p>La primera fila que se dibuja es la 0, la de arriba. <code>fila</code> dice en qué fila estamos.</p></div>
+<div data-ficha="bf" data-nombre="Paso 2, filas: condición"><p>Pregunta si quedan filas por dibujar. Con 5 filas, es verdadero de la 0 a la 4; cuando <code>fila</code> vale 5, es falso y el programa termina.</p></div>
+<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización"><p>Cada fila vuelve a empezar por la columna 0, la de la izquierda. Por eso este paso está dentro del bucle de las filas.</p></div>
+<div data-ficha="bc" data-nombre="Paso 4, columnas: condición"><p>Pregunta si quedan columnas en esta fila. Con 5 columnas, es verdadero de la 0 a la 4; cuando <code>columna</code> vale 5, la fila está completa y se pasa al salto de línea.</p></div>
+<div data-ficha="pa" data-nombre="Escribir un asterisco"><p>La posición es de la figura: se escribe un asterisco y un espacio, en la misma línea.</p></div>
+<div data-ficha="pe" data-nombre="Escribir dos espacios"><p>La posición no es de la figura: se escriben dos espacios, el mismo ancho que «* ». Así las posiciones siguientes no se corren a la izquierda.</p></div>
+<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento"><p>Suma 1 a <code>columna</code> para pasar a la posición de la derecha y vuelve a preguntar si quedan columnas.</p></div>
+<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea"><p>La fila está completa: salta a la línea siguiente para escribir la otra fila debajo. Se ejecuta una vez por fila, fuera del bucle de las columnas.</p></div>
+<div data-ficha="cf" data-nombre="Paso 8, filas: incremento"><p>Suma 1 a <code>fila</code> para bajar a la fila siguiente y vuelve a preguntar si quedan filas.</p></div>
+<div data-ficha="fin" data-nombre="Fin"><p>Ya no quedan filas: la figura está completa en la consola.</p></div>
+<div data-ficha="f1" data-nombre="Paso 5, columnas: ¿es_tapa()?"><p>Llama a <code>es_tapa()</code> y pregunta por lo que devuelve: si la posición está en una tapa, la fila de arriba (0) o la de abajo (4). Solo mira la fila. Con VERDADERO, la posición se pinta y no se pregunta nada más. Con FALSO, aún puede estar en un lateral.</p></div>
+<div data-ficha="f2" data-nombre="¿es_lateral()?"><p>Llama a <code>es_lateral()</code> y pregunta por lo que devuelve: si la posición está en un lateral, la columna de la izquierda (0) o la de la derecha (4). Solo se llega aquí si no está en una tapa. Con VERDADERO, la posición se pinta. Con FALSO, no está en ningún lado, es del hueco: se escriben dos espacios.</p></div>
 </div>
 </figure>
 
@@ -587,6 +807,10 @@ El algoritmo del cuadrado hueco: los dos bucles y, dentro, la decisión. Cada bu
 <div class="exp-centro" markdown="1">
 
 La función pregunta si la posición está en la fila de arriba o en la de abajo: con la (fila 4, columna 2) devuelve `True`, porque está en la última fila; con la (fila 2, columna 2), `False`, porque no está ni en la primera fila ni en la última.
+{: .solo-py}
+
+La función pregunta si la posición está en la fila de arriba o en la de abajo: con la (fila 4, columna 2) devuelve `true`, porque está en la última fila; con la (fila 2, columna 2), `false`, porque no está ni en la primera fila ni en la última.
+{: .solo-cpp}
 
 <span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>La función recibe la posición y el tamaño.
 
@@ -596,7 +820,8 @@ La función pregunta si la posición está en la fila de arriba o en la de abajo
 
 |||
 
-<div class="cm" role="group" aria-label="Función es_tapa(): dos partes, la 1 y la 2"><pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">def</span> <span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano):</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># Tapa: la primera fila o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> fila == <span class="sx-n">0</span> <span class="sx-k">or</span> fila == tamano - <span class="sx-n">1</span></span></span></code></pre></div>
+<div class="cm solo-py" role="group" aria-label="Función es_tapa(): dos partes, la 1 y la 2"><pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">def</span> <span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano):</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># Tapa: la primera fila o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> fila == <span class="sx-n">0</span> <span class="sx-k">or</span> fila == tamano - <span class="sx-n">1</span></span></span></code></pre></div>
+<div class="cm solo-cpp" role="group" aria-label="Función es_tapa(): dos partes, la 1 y la 2"><pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">bool</span> <span class="sx-f">es_tapa</span>(<wbr><span class="sx-k">int</span> fila, <span class="sx-k">int</span> columna, <span class="sx-k">int</span> tamano) {</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c">// Tapa: la primera fila o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> fila == <span class="sx-n">0</span> || fila == tamano - <span class="sx-n">1</span>;</span></span><span class="cm-l" style="--h:4ch">}</span></code></pre></div>
 
 :::
 
@@ -607,6 +832,10 @@ La función pregunta si la posición está en la fila de arriba o en la de abajo
 <div class="exp-centro" markdown="1">
 
 La función pregunta si la posición está en la columna de la izquierda o en la de la derecha: con la (fila 3, columna 0) devuelve `True`, porque está en la primera columna; con la (fila 3, columna 4), `True`, porque está en la última; con la (fila 3, columna 2), `False`, porque no está en ninguna de las dos.
+{: .solo-py}
+
+La función pregunta si la posición está en la columna de la izquierda o en la de la derecha: con la (fila 3, columna 0) devuelve `true`, porque está en la primera columna; con la (fila 3, columna 4), `true`, porque está en la última; con la (fila 3, columna 2), `false`, porque no está en ninguna de las dos.
+{: .solo-cpp}
 
 <span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>La función recibe la misma posición y el mismo tamaño.
 
@@ -616,7 +845,8 @@ La función pregunta si la posición está en la columna de la izquierda o en la
 
 |||
 
-<div class="cm" role="group" aria-label="Función es_lateral(): dos partes, la 1 y la 2"><pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">def</span> <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano):</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># Lateral: la primera columna o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> columna == <span class="sx-n">0</span> <span class="sx-k">or</span> columna == tamano - <span class="sx-n">1</span></span></span></code></pre></div>
+<div class="cm solo-py" role="group" aria-label="Función es_lateral(): dos partes, la 1 y la 2"><pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">def</span> <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano):</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># Lateral: la primera columna o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> columna == <span class="sx-n">0</span> <span class="sx-k">or</span> columna == tamano - <span class="sx-n">1</span></span></span></code></pre></div>
+<div class="cm solo-cpp" role="group" aria-label="Función es_lateral(): dos partes, la 1 y la 2"><pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">bool</span> <span class="sx-f">es_lateral</span>(<wbr><span class="sx-k">int</span> fila, <span class="sx-k">int</span> columna, <span class="sx-k">int</span> tamano) {</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c">// Lateral: la primera columna o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> columna == <span class="sx-n">0</span> || columna == tamano - <span class="sx-n">1</span>;</span></span><span class="cm-l" style="--h:4ch">}</span></code></pre></div>
 
 :::
 
@@ -627,8 +857,16 @@ La función pregunta si la posición está en la columna de la izquierda o en la
 <div class="exp-centro" markdown="1">
 
 Una posición se pinta si está en una tapa o en un lateral: se unen con `or`, como en [el razonamiento](#e2-razonamiento).
+{: .solo-py}
+
+Una posición se pinta si está en una tapa o en un lateral: se unen con `||`, como en [el razonamiento](#e2-razonamiento).
+{: .solo-cpp}
 
 <span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>El `if` pregunta con `es_tapa()` y `es_lateral()`, unidas con `or`.
+{: .solo-py}
+
+<span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>El `if` pregunta con `es_tapa()` y `es_lateral()`, unidas con `||`.
+{: .solo-cpp}
 
 <span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>Si la respuesta es verdadera escribe `* `; si no, dos espacios.
 
@@ -636,7 +874,8 @@ Una posición se pinta si está en una tapa o en un lateral: se unen con `or`, c
 
 |||
 
-<div class="cm" role="group" aria-label="El if: dos partes, la 1 y la 2"><pre class="cm-pre"><code><span class="cm-l" style="--h:12ch">        <span class="sx-c"># Se pinta si la posición está en una tapa o en un lateral.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:12ch">        <span class="sx-k">if</span> <span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano) <span class="sx-k">or</span> <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano):</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span><span class="cm-l cm-en" data-amb="4" style="--h:12ch">        <span class="sx-k">else</span>:</span><span class="cm-l cm-en" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"  "</span>, end=<span class="sx-s">""</span>)</span></span></code></pre></div>
+<div class="cm solo-py" role="group" aria-label="El if: dos partes, la 1 y la 2"><pre class="cm-pre"><code><span class="cm-l" style="--h:12ch">        <span class="sx-c"># Se pinta si la posición está en una tapa o en un lateral.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:12ch">        <span class="sx-k">if</span> <span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano) <span class="sx-k">or</span> <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano):</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span><span class="cm-l cm-en" data-amb="4" style="--h:12ch">        <span class="sx-k">else</span>:</span><span class="cm-l cm-en" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"  "</span>, end=<span class="sx-s">""</span>)</span></span></code></pre></div>
+<div class="cm solo-cpp" role="group" aria-label="El if: dos partes, la 1 y la 2"><pre class="cm-pre"><code><span class="cm-l" style="--h:12ch">        <span class="sx-c">// Se pinta si la posición está en una tapa o en un lateral.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:12ch">        <span class="sx-k">if</span> (<wbr><span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano) || <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano)) {</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:16ch">            <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span><span class="cm-l cm-en" data-amb="4" style="--h:12ch">        } <span class="sx-k">else</span> {</span><span class="cm-l cm-en" style="--h:16ch">            <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"  "</span>;</span><span class="cm-l cm-en" style="--h:12ch">        }</span></span></code></pre></div>
 
 :::
 
@@ -644,7 +883,7 @@ Una posición se pinta si está en una tapa o en un lateral: se unen con `or`, c
 
 Observa cómo cada posición pasa por el `if`.
 
-<div class="cuadricula" data-figura="cuadrado" data-modos="hueco" data-tamanos="3,4,5,6,7" data-defecto="5">
+<div class="cuadricula solo-py" data-figura="cuadrado" data-modos="hueco" data-tamanos="3,4,5,6,7" data-defecto="5">
 <div class="cuadricula-fija">
 <figure class="vertical">
 <svg viewBox="0 0 560 294" role="img" aria-label="Cuadrado hueco: cuadrícula de 5 filas y 5 columnas, con las posiciones pintadas y la parte de la figura a la que pertenece cada una">
@@ -714,8 +953,82 @@ Observa cómo cada posición pasa por el `if`.
 <pre class="cd-s-codigo"><code><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># Medidas de la figura.</span></span><span class="cd-s-l" style="--h:4ch">tamano = <span class="sx-n">5</span></span><span class="cd-s-l" style="--h:4ch">total_filas = tamano</span><span class="cd-s-l" style="--h:4ch">total_columnas = tamano</span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># es_tapa() y es_lateral(): están en el programa completo</span></span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># Recorre las filas de arriba abajo.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">for</span> fila <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_filas):</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c"># En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-c"># Se pinta si la posición está en una tapa o en un lateral.</span></span><span class="cd-s-l" style="--h:12ch">        <span class="sx-k">if</span> <span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano) <span class="sx-k">or</span> <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano):</span><span class="cd-s-l" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-k">else</span>:</span><span class="cd-s-l" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"  "</span>, end=<span class="sx-s">""</span>)</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-f">print</span>(<wbr>)</span></code></pre>
 </div>
 </div>
+<div class="cuadricula solo-cpp" data-lenguaje="cpp" data-figura="cuadrado" data-modos="hueco" data-tamanos="3,4,5,6,7" data-defecto="5">
+<div class="cuadricula-fija">
+<figure class="vertical">
+<svg viewBox="0 0 560 294" role="img" aria-label="Cuadrado hueco: cuadrícula de 5 filas y 5 columnas, con las posiciones pintadas y la parte de la figura a la que pertenece cada una">
+<text class="cd-s-num" x="192" y="20">0</text>
+<text class="cd-s-num" x="240" y="20">1</text>
+<text class="cd-s-num" x="288" y="20">2</text>
+<text class="cd-s-num" x="336" y="20">3</text>
+<text class="cd-s-num" x="384" y="20">4</text>
+<text class="cd-s-num" x="154" y="60">0</text>
+<text class="cd-s-num" x="154" y="108">1</text>
+<text class="cd-s-num" x="154" y="156">2</text>
+<text class="cd-s-num" x="154" y="204">3</text>
+<text class="cd-s-num" x="154" y="252">4</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="36" width="48" height="48" data-fila="0" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="36" width="48" height="48" data-fila="0" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="36" width="48" height="48" data-fila="0" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="36" width="48" height="48" data-fila="0" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="36" width="48" height="48" data-fila="0" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="84" width="48" height="48" data-fila="1" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="108">*</text>
+<rect class="cd-s-celda" x="216" y="84" width="48" height="48" data-fila="1" data-columna="1" data-partes="·"/>
+<text class="cd-s-letra" x="240" y="108">·</text>
+<rect class="cd-s-celda" x="264" y="84" width="48" height="48" data-fila="1" data-columna="2" data-partes="·"/>
+<text class="cd-s-letra" x="288" y="108">·</text>
+<rect class="cd-s-celda" x="312" y="84" width="48" height="48" data-fila="1" data-columna="3" data-partes="·"/>
+<text class="cd-s-letra" x="336" y="108">·</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="84" width="48" height="48" data-fila="1" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="132" width="48" height="48" data-fila="2" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="156">*</text>
+<rect class="cd-s-celda" x="216" y="132" width="48" height="48" data-fila="2" data-columna="1" data-partes="·"/>
+<text class="cd-s-letra" x="240" y="156">·</text>
+<rect class="cd-s-celda" x="264" y="132" width="48" height="48" data-fila="2" data-columna="2" data-partes="·"/>
+<text class="cd-s-letra" x="288" y="156">·</text>
+<rect class="cd-s-celda" x="312" y="132" width="48" height="48" data-fila="2" data-columna="3" data-partes="·"/>
+<text class="cd-s-letra" x="336" y="156">·</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="132" width="48" height="48" data-fila="2" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="180" width="48" height="48" data-fila="3" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="204">*</text>
+<rect class="cd-s-celda" x="216" y="180" width="48" height="48" data-fila="3" data-columna="1" data-partes="·"/>
+<text class="cd-s-letra" x="240" y="204">·</text>
+<rect class="cd-s-celda" x="264" y="180" width="48" height="48" data-fila="3" data-columna="2" data-partes="·"/>
+<text class="cd-s-letra" x="288" y="204">·</text>
+<rect class="cd-s-celda" x="312" y="180" width="48" height="48" data-fila="3" data-columna="3" data-partes="·"/>
+<text class="cd-s-letra" x="336" y="204">·</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="180" width="48" height="48" data-fila="3" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="228" width="48" height="48" data-fila="4" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="228" width="48" height="48" data-fila="4" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="228" width="48" height="48" data-fila="4" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="228" width="48" height="48" data-fila="4" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="228" width="48" height="48" data-fila="4" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="252">*</text>
+</svg>
+<figcaption>Cuadrado hueco resuelto con tamano = 5.</figcaption>
+</figure>
+<pre class="cd-s-codigo"><code><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// Medidas de la figura.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> tamano = <span class="sx-n">5</span>;</span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> total_filas = tamano;</span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> total_columnas = tamano;</span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// es_tapa() y es_lateral(): están en el programa completo</span></span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// Recorre las filas de arriba abajo.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> fila = <span class="sx-n">0</span>; fila &lt; total_filas; fila++) {</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c">// En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> columna = <span class="sx-n">0</span>; columna &lt; total_columnas; columna++) {</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-c">// Se pinta si la posición está en una tapa o en un lateral.</span></span><span class="cd-s-l" style="--h:12ch">        <span class="sx-k">if</span> (<wbr><span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano) || <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano)) {</span><span class="cd-s-l" style="--h:16ch">            <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span><span class="cd-s-l" style="--h:12ch">        } <span class="sx-k">else</span> {</span><span class="cd-s-l" style="--h:16ch">            <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"  "</span>;</span><span class="cd-s-l" style="--h:12ch">        }</span><span class="cd-s-l" style="--h:8ch">    }</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c">// Al acabar la fila, salta a la línea siguiente.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-f">cout</span> &lt;&lt; <span class="sx-f">endl</span>;</span><span class="cd-s-l" style="--h:4ch">}</span></code></pre>
+</div>
+</div>
 
 Para el código completo, ejecutable directamente: [`02_cuadrado_hueco.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/02_cuadrado_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 02_cuadrado_hueco.py` y cambia `tamano`.
+{: .solo-py}
+
+Para el código completo: [`02_cuadrado_hueco.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/cpp/02_cuadrado_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+{: .solo-cpp}
 
 ## Triángulo rectángulo, ángulo recto abajo a la izquierda, relleno {#e3}
 
@@ -785,7 +1098,7 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 
 <figure class="diagrama fd-centro" data-diagrama>
 <svg class="vertical" viewBox="0 0 660 843.0" role="img" aria-label="Diagrama de flujo de la figura 3: los dos bucles anidados y, dentro, las llamadas a es_diagonal(), es_relleno(), cada una como una caja seguida de un rombo que pregunta por lo que devuelve; con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
-<defs><marker id="pt-f3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<defs><marker id="pt-f3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f3-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f3-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
 <text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
@@ -806,8 +1119,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
 </g>
 <path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f3-si)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
 <g data-nodo="ac">
 <rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
@@ -823,8 +1136,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
 </g>
 <path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<path data-de="bc" data-a="f1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="f1">VERDADERO</text>
+<path data-de="bc" data-a="f1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f3-si)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bc" data-a="f1">VERDADERO</text>
 <g data-nodo="f1">
 <rect class="d-caja" x="255.0" y="416.0" width="150" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <line x1="264.0" y1="416.0" x2="264.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
@@ -850,8 +1163,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <text x="480" y="519.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿True?</text>
 </g>
 <path data-de="f2" data-a="q2" d="M405.0,514.0 L430.0,514.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<path data-de="q1" data-a="f2" d="M480,469.0 L480,479.0 L330,479.0 L330,489.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<text x="488" y="477.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
+<path data-de="q1" data-a="f2" d="M480,469.0 L480,479.0 L330,479.0 L330,489.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f3-no)"/>
+<text x="488" y="477.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
 <g data-nodo="pa">
 <rect class="d-caja" x="350.0" y="612.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="440" y="642.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("* ", end="")</text>
@@ -860,12 +1173,12 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <rect class="d-caja" x="130.0" y="612.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="220" y="642.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("  ", end="")</text>
 </g>
-<path data-de="q1" data-a="pa" d="M530.0,441.0 L618,441.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<text x="534.0" y="433.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pa" d="M530.0,514.0 L618,514.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<text x="534.0" y="506.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pe" d="M480,542.0 L480,552.0 L220,552.0 L220,612.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<text x="488" y="550.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
+<path data-de="q1" data-a="pa" d="M530.0,441.0 L618,441.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f3-si)"/>
+<text x="534.0" y="433.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pa" d="M530.0,514.0 L618,514.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f3-si)"/>
+<text x="534.0" y="506.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pe" d="M480,542.0 L480,552.0 L220,552.0 L220,612.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f3-no)"/>
+<text x="488" y="550.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
 <g><circle cx="330" cy="684.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
 <path data-de="pa" data-a="u" d="M440,662.0 L440,684.0 L336,684.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
 <path data-de="pe" data-a="u" d="M220,662.0 L220,684.0 L324,684.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
@@ -896,30 +1209,30 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
 </g>
 <path data-de="cc" data-a="bc" d="M220,731.0 L34,731.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f3-no)"/>
+<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
 <path data-de="pn" data-a="cf" d="M636,376.0 L636,795.0 L440,795.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
 <path data-de="cf" data-a="bf" d="M220,795.0 L10,795.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f3)"/>
-<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f3-no)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
 </svg>
 <figcaption>El algoritmo de la figura 3.</figcaption>
 <div class="d-fichas" hidden>
-<div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
-<div data-ficha="af" data-nombre="Paso 1, filas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bf" data-nombre="Paso 2, filas: condición">Condición del bucle.</div>
-<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bc" data-nombre="Paso 4, columnas: condición">Condición del bucle.</div>
-<div data-ficha="pa" data-nombre="Escribir un asterisco">Escribe un asterisco.</div>
-<div data-ficha="pe" data-nombre="Escribir dos espacios">Escribe dos espacios.</div>
-<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento">Paso a la siguiente.</div>
-<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea">Lo que se repite en las filas.</div>
-<div data-ficha="cf" data-nombre="Paso 8, filas: incremento">Paso a la siguiente.</div>
-<div data-ficha="fin" data-nombre="Fin">Fin.</div>
-<div data-ficha="f1" data-nombre="Paso 5, columnas: es_diagonal()">Llamada a la función.</div>
-<div data-ficha="q1" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
-<div data-ficha="f2" data-nombre="es_relleno()">Llamada a la función.</div>
-<div data-ficha="q2" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
+<div data-ficha="inicio" data-nombre="Inicio"><p>Empieza el programa, con las medidas ya fijadas: <code>tamano = 5</code>, con 5 filas y 5 columnas.</p></div>
+<div data-ficha="af" data-nombre="Paso 1, filas: inicialización"><p>La primera fila que se dibuja es la 0, la de arriba. <code>fila</code> dice en qué fila estamos.</p></div>
+<div data-ficha="bf" data-nombre="Paso 2, filas: condición"><p>Pregunta si quedan filas por dibujar. Con 5 filas, es verdadero de la 0 a la 4; cuando <code>fila</code> vale 5, es falso y el programa termina.</p></div>
+<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización"><p>Cada fila vuelve a empezar por la columna 0, la de la izquierda. Por eso este paso está dentro del bucle de las filas.</p></div>
+<div data-ficha="bc" data-nombre="Paso 4, columnas: condición"><p>Pregunta si quedan columnas en esta fila. Con 5 columnas, es verdadero de la 0 a la 4; cuando <code>columna</code> vale 5, la fila está completa y se pasa al salto de línea.</p></div>
+<div data-ficha="pa" data-nombre="Escribir un asterisco"><p>La posición es de la figura: se escribe un asterisco y un espacio, en la misma línea.</p></div>
+<div data-ficha="pe" data-nombre="Escribir dos espacios"><p>La posición no es de la figura: se escriben dos espacios, el mismo ancho que «* ». Así las posiciones siguientes no se corren a la izquierda.</p></div>
+<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento"><p>Suma 1 a <code>columna</code> para pasar a la posición de la derecha y vuelve a preguntar si quedan columnas.</p></div>
+<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea"><p>La fila está completa: salta a la línea siguiente para escribir la otra fila debajo. Se ejecuta una vez por fila, fuera del bucle de las columnas.</p></div>
+<div data-ficha="cf" data-nombre="Paso 8, filas: incremento"><p>Suma 1 a <code>fila</code> para bajar a la fila siguiente y vuelve a preguntar si quedan filas.</p></div>
+<div data-ficha="fin" data-nombre="Fin"><p>Ya no quedan filas: la figura está completa en la consola.</p></div>
+<div data-ficha="f1" data-nombre="Paso 5, columnas: es_diagonal()"><p>Pregunta si la posición está en la diagonal, el lado inclinado del triángulo. En la diagonal la columna es igual a la fila: (0, 0), (1, 1), (2, 2)…</p></div>
+<div data-ficha="q1" data-nombre="¿Devuelve True?"><p>Si <code>es_diagonal()</code> devuelve <code>True</code>, la posición se pinta y no se pregunta nada más. Si devuelve <code>False</code>, aún puede estar en el relleno.</p></div>
+<div data-ficha="f2" data-nombre="es_relleno()"><p>Pregunta si la posición está a la izquierda de la diagonal, donde la columna es menor que la fila. Ahí está el interior del triángulo.</p></div>
+<div data-ficha="q2" data-nombre="¿Devuelve True?"><p>Si <code>es_relleno()</code> devuelve <code>True</code>, la posición se pinta. Si devuelve <code>False</code>, la posición está a la derecha de la diagonal, fuera del triángulo: se escriben dos espacios.</p></div>
 </div>
 </figure>
 
@@ -1151,7 +1464,7 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 
 <figure class="diagrama fd-centro" data-diagrama>
 <svg class="vertical" viewBox="0 0 660 916.0" role="img" aria-label="Diagrama de flujo de la figura 4: los dos bucles anidados y, dentro, las llamadas a es_diagonal(), es_base(), es_lateral(), cada una como una caja seguida de un rombo que pregunta por lo que devuelve; con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
-<defs><marker id="pt-f4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<defs><marker id="pt-f4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f4-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f4-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
 <text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
@@ -1172,8 +1485,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
 </g>
 <path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f4-si)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
 <g data-nodo="ac">
 <rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
@@ -1189,8 +1502,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
 </g>
 <path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<path data-de="bc" data-a="f1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="f1">VERDADERO</text>
+<path data-de="bc" data-a="f1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f4-si)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bc" data-a="f1">VERDADERO</text>
 <g data-nodo="f1">
 <rect class="d-caja" x="255.0" y="416.0" width="150" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <line x1="264.0" y1="416.0" x2="264.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
@@ -1216,8 +1529,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <text x="480" y="519.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿True?</text>
 </g>
 <path data-de="f2" data-a="q2" d="M405.0,514.0 L430.0,514.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<path data-de="q1" data-a="f2" d="M480,469.0 L480,479.0 L330,479.0 L330,489.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="488" y="477.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
+<path data-de="q1" data-a="f2" d="M480,469.0 L480,479.0 L330,479.0 L330,489.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f4-no)"/>
+<text x="488" y="477.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
 <g data-nodo="f3">
 <rect class="d-caja" x="255.0" y="562.0" width="150" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <line x1="264.0" y1="562.0" x2="264.0" y2="612.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
@@ -1229,8 +1542,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <text x="480" y="592.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿True?</text>
 </g>
 <path data-de="f3" data-a="q3" d="M405.0,587.0 L430.0,587.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<path data-de="q2" data-a="f3" d="M480,542.0 L480,552.0 L330,552.0 L330,562.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="488" y="550.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="f3">FALSO</text>
+<path data-de="q2" data-a="f3" d="M480,542.0 L480,552.0 L330,552.0 L330,562.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f4-no)"/>
+<text x="488" y="550.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q2" data-a="f3">FALSO</text>
 <g data-nodo="pa">
 <rect class="d-caja" x="350.0" y="685.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="440" y="715.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("* ", end="")</text>
@@ -1239,14 +1552,14 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <rect class="d-caja" x="130.0" y="685.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="220" y="715.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("  ", end="")</text>
 </g>
-<path data-de="q1" data-a="pa" d="M530.0,441.0 L618,441.0 L618,710.0 L530,710.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="534.0" y="433.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pa" d="M530.0,514.0 L618,514.0 L618,710.0 L530,710.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="534.0" y="506.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
-<path data-de="q3" data-a="pa" d="M530.0,587.0 L618,587.0 L618,710.0 L530,710.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="534.0" y="579.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q3" data-a="pa">VERDADERO</text>
-<path data-de="q3" data-a="pe" d="M480,615.0 L480,625.0 L220,625.0 L220,685.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="488" y="623.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q3" data-a="pe">FALSO</text>
+<path data-de="q1" data-a="pa" d="M530.0,441.0 L618,441.0 L618,710.0 L530,710.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f4-si)"/>
+<text x="534.0" y="433.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pa" d="M530.0,514.0 L618,514.0 L618,710.0 L530,710.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f4-si)"/>
+<text x="534.0" y="506.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
+<path data-de="q3" data-a="pa" d="M530.0,587.0 L618,587.0 L618,710.0 L530,710.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f4-si)"/>
+<text x="534.0" y="579.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q3" data-a="pa">VERDADERO</text>
+<path data-de="q3" data-a="pe" d="M480,615.0 L480,625.0 L220,625.0 L220,685.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f4-no)"/>
+<text x="488" y="623.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q3" data-a="pe">FALSO</text>
 <g><circle cx="330" cy="757.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
 <path data-de="pa" data-a="u" d="M440,735.0 L440,757.0 L336,757.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
 <path data-de="pe" data-a="u" d="M220,735.0 L220,757.0 L324,757.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
@@ -1277,32 +1590,32 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama): aquí cambia s
 <text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
 </g>
 <path data-de="cc" data-a="bc" d="M220,804.0 L34,804.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f4-no)"/>
+<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
 <path data-de="pn" data-a="cf" d="M636,376.0 L636,868.0 L440,868.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
 <path data-de="cf" data-a="bf" d="M220,868.0 L10,868.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f4)"/>
-<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f4-no)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
 </svg>
 <figcaption>El algoritmo de la figura 4.</figcaption>
 <div class="d-fichas" hidden>
-<div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
-<div data-ficha="af" data-nombre="Paso 1, filas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bf" data-nombre="Paso 2, filas: condición">Condición del bucle.</div>
-<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bc" data-nombre="Paso 4, columnas: condición">Condición del bucle.</div>
-<div data-ficha="pa" data-nombre="Escribir un asterisco">Escribe un asterisco.</div>
-<div data-ficha="pe" data-nombre="Escribir dos espacios">Escribe dos espacios.</div>
-<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento">Paso a la siguiente.</div>
-<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea">Lo que se repite en las filas.</div>
-<div data-ficha="cf" data-nombre="Paso 8, filas: incremento">Paso a la siguiente.</div>
-<div data-ficha="fin" data-nombre="Fin">Fin.</div>
-<div data-ficha="f1" data-nombre="Paso 5, columnas: es_diagonal()">Llamada a la función.</div>
-<div data-ficha="q1" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
-<div data-ficha="f2" data-nombre="es_base()">Llamada a la función.</div>
-<div data-ficha="q2" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
-<div data-ficha="f3" data-nombre="es_lateral()">Llamada a la función.</div>
-<div data-ficha="q3" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
+<div data-ficha="inicio" data-nombre="Inicio"><p>Empieza el programa, con las medidas ya fijadas: <code>tamano = 5</code>, con 5 filas y 5 columnas.</p></div>
+<div data-ficha="af" data-nombre="Paso 1, filas: inicialización"><p>La primera fila que se dibuja es la 0, la de arriba. <code>fila</code> dice en qué fila estamos.</p></div>
+<div data-ficha="bf" data-nombre="Paso 2, filas: condición"><p>Pregunta si quedan filas por dibujar. Con 5 filas, es verdadero de la 0 a la 4; cuando <code>fila</code> vale 5, es falso y el programa termina.</p></div>
+<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización"><p>Cada fila vuelve a empezar por la columna 0, la de la izquierda. Por eso este paso está dentro del bucle de las filas.</p></div>
+<div data-ficha="bc" data-nombre="Paso 4, columnas: condición"><p>Pregunta si quedan columnas en esta fila. Con 5 columnas, es verdadero de la 0 a la 4; cuando <code>columna</code> vale 5, la fila está completa y se pasa al salto de línea.</p></div>
+<div data-ficha="pa" data-nombre="Escribir un asterisco"><p>La posición es de la figura: se escribe un asterisco y un espacio, en la misma línea.</p></div>
+<div data-ficha="pe" data-nombre="Escribir dos espacios"><p>La posición no es de la figura: se escriben dos espacios, el mismo ancho que «* ». Así las posiciones siguientes no se corren a la izquierda.</p></div>
+<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento"><p>Suma 1 a <code>columna</code> para pasar a la posición de la derecha y vuelve a preguntar si quedan columnas.</p></div>
+<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea"><p>La fila está completa: salta a la línea siguiente para escribir la otra fila debajo. Se ejecuta una vez por fila, fuera del bucle de las columnas.</p></div>
+<div data-ficha="cf" data-nombre="Paso 8, filas: incremento"><p>Suma 1 a <code>fila</code> para bajar a la fila siguiente y vuelve a preguntar si quedan filas.</p></div>
+<div data-ficha="fin" data-nombre="Fin"><p>Ya no quedan filas: la figura está completa en la consola.</p></div>
+<div data-ficha="f1" data-nombre="Paso 5, columnas: es_diagonal()"><p>Pregunta si la posición está en la diagonal, el lado inclinado del triángulo. En la diagonal la columna es igual a la fila: (0, 0), (1, 1), (2, 2)…</p></div>
+<div data-ficha="q1" data-nombre="¿Devuelve True?"><p>Si <code>es_diagonal()</code> devuelve <code>True</code>, la posición se pinta y no se pregunta nada más. Si devuelve <code>False</code>, se pregunta por la base.</p></div>
+<div data-ficha="f2" data-nombre="es_base()"><p>Pregunta si la posición está en la base, la fila de abajo: la 4 (<code>tamano - 1</code>).</p></div>
+<div data-ficha="q2" data-nombre="¿Devuelve True?"><p>Si <code>es_base()</code> devuelve <code>True</code>, la posición se pinta y no se pregunta nada más. Si devuelve <code>False</code>, se pregunta por el lateral.</p></div>
+<div data-ficha="f3" data-nombre="es_lateral()"><p>Pregunta si la posición está en el lateral, el lado vertical de la izquierda: la columna 0.</p></div>
+<div data-ficha="q3" data-nombre="¿Devuelve True?"><p>Si <code>es_lateral()</code> devuelve <code>True</code>, la posición se pinta. Si devuelve <code>False</code>, la posición no está en ninguno de los tres lados, es del hueco o de fuera: se escriben dos espacios.</p></div>
 </div>
 </figure>
 
@@ -2586,7 +2899,7 @@ En cada posición, primero se llama a [`distancia_al_eje()`](#e11-distancia_al_e
 
 <figure class="diagrama fd-centro" data-diagrama>
 <svg class="vertical" viewBox="0 0 660 917.0" role="img" aria-label="Diagrama de flujo de la figura 11: los dos bucles anidados y, dentro, la llamada a distancia_al_eje() y las llamadas a es_perfil(), es_relleno(); con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
-<defs><marker id="pt-f11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<defs><marker id="pt-f11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f11-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f11-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
 <text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
@@ -2607,8 +2920,8 @@ En cada posición, primero se llama a [`distancia_al_eje()`](#e11-distancia_al_e
 <text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
 </g>
 <path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f11-si)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
 <g data-nodo="ac">
 <rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
@@ -2624,8 +2937,8 @@ En cada posición, primero se llama a [`distancia_al_eje()`](#e11-distancia_al_e
 <text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
 </g>
 <path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
+<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f11-si)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
 <g data-nodo="a1">
 <rect class="d-caja" x="235.0" y="416.0" width="190" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <line x1="244.0" y1="416.0" x2="244.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
@@ -2658,8 +2971,8 @@ En cada posición, primero se llama a [`distancia_al_eje()`](#e11-distancia_al_e
 <text x="480" y="593.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿True?</text>
 </g>
 <path data-de="f2" data-a="q2" d="M405.0,588.0 L430.0,588.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<path data-de="q1" data-a="f2" d="M480,543.0 L480,553.0 L330,553.0 L330,563.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<text x="488" y="551.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
+<path data-de="q1" data-a="f2" d="M480,543.0 L480,553.0 L330,553.0 L330,563.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f11-no)"/>
+<text x="488" y="551.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
 <g data-nodo="pa">
 <rect class="d-caja" x="350.0" y="686.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="440" y="716.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("* ", end="")</text>
@@ -2668,12 +2981,12 @@ En cada posición, primero se llama a [`distancia_al_eje()`](#e11-distancia_al_e
 <rect class="d-caja" x="130.0" y="686.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="220" y="716.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("  ", end="")</text>
 </g>
-<path data-de="q1" data-a="pa" d="M530.0,515.0 L618,515.0 L618,711.0 L530,711.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<text x="534.0" y="507.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pa" d="M530.0,588.0 L618,588.0 L618,711.0 L530,711.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<text x="534.0" y="580.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pe" d="M480,616.0 L480,626.0 L220,626.0 L220,686.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<text x="488" y="624.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
+<path data-de="q1" data-a="pa" d="M530.0,515.0 L618,515.0 L618,711.0 L530,711.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f11-si)"/>
+<text x="534.0" y="507.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pa" d="M530.0,588.0 L618,588.0 L618,711.0 L530,711.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f11-si)"/>
+<text x="534.0" y="580.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pe" d="M480,616.0 L480,626.0 L220,626.0 L220,686.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f11-no)"/>
+<text x="488" y="624.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
 <g><circle cx="330" cy="758.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
 <path data-de="pa" data-a="u" d="M440,736.0 L440,758.0 L336,758.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
 <path data-de="pe" data-a="u" d="M220,736.0 L220,758.0 L324,758.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
@@ -2704,31 +3017,31 @@ En cada posición, primero se llama a [`distancia_al_eje()`](#e11-distancia_al_e
 <text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
 </g>
 <path data-de="cc" data-a="bc" d="M220,805.0 L34,805.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f11-no)"/>
+<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
 <path data-de="pn" data-a="cf" d="M636,376.0 L636,869.0 L440,869.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
 <path data-de="cf" data-a="bf" d="M220,869.0 L10,869.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f11)"/>
-<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f11-no)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
 </svg>
 <figcaption>El algoritmo de la figura 11.</figcaption>
 <div class="d-fichas" hidden>
-<div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
-<div data-ficha="af" data-nombre="Paso 1, filas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bf" data-nombre="Paso 2, filas: condición">Condición del bucle.</div>
-<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bc" data-nombre="Paso 4, columnas: condición">Condición del bucle.</div>
-<div data-ficha="pa" data-nombre="Escribir un asterisco">Escribe un asterisco.</div>
-<div data-ficha="pe" data-nombre="Escribir dos espacios">Escribe dos espacios.</div>
-<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento">Paso a la siguiente.</div>
-<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea">Lo que se repite en las filas.</div>
-<div data-ficha="cf" data-nombre="Paso 8, filas: incremento">Paso a la siguiente.</div>
-<div data-ficha="fin" data-nombre="Fin">Fin.</div>
-<div data-ficha="a1" data-nombre="distancia_al_eje()">Llamada a la función.</div>
-<div data-ficha="f1" data-nombre="Paso 5, columnas: es_perfil()">Llamada a la función.</div>
-<div data-ficha="q1" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
-<div data-ficha="f2" data-nombre="es_relleno()">Llamada a la función.</div>
-<div data-ficha="q2" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
+<div data-ficha="inicio" data-nombre="Inicio"><p>Empieza el programa, con las medidas ya fijadas: <code>tamano = 5</code>, con 5 filas y 9 columnas (<code>2 * tamano - 1</code>).</p></div>
+<div data-ficha="af" data-nombre="Paso 1, filas: inicialización"><p>La primera fila que se dibuja es la 0, la de arriba. <code>fila</code> dice en qué fila estamos.</p></div>
+<div data-ficha="bf" data-nombre="Paso 2, filas: condición"><p>Pregunta si quedan filas por dibujar. Con 5 filas, es verdadero de la 0 a la 4; cuando <code>fila</code> vale 5, es falso y el programa termina.</p></div>
+<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización"><p>Cada fila vuelve a empezar por la columna 0, la de la izquierda. Por eso este paso está dentro del bucle de las filas.</p></div>
+<div data-ficha="bc" data-nombre="Paso 4, columnas: condición"><p>Pregunta si quedan columnas en esta fila. La figura ocupa 9 columnas (<code>2 * tamano - 1</code>), de la 0 a la 8: es verdadero hasta la 8; cuando <code>columna</code> vale 9, la fila está completa y se pasa al salto de línea.</p></div>
+<div data-ficha="pa" data-nombre="Escribir un asterisco"><p>La posición es de la figura: se escribe un asterisco y un espacio, en la misma línea.</p></div>
+<div data-ficha="pe" data-nombre="Escribir dos espacios"><p>La posición no es de la figura: se escriben dos espacios, el mismo ancho que «* ». Así las posiciones siguientes no se corren a la izquierda.</p></div>
+<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento"><p>Suma 1 a <code>columna</code> para pasar a la posición de la derecha y vuelve a preguntar si quedan columnas.</p></div>
+<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea"><p>La fila está completa: salta a la línea siguiente para escribir la otra fila debajo. Se ejecuta una vez por fila, fuera del bucle de las columnas.</p></div>
+<div data-ficha="cf" data-nombre="Paso 8, filas: incremento"><p>Suma 1 a <code>fila</code> para bajar a la fila siguiente y vuelve a preguntar si quedan filas.</p></div>
+<div data-ficha="fin" data-nombre="Fin"><p>Ya no quedan filas: la figura está completa en la consola.</p></div>
+<div data-ficha="a1" data-nombre="distancia_al_eje()"><p>Calcula a cuántas columnas está la posición del eje, la columna central (la 4). Da lo mismo a la izquierda que a la derecha: así una sola condición vale para los dos lados de la pirámide.</p></div>
+<div data-ficha="f1" data-nombre="Paso 5, columnas: es_perfil()"><p>Pregunta si la posición está en el perfil, los dos lados inclinados. El perfil empieza en el eje y se aleja 1 en cada fila: en la fila 2 está a distancia 2. Por eso la distancia es igual a la fila.</p></div>
+<div data-ficha="q1" data-nombre="¿Devuelve True?"><p>Si <code>es_perfil()</code> devuelve <code>True</code>, la posición se pinta y no se pregunta nada más. Si devuelve <code>False</code>, aún puede estar en el relleno.</p></div>
+<div data-ficha="f2" data-nombre="es_relleno()"><p>Pregunta si la posición está entre los dos lados, más cerca del eje que el perfil: la distancia es menor que la fila.</p></div>
+<div data-ficha="q2" data-nombre="¿Devuelve True?"><p>Si <code>es_relleno()</code> devuelve <code>True</code>, la posición se pinta. Si devuelve <code>False</code>, la posición está más lejos del eje que el perfil, fuera de la pirámide: se escriben dos espacios.</p></div>
 </div>
 </figure>
 
@@ -2999,7 +3312,7 @@ Los bucles y la llamada a [`distancia_al_eje()`](#e12-distancia_al_eje) son los 
 
 <figure class="diagrama fd-centro" data-diagrama>
 <svg class="vertical" viewBox="0 0 660 917.0" role="img" aria-label="Diagrama de flujo de la figura 12: los dos bucles anidados y, dentro, la llamada a distancia_al_eje() y las llamadas a es_perfil(), es_base(); con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
-<defs><marker id="pt-f12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<defs><marker id="pt-f12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f12-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f12-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
 <text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
@@ -3020,8 +3333,8 @@ Los bucles y la llamada a [`distancia_al_eje()`](#e12-distancia_al_eje) son los 
 <text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
 </g>
 <path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f12-si)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
 <g data-nodo="ac">
 <rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
@@ -3037,8 +3350,8 @@ Los bucles y la llamada a [`distancia_al_eje()`](#e12-distancia_al_eje) son los 
 <text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
 </g>
 <path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
+<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f12-si)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
 <g data-nodo="a1">
 <rect class="d-caja" x="235.0" y="416.0" width="190" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <line x1="244.0" y1="416.0" x2="244.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
@@ -3071,8 +3384,8 @@ Los bucles y la llamada a [`distancia_al_eje()`](#e12-distancia_al_eje) son los 
 <text x="480" y="593.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿True?</text>
 </g>
 <path data-de="f2" data-a="q2" d="M405.0,588.0 L430.0,588.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<path data-de="q1" data-a="f2" d="M480,543.0 L480,553.0 L330,553.0 L330,563.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<text x="488" y="551.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
+<path data-de="q1" data-a="f2" d="M480,543.0 L480,553.0 L330,553.0 L330,563.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f12-no)"/>
+<text x="488" y="551.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
 <g data-nodo="pa">
 <rect class="d-caja" x="350.0" y="686.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="440" y="716.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("* ", end="")</text>
@@ -3081,12 +3394,12 @@ Los bucles y la llamada a [`distancia_al_eje()`](#e12-distancia_al_eje) son los 
 <rect class="d-caja" x="130.0" y="686.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="220" y="716.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("  ", end="")</text>
 </g>
-<path data-de="q1" data-a="pa" d="M530.0,515.0 L618,515.0 L618,711.0 L530,711.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<text x="534.0" y="507.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pa" d="M530.0,588.0 L618,588.0 L618,711.0 L530,711.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<text x="534.0" y="580.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pe" d="M480,616.0 L480,626.0 L220,626.0 L220,686.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<text x="488" y="624.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
+<path data-de="q1" data-a="pa" d="M530.0,515.0 L618,515.0 L618,711.0 L530,711.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f12-si)"/>
+<text x="534.0" y="507.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pa" d="M530.0,588.0 L618,588.0 L618,711.0 L530,711.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f12-si)"/>
+<text x="534.0" y="580.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pe" d="M480,616.0 L480,626.0 L220,626.0 L220,686.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f12-no)"/>
+<text x="488" y="624.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
 <g><circle cx="330" cy="758.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
 <path data-de="pa" data-a="u" d="M440,736.0 L440,758.0 L336,758.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
 <path data-de="pe" data-a="u" d="M220,736.0 L220,758.0 L324,758.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
@@ -3117,31 +3430,31 @@ Los bucles y la llamada a [`distancia_al_eje()`](#e12-distancia_al_eje) son los 
 <text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
 </g>
 <path data-de="cc" data-a="bc" d="M220,805.0 L34,805.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f12-no)"/>
+<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
 <path data-de="pn" data-a="cf" d="M636,376.0 L636,869.0 L440,869.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
 <path data-de="cf" data-a="bf" d="M220,869.0 L10,869.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f12)"/>
-<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f12-no)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
 </svg>
 <figcaption>El algoritmo de la figura 12.</figcaption>
 <div class="d-fichas" hidden>
-<div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
-<div data-ficha="af" data-nombre="Paso 1, filas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bf" data-nombre="Paso 2, filas: condición">Condición del bucle.</div>
-<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bc" data-nombre="Paso 4, columnas: condición">Condición del bucle.</div>
-<div data-ficha="pa" data-nombre="Escribir un asterisco">Escribe un asterisco.</div>
-<div data-ficha="pe" data-nombre="Escribir dos espacios">Escribe dos espacios.</div>
-<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento">Paso a la siguiente.</div>
-<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea">Lo que se repite en las filas.</div>
-<div data-ficha="cf" data-nombre="Paso 8, filas: incremento">Paso a la siguiente.</div>
-<div data-ficha="fin" data-nombre="Fin">Fin.</div>
-<div data-ficha="a1" data-nombre="distancia_al_eje()">Llamada a la función.</div>
-<div data-ficha="f1" data-nombre="Paso 5, columnas: es_perfil()">Llamada a la función.</div>
-<div data-ficha="q1" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
-<div data-ficha="f2" data-nombre="es_base()">Llamada a la función.</div>
-<div data-ficha="q2" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
+<div data-ficha="inicio" data-nombre="Inicio"><p>Empieza el programa, con las medidas ya fijadas: <code>tamano = 5</code>, con 5 filas y 9 columnas (<code>2 * tamano - 1</code>).</p></div>
+<div data-ficha="af" data-nombre="Paso 1, filas: inicialización"><p>La primera fila que se dibuja es la 0, la de arriba. <code>fila</code> dice en qué fila estamos.</p></div>
+<div data-ficha="bf" data-nombre="Paso 2, filas: condición"><p>Pregunta si quedan filas por dibujar. Con 5 filas, es verdadero de la 0 a la 4; cuando <code>fila</code> vale 5, es falso y el programa termina.</p></div>
+<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización"><p>Cada fila vuelve a empezar por la columna 0, la de la izquierda. Por eso este paso está dentro del bucle de las filas.</p></div>
+<div data-ficha="bc" data-nombre="Paso 4, columnas: condición"><p>Pregunta si quedan columnas en esta fila. La figura ocupa 9 columnas (<code>2 * tamano - 1</code>), de la 0 a la 8: es verdadero hasta la 8; cuando <code>columna</code> vale 9, la fila está completa y se pasa al salto de línea.</p></div>
+<div data-ficha="pa" data-nombre="Escribir un asterisco"><p>La posición es de la figura: se escribe un asterisco y un espacio, en la misma línea.</p></div>
+<div data-ficha="pe" data-nombre="Escribir dos espacios"><p>La posición no es de la figura: se escriben dos espacios, el mismo ancho que «* ». Así las posiciones siguientes no se corren a la izquierda.</p></div>
+<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento"><p>Suma 1 a <code>columna</code> para pasar a la posición de la derecha y vuelve a preguntar si quedan columnas.</p></div>
+<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea"><p>La fila está completa: salta a la línea siguiente para escribir la otra fila debajo. Se ejecuta una vez por fila, fuera del bucle de las columnas.</p></div>
+<div data-ficha="cf" data-nombre="Paso 8, filas: incremento"><p>Suma 1 a <code>fila</code> para bajar a la fila siguiente y vuelve a preguntar si quedan filas.</p></div>
+<div data-ficha="fin" data-nombre="Fin"><p>Ya no quedan filas: la figura está completa en la consola.</p></div>
+<div data-ficha="a1" data-nombre="distancia_al_eje()"><p>Calcula a cuántas columnas está la posición del eje, la columna central (la 4). Da lo mismo a la izquierda que a la derecha: así una sola condición vale para los dos lados de la pirámide.</p></div>
+<div data-ficha="f1" data-nombre="Paso 5, columnas: es_perfil()"><p>Pregunta si la posición está en el perfil, los dos lados inclinados. El perfil empieza en el eje y se aleja 1 en cada fila: en la fila 2 está a distancia 2. Por eso la distancia es igual a la fila.</p></div>
+<div data-ficha="q1" data-nombre="¿Devuelve True?"><p>Si <code>es_perfil()</code> devuelve <code>True</code>, la posición se pinta y no se pregunta nada más. Si devuelve <code>False</code>, se pregunta por la base.</p></div>
+<div data-ficha="f2" data-nombre="es_base()"><p>Pregunta si la posición está en la base, la última fila (la 4), que cierra la pirámide por abajo.</p></div>
+<div data-ficha="q2" data-nombre="¿Devuelve True?"><p>Si <code>es_base()</code> devuelve <code>True</code>, la posición se pinta. Si devuelve <code>False</code>, la posición es del hueco o de fuera de la pirámide: se escriben dos espacios.</p></div>
 </div>
 </figure>
 
@@ -3927,7 +4240,7 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama). Antes de pregu
 
 <figure class="diagrama fd-centro" data-diagrama>
 <svg class="vertical" viewBox="0 0 660 991.0" role="img" aria-label="Diagrama de flujo de la figura 15: los dos bucles anidados y, dentro, las dos llamadas a distancia_al_eje() y las llamadas a es_perfil(), es_relleno(); con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
-<defs><marker id="pt-f15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<defs><marker id="pt-f15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f15-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f15-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
 <text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
@@ -3948,8 +4261,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama). Antes de pregu
 <text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
 </g>
 <path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f15-si)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
 <g data-nodo="ac">
 <rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
@@ -3965,8 +4278,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama). Antes de pregu
 <text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
 </g>
 <path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
+<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f15-si)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
 <g data-nodo="a1">
 <rect class="d-caja" x="235.0" y="416.0" width="190" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <line x1="244.0" y1="416.0" x2="244.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
@@ -4006,8 +4319,8 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama). Antes de pregu
 <text x="480" y="667.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿True?</text>
 </g>
 <path data-de="f2" data-a="q2" d="M405.0,662.0 L430.0,662.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<path data-de="q1" data-a="f2" d="M480,617.0 L480,627.0 L330,627.0 L330,637.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<text x="488" y="625.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
+<path data-de="q1" data-a="f2" d="M480,617.0 L480,627.0 L330,627.0 L330,637.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f15-no)"/>
+<text x="488" y="625.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
 <g data-nodo="pa">
 <rect class="d-caja" x="350.0" y="760.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="440" y="790.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("* ", end="")</text>
@@ -4016,12 +4329,12 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama). Antes de pregu
 <rect class="d-caja" x="130.0" y="760.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="220" y="790.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("  ", end="")</text>
 </g>
-<path data-de="q1" data-a="pa" d="M530.0,589.0 L618,589.0 L618,785.0 L530,785.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<text x="534.0" y="581.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pa" d="M530.0,662.0 L618,662.0 L618,785.0 L530,785.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<text x="534.0" y="654.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pe" d="M480,690.0 L480,700.0 L220,700.0 L220,760.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<text x="488" y="698.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
+<path data-de="q1" data-a="pa" d="M530.0,589.0 L618,589.0 L618,785.0 L530,785.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f15-si)"/>
+<text x="534.0" y="581.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pa" d="M530.0,662.0 L618,662.0 L618,785.0 L530,785.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f15-si)"/>
+<text x="534.0" y="654.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pe" d="M480,690.0 L480,700.0 L220,700.0 L220,760.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f15-no)"/>
+<text x="488" y="698.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
 <g><circle cx="330" cy="832.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
 <path data-de="pa" data-a="u" d="M440,810.0 L440,832.0 L336,832.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
 <path data-de="pe" data-a="u" d="M220,810.0 L220,832.0 L324,832.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
@@ -4052,32 +4365,32 @@ Los bucles son los del [diagrama de la sección 2](#e2-diagrama). Antes de pregu
 <text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
 </g>
 <path data-de="cc" data-a="bc" d="M220,879.0 L34,879.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f15-no)"/>
+<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
 <path data-de="pn" data-a="cf" d="M636,376.0 L636,943.0 L440,943.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
 <path data-de="cf" data-a="bf" d="M220,943.0 L10,943.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f15)"/>
-<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f15-no)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
 </svg>
 <figcaption>El algoritmo de la figura 15.</figcaption>
 <div class="d-fichas" hidden>
-<div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
-<div data-ficha="af" data-nombre="Paso 1, filas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bf" data-nombre="Paso 2, filas: condición">Condición del bucle.</div>
-<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bc" data-nombre="Paso 4, columnas: condición">Condición del bucle.</div>
-<div data-ficha="pa" data-nombre="Escribir un asterisco">Escribe un asterisco.</div>
-<div data-ficha="pe" data-nombre="Escribir dos espacios">Escribe dos espacios.</div>
-<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento">Paso a la siguiente.</div>
-<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea">Lo que se repite en las filas.</div>
-<div data-ficha="cf" data-nombre="Paso 8, filas: incremento">Paso a la siguiente.</div>
-<div data-ficha="fin" data-nombre="Fin">Fin.</div>
-<div data-ficha="a1" data-nombre="distancia_al_eje()">Llamada a la función.</div>
-<div data-ficha="a2" data-nombre="distancia_al_eje()">Llamada a la función.</div>
-<div data-ficha="f1" data-nombre="Paso 5, columnas: es_perfil()">Llamada a la función.</div>
-<div data-ficha="q1" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
-<div data-ficha="f2" data-nombre="es_relleno()">Llamada a la función.</div>
-<div data-ficha="q2" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
+<div data-ficha="inicio" data-nombre="Inicio"><p>Empieza el programa, con las medidas ya fijadas: <code>tamano = 5</code>, con 9 filas y 9 columnas (<code>2 * tamano - 1</code>).</p></div>
+<div data-ficha="af" data-nombre="Paso 1, filas: inicialización"><p>La primera fila que se dibuja es la 0, la de arriba. <code>fila</code> dice en qué fila estamos.</p></div>
+<div data-ficha="bf" data-nombre="Paso 2, filas: condición"><p>Pregunta si quedan filas por dibujar. Con 9 filas, es verdadero de la 0 a la 8; cuando <code>fila</code> vale 9, es falso y el programa termina.</p></div>
+<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización"><p>Cada fila vuelve a empezar por la columna 0, la de la izquierda. Por eso este paso está dentro del bucle de las filas.</p></div>
+<div data-ficha="bc" data-nombre="Paso 4, columnas: condición"><p>Pregunta si quedan columnas en esta fila. La figura ocupa 9 columnas (<code>2 * tamano - 1</code>), de la 0 a la 8: es verdadero hasta la 8; cuando <code>columna</code> vale 9, la fila está completa y se pasa al salto de línea.</p></div>
+<div data-ficha="pa" data-nombre="Escribir un asterisco"><p>La posición es de la figura: se escribe un asterisco y un espacio, en la misma línea.</p></div>
+<div data-ficha="pe" data-nombre="Escribir dos espacios"><p>La posición no es de la figura: se escriben dos espacios, el mismo ancho que «* ». Así las posiciones siguientes no se corren a la izquierda.</p></div>
+<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento"><p>Suma 1 a <code>columna</code> para pasar a la posición de la derecha y vuelve a preguntar si quedan columnas.</p></div>
+<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea"><p>La fila está completa: salta a la línea siguiente para escribir la otra fila debajo. Se ejecuta una vez por fila, fuera del bucle de las columnas.</p></div>
+<div data-ficha="cf" data-nombre="Paso 8, filas: incremento"><p>Suma 1 a <code>fila</code> para bajar a la fila siguiente y vuelve a preguntar si quedan filas.</p></div>
+<div data-ficha="fin" data-nombre="Fin"><p>Ya no quedan filas: la figura está completa en la consola.</p></div>
+<div data-ficha="a1" data-nombre="distancia_al_eje()"><p>Calcula a cuántas filas está la posición del eje horizontal, la fila central (la 4). Da lo mismo arriba que abajo.</p></div>
+<div data-ficha="a2" data-nombre="distancia_al_eje()"><p>Calcula a cuántas columnas está la posición del eje vertical, la columna central (la 4). Da lo mismo a la izquierda que a la derecha. Con las dos distancias, una sola condición vale para las cuatro partes del rombo.</p></div>
+<div data-ficha="f1" data-nombre="Paso 5, columnas: es_perfil()"><p>Pregunta si la posición está en el perfil, el borde del rombo. En el perfil, al alejarse 1 de un eje se acerca 1 al otro: la suma de las dos distancias es siempre 4 (<code>tamano - 1</code>).</p></div>
+<div data-ficha="q1" data-nombre="¿Devuelve True?"><p>Si <code>es_perfil()</code> devuelve <code>True</code>, la posición se pinta y no se pregunta nada más. Si devuelve <code>False</code>, aún puede estar en el relleno.</p></div>
+<div data-ficha="f2" data-nombre="es_relleno()"><p>Pregunta si la posición está dentro del rombo, más cerca del centro que el perfil: la suma de las dos distancias es menor que 4.</p></div>
+<div data-ficha="q2" data-nombre="¿Devuelve True?"><p>Si <code>es_relleno()</code> devuelve <code>True</code>, la posición se pinta. Si devuelve <code>False</code>, la suma es mayor que 4 y la posición está fuera, en una esquina: se escriben dos espacios.</p></div>
 </div>
 </figure>
 
@@ -4386,7 +4699,7 @@ Las dos distancias se calculan como en la [sección 11](#e11-distancia).
 
 |||
 
-<figure class="ft-fig"><table class="ft" style="--cols:10;--rows:10" aria-label="Figura 16 con sus dos ejes, la fila 4 y la columna 4. La marca 1 es la fila 7, columna 5, que se pinta. La última columna tiene su distancia al eje horizontal, 3, y la última fila, su distancia al vertical, 1."><thead><tr><td class="ft-esq"></td><th scope="col">C0</th><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C3</th><th scope="col">C4</th><th scope="col">C5</th><th scope="col">C6</th><th scope="col">C7</th><th scope="col">C8</th><th scope="col"><span class="cm-sr">distancia</span></th></tr></thead><tbody><tr><th scope="row">F0</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F1</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F2</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F3</th><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F4</th><td class="ft-c ft-p ft-t4">*</td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4">*</td><td class="ft-c "></td></tr><tr><th scope="row">F5</th><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F6</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F7</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-r"><span class="cm-m ft-m">1</span></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ">3</td></tr><tr><th scope="row">F8</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row" class="ft-et">distancia</th><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c ">1</td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td></tr></tbody></table><figcaption>La <span class="cm-m cm-ref">1</span>, a distancia 3 de la F4 y a 1 de la C4.</figcaption></figure>
+<figure class="ft-fig"><table class="ft" style="--cols:10;--rows:10" aria-label="Figura 16 con sus dos ejes, la fila 4 y la columna 4. La marca 1 es la fila 7, columna 5, que se pinta. La última columna tiene su distancia al eje horizontal, 3, y la última fila, su distancia al vertical, 1."><thead><tr><td class="ft-esq"></td><th scope="col">C0</th><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C3</th><th scope="col">C4</th><th scope="col">C5</th><th scope="col">C6</th><th scope="col">C7</th><th scope="col">C8</th><th scope="col"><span class="cm-sr">distancia</span></th></tr></thead><tbody><tr><th scope="row">F0</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F1</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F2</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F3</th><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F4</th><td class="ft-c ft-p ft-t4">*</td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p ft-t4">*</td><td class="ft-c "></td></tr><tr><th scope="row">F5</th><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F6</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row">F7</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p">*</td><td class="ft-c ft-p ft-t4"></td><td class="ft-c ft-r"><span class="cm-m ft-m">1</span></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ">3</td></tr><tr><th scope="row">F8</th><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p ft-t4">*</td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c ft-p"></td><td class="ft-c "></td></tr><tr><th scope="row" class="ft-et ft-et-dentro"><span>distancia</span></th><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c ">1</td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td><td class="ft-c "></td></tr></tbody></table><figcaption>La <span class="cm-m cm-ref">1</span>, a distancia 3 de la F4 y a 1 de la C4.</figcaption></figure>
 
 :::
 
@@ -4396,7 +4709,7 @@ Las dos distancias se calculan como en la [sección 11](#e11-distancia).
 
 <div class="exp-centro" markdown="1">
 
-Los bucles y las dos llamadas a [`distancia_al_eje()`](#e16-distancia_al_eje) son los del [diagrama de la sección 15](#e15-diagrama).
+Los pasos <span class="cm-m cm-ref" aria-hidden="true">1</span><span class="cm-sr">paso 1</span> a <span class="cm-m cm-ref" aria-hidden="true">4</span><span class="cm-sr">paso 4</span> y <span class="cm-m cm-ref" aria-hidden="true">6</span><span class="cm-sr">paso 6</span> a <span class="cm-m cm-ref" aria-hidden="true">8</span><span class="cm-sr">paso 8</span>, los de los bucles, y las dos llamadas a [`distancia_al_eje()`](#e16-distancia_al_eje) son los del [diagrama de la sección 15](#e15-diagrama): ya están explicados allí. Lo nuevo es el <span class="cm-m cm-ref" aria-hidden="true">5</span><span class="cm-sr">paso 5</span>.
 
 <span class="cm-m" aria-hidden="true">5</span><span class="cm-sr">Paso 5. </span>**Columnas.** Después de calcular las dos distancias, se llama a [`es_perfil()`](#e16-es_perfil) (¿está en el perfil?). Con `True` se escribe `* `; con `False`, dos espacios.
 
@@ -4406,7 +4719,7 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e16-distancia_al_eje) so
 
 <figure class="diagrama fd-centro" data-diagrama>
 <svg class="vertical" viewBox="0 0 660 918.0" role="img" aria-label="Diagrama de flujo de la figura 16: los dos bucles anidados y, dentro, las dos llamadas a distancia_al_eje() y las llamadas a es_perfil(); con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
-<defs><marker id="pt-f16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<defs><marker id="pt-f16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f16-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f16-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
 <text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
@@ -4427,8 +4740,8 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e16-distancia_al_eje) so
 <text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
 </g>
 <path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f16-si)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
 <g data-nodo="ac">
 <rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
@@ -4444,8 +4757,8 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e16-distancia_al_eje) so
 <text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
 </g>
 <path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
+<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f16-si)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
 <g data-nodo="a1">
 <rect class="d-caja" x="235.0" y="416.0" width="190" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <line x1="244.0" y1="416.0" x2="244.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
@@ -4482,10 +4795,10 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e16-distancia_al_eje) so
 <rect class="d-caja" x="130.0" y="687.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="220" y="717.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("  ", end="")</text>
 </g>
-<path data-de="q1" data-a="pa" d="M530.0,589.0 L618,589.0 L618,712.0 L530,712.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<text x="534.0" y="581.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
-<path data-de="q1" data-a="pe" d="M480,617.0 L480,627.0 L220,627.0 L220,687.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<text x="488" y="625.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="pe">FALSO</text>
+<path data-de="q1" data-a="pa" d="M530.0,589.0 L618,589.0 L618,712.0 L530,712.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f16-si)"/>
+<text x="534.0" y="581.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
+<path data-de="q1" data-a="pe" d="M480,617.0 L480,627.0 L220,627.0 L220,687.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f16-no)"/>
+<text x="488" y="625.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q1" data-a="pe">FALSO</text>
 <g><circle cx="330" cy="759.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
 <path data-de="pa" data-a="u" d="M440,737.0 L440,759.0 L336,759.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
 <path data-de="pe" data-a="u" d="M220,737.0 L220,759.0 L324,759.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
@@ -4516,30 +4829,30 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e16-distancia_al_eje) so
 <text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
 </g>
 <path data-de="cc" data-a="bc" d="M220,806.0 L34,806.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f16-no)"/>
+<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
 <path data-de="pn" data-a="cf" d="M636,376.0 L636,870.0 L440,870.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
 <path data-de="cf" data-a="bf" d="M220,870.0 L10,870.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f16)"/>
-<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f16-no)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
 </svg>
 <figcaption>El algoritmo de la figura 16.</figcaption>
 <div class="d-fichas" hidden>
-<div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
-<div data-ficha="af" data-nombre="Paso 1, filas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bf" data-nombre="Paso 2, filas: condición">Condición del bucle.</div>
-<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bc" data-nombre="Paso 4, columnas: condición">Condición del bucle.</div>
-<div data-ficha="pa" data-nombre="Escribir un asterisco">Escribe un asterisco.</div>
-<div data-ficha="pe" data-nombre="Escribir dos espacios">Escribe dos espacios.</div>
-<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento">Paso a la siguiente.</div>
-<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea">Lo que se repite en las filas.</div>
-<div data-ficha="cf" data-nombre="Paso 8, filas: incremento">Paso a la siguiente.</div>
-<div data-ficha="fin" data-nombre="Fin">Fin.</div>
-<div data-ficha="a1" data-nombre="distancia_al_eje()">Llamada a la función.</div>
-<div data-ficha="a2" data-nombre="distancia_al_eje()">Llamada a la función.</div>
-<div data-ficha="f1" data-nombre="Paso 5, columnas: es_perfil()">Llamada a la función.</div>
-<div data-ficha="q1" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
+<div data-ficha="inicio" data-nombre="Inicio"><p>Empieza el programa, con las medidas ya fijadas: <code>tamano = 5</code>, con 9 filas y 9 columnas (<code>2 * tamano - 1</code>).</p></div>
+<div data-ficha="af" data-nombre="Paso 1, filas: inicialización"><p>La primera fila que se dibuja es la 0, la de arriba. <code>fila</code> dice en qué fila estamos.</p></div>
+<div data-ficha="bf" data-nombre="Paso 2, filas: condición"><p>Pregunta si quedan filas por dibujar. Con 9 filas, es verdadero de la 0 a la 8; cuando <code>fila</code> vale 9, es falso y el programa termina.</p></div>
+<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización"><p>Cada fila vuelve a empezar por la columna 0, la de la izquierda. Por eso este paso está dentro del bucle de las filas.</p></div>
+<div data-ficha="bc" data-nombre="Paso 4, columnas: condición"><p>Pregunta si quedan columnas en esta fila. La figura ocupa 9 columnas (<code>2 * tamano - 1</code>), de la 0 a la 8: es verdadero hasta la 8; cuando <code>columna</code> vale 9, la fila está completa y se pasa al salto de línea.</p></div>
+<div data-ficha="pa" data-nombre="Escribir un asterisco"><p>La posición es de la figura: se escribe un asterisco y un espacio, en la misma línea.</p></div>
+<div data-ficha="pe" data-nombre="Escribir dos espacios"><p>La posición no es de la figura: se escriben dos espacios, el mismo ancho que «* ». Así las posiciones siguientes no se corren a la izquierda.</p></div>
+<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento"><p>Suma 1 a <code>columna</code> para pasar a la posición de la derecha y vuelve a preguntar si quedan columnas.</p></div>
+<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea"><p>La fila está completa: salta a la línea siguiente para escribir la otra fila debajo. Se ejecuta una vez por fila, fuera del bucle de las columnas.</p></div>
+<div data-ficha="cf" data-nombre="Paso 8, filas: incremento"><p>Suma 1 a <code>fila</code> para bajar a la fila siguiente y vuelve a preguntar si quedan filas.</p></div>
+<div data-ficha="fin" data-nombre="Fin"><p>Ya no quedan filas: la figura está completa en la consola.</p></div>
+<div data-ficha="a1" data-nombre="distancia_al_eje()"><p>Calcula a cuántas filas está la posición del eje horizontal, la fila central (la 4). Da lo mismo arriba que abajo.</p></div>
+<div data-ficha="a2" data-nombre="distancia_al_eje()"><p>Calcula a cuántas columnas está la posición del eje vertical, la columna central (la 4). Da lo mismo a la izquierda que a la derecha. Con las dos distancias, una sola condición vale para las cuatro partes del rombo.</p></div>
+<div data-ficha="f1" data-nombre="Paso 5, columnas: es_perfil()"><p>Pregunta si la posición está en el perfil, el borde del rombo. En el perfil, al alejarse 1 de un eje se acerca 1 al otro: la suma de las dos distancias es siempre 4 (<code>tamano - 1</code>). En el rombo hueco es lo único que se dibuja.</p></div>
+<div data-ficha="q1" data-nombre="¿Devuelve True?"><p>Si <code>es_perfil()</code> devuelve <code>True</code>, la posición se pinta. Si devuelve <code>False</code>, la posición está dentro del rombo (suma menor que 4) o fuera (mayor): se escriben dos espacios.</p></div>
 </div>
 </figure>
 
@@ -4547,7 +4860,7 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e16-distancia_al_eje) so
 
 ### La función `es_perfil()` {#e16-es_perfil}
 
-Es la misma que en la [sección 15](#e15-es_perfil): devuelve `True` si las dos distancias suman `tamano - 1`.
+Es la misma que en la [sección 15](#e15-es_perfil): devuelve `True` si las dos distancias suman `tamano - 1`. `True` quiere decir que la posición está en el perfil, el borde del rombo, y se pinta; `False`, que está dentro o fuera y va en blanco.
 
 ### La función `distancia_al_eje()` {#e16-distancia_al_eje}
 
@@ -4577,7 +4890,7 @@ Una posición se pinta si está en el perfil: solo hay una pregunta.
 
 Observa cómo los cuatro lados salen de una sola pregunta. «Ver la simetría» dibuja los dos ejes y las dos distancias de la posición actual.
 
-<div class="cuadricula" data-figura="rombo" data-modos="hueco" data-tamanos="3,4,5,6,7" data-defecto="5">
+<div class="cuadricula" data-figura="rombo" data-modos="hueco" data-tamanos="3,4,5,6,7" data-defecto="5" data-colores="si">
 <div class="cuadricula-fija">
 <figure class="vertical">
 <svg viewBox="0 0 560 486" role="img" aria-label="Rombo hueco: cuadrícula de 9 filas y 9 columnas, con las posiciones pintadas y la parte de la figura a la que pertenece cada una">
@@ -4937,7 +5250,7 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e17-distancia_al_eje) so
 
 <figure class="diagrama fd-centro" data-diagrama>
 <svg class="vertical" viewBox="0 0 660 991.0" role="img" aria-label="Diagrama de flujo de la figura 17: los dos bucles anidados y, dentro, las dos llamadas a distancia_al_eje() y las llamadas a es_tapa(), es_lateral(); con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
-<defs><marker id="pt-f17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<defs><marker id="pt-f17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker><marker id="pt-f17-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-si, #1f812d)"/></marker><marker id="pt-f17-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--flecha-no, #c62828)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
 <text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
@@ -4958,8 +5271,8 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e17-distancia_al_eje) so
 <text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
 </g>
 <path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f17-si)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
 <g data-nodo="ac">
 <rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
@@ -4975,8 +5288,8 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e17-distancia_al_eje) so
 <text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
 </g>
 <path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
+<path data-de="bc" data-a="a1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f17-si)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="bc" data-a="a1">VERDADERO</text>
 <g data-nodo="a1">
 <rect class="d-caja" x="235.0" y="416.0" width="190" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <line x1="244.0" y1="416.0" x2="244.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
@@ -5016,8 +5329,8 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e17-distancia_al_eje) so
 <text x="480" y="667.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿True?</text>
 </g>
 <path data-de="f2" data-a="q2" d="M405.0,662.0 L430.0,662.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<path data-de="q1" data-a="f2" d="M480,617.0 L480,627.0 L330,627.0 L330,637.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<text x="488" y="625.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
+<path data-de="q1" data-a="f2" d="M480,617.0 L480,627.0 L330,627.0 L330,637.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f17-no)"/>
+<text x="488" y="625.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q1" data-a="f2">FALSO</text>
 <g data-nodo="pa">
 <rect class="d-caja" x="350.0" y="760.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="440" y="790.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("* ", end="")</text>
@@ -5026,12 +5339,12 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e17-distancia_al_eje) so
 <rect class="d-caja" x="130.0" y="760.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
 <text x="220" y="790.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">print("  ", end="")</text>
 </g>
-<path data-de="q1" data-a="pa" d="M530.0,589.0 L618,589.0 L618,785.0 L530,785.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<text x="534.0" y="581.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pa" d="M530.0,662.0 L618,662.0 L618,785.0 L530,785.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<text x="534.0" y="654.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
-<path data-de="q2" data-a="pe" d="M480,690.0 L480,700.0 L220,700.0 L220,760.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<text x="488" y="698.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
+<path data-de="q1" data-a="pa" d="M530.0,589.0 L618,589.0 L618,785.0 L530,785.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f17-si)"/>
+<text x="534.0" y="581.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q1" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pa" d="M530.0,662.0 L618,662.0 L618,785.0 L530,785.0" fill="none" stroke-width="2" style="stroke:var(--flecha-si, #1f812d)" marker-end="url(#pt-f17-si)"/>
+<text x="534.0" y="654.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-si, #1f812d);white-space:pre" data-de="q2" data-a="pa">VERDADERO</text>
+<path data-de="q2" data-a="pe" d="M480,690.0 L480,700.0 L220,700.0 L220,760.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f17-no)"/>
+<text x="488" y="698.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="q2" data-a="pe">FALSO</text>
 <g><circle cx="330" cy="832.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
 <path data-de="pa" data-a="u" d="M440,810.0 L440,832.0 L336,832.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
 <path data-de="pe" data-a="u" d="M220,810.0 L220,832.0 L324,832.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
@@ -5062,32 +5375,32 @@ Los bucles y las dos llamadas a [`distancia_al_eje()`](#e17-distancia_al_eje) so
 <text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
 </g>
 <path data-de="cc" data-a="bc" d="M220,879.0 L34,879.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="bc" data-a="pn" d="M520,349.0 L562,349.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f17-no)"/>
+<text x="533" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
 <path data-de="pn" data-a="cf" d="M636,376.0 L636,943.0 L440,943.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
 <path data-de="cf" data-a="bf" d="M220,943.0 L10,943.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f17)"/>
-<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--flecha-no, #c62828)" marker-end="url(#pt-f17-no)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--flecha-no, #c62828);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
 </svg>
 <figcaption>El algoritmo de la figura 17.</figcaption>
 <div class="d-fichas" hidden>
-<div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
-<div data-ficha="af" data-nombre="Paso 1, filas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bf" data-nombre="Paso 2, filas: condición">Condición del bucle.</div>
-<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización">Inicio de la cuenta.</div>
-<div data-ficha="bc" data-nombre="Paso 4, columnas: condición">Condición del bucle.</div>
-<div data-ficha="pa" data-nombre="Escribir un asterisco">Escribe un asterisco.</div>
-<div data-ficha="pe" data-nombre="Escribir dos espacios">Escribe dos espacios.</div>
-<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento">Paso a la siguiente.</div>
-<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea">Lo que se repite en las filas.</div>
-<div data-ficha="cf" data-nombre="Paso 8, filas: incremento">Paso a la siguiente.</div>
-<div data-ficha="fin" data-nombre="Fin">Fin.</div>
-<div data-ficha="a1" data-nombre="distancia_al_eje()">Llamada a la función.</div>
-<div data-ficha="a2" data-nombre="distancia_al_eje()">Llamada a la función.</div>
-<div data-ficha="f1" data-nombre="Paso 5, columnas: es_tapa()">Llamada a la función.</div>
-<div data-ficha="q1" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
-<div data-ficha="f2" data-nombre="es_lateral()">Llamada a la función.</div>
-<div data-ficha="q2" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
+<div data-ficha="inicio" data-nombre="Inicio"><p>Empieza el programa, con las medidas ya fijadas: <code>tamano = 11</code>, con 11 filas y 11 columnas.</p></div>
+<div data-ficha="af" data-nombre="Paso 1, filas: inicialización"><p>La primera fila que se dibuja es la 0, la de arriba. <code>fila</code> dice en qué fila estamos.</p></div>
+<div data-ficha="bf" data-nombre="Paso 2, filas: condición"><p>Pregunta si quedan filas por dibujar. Con 11 filas, es verdadero de la 0 a la 10; cuando <code>fila</code> vale 11, es falso y el programa termina.</p></div>
+<div data-ficha="ac" data-nombre="Paso 3, columnas: inicialización"><p>Cada fila vuelve a empezar por la columna 0, la de la izquierda. Por eso este paso está dentro del bucle de las filas.</p></div>
+<div data-ficha="bc" data-nombre="Paso 4, columnas: condición"><p>Pregunta si quedan columnas en esta fila. Con 11 columnas, es verdadero de la 0 a la 10; cuando <code>columna</code> vale 11, la fila está completa y se pasa al salto de línea.</p></div>
+<div data-ficha="pa" data-nombre="Escribir un asterisco"><p>La posición es de la figura: se escribe un asterisco y un espacio, en la misma línea.</p></div>
+<div data-ficha="pe" data-nombre="Escribir dos espacios"><p>La posición no es de la figura: se escriben dos espacios, el mismo ancho que «* ». Así las posiciones siguientes no se corren a la izquierda.</p></div>
+<div data-ficha="cc" data-nombre="Paso 6, columnas: incremento"><p>Suma 1 a <code>columna</code> para pasar a la posición de la derecha y vuelve a preguntar si quedan columnas.</p></div>
+<div data-ficha="pn" data-nombre="Paso 7, filas: salto de línea"><p>La fila está completa: salta a la línea siguiente para escribir la otra fila debajo. Se ejecuta una vez por fila, fuera del bucle de las columnas.</p></div>
+<div data-ficha="cf" data-nombre="Paso 8, filas: incremento"><p>Suma 1 a <code>fila</code> para bajar a la fila siguiente y vuelve a preguntar si quedan filas.</p></div>
+<div data-ficha="fin" data-nombre="Fin"><p>Ya no quedan filas: la figura está completa en la consola.</p></div>
+<div data-ficha="a1" data-nombre="distancia_al_eje()"><p>Calcula a cuántas filas está la posición de la fila central (la 5). Da lo mismo arriba que abajo.</p></div>
+<div data-ficha="a2" data-nombre="distancia_al_eje()"><p>Calcula a cuántas columnas está la posición de la columna central (la 5). Da lo mismo a la izquierda que a la derecha. Con las dos distancias se tratan igual los cuatro lados de cada cuadrado.</p></div>
+<div data-ficha="f1" data-nombre="Paso 5, columnas: es_tapa()"><p>Pregunta si la posición está en un lado horizontal de alguno de los tres cuadrados. Sus lados están a distancia impar del centro (1, 3 y 5), y la tapa llega hasta las esquinas: la distancia de la columna no pasa de la de la fila.</p></div>
+<div data-ficha="q1" data-nombre="¿Devuelve True?"><p>Si <code>es_tapa()</code> devuelve <code>True</code>, la posición se pinta y no se pregunta nada más. Si devuelve <code>False</code>, aún puede estar en un lado vertical.</p></div>
+<div data-ficha="f2" data-nombre="es_lateral()"><p>Pregunta si la posición está en un lado vertical: la distancia de la columna es impar y la de la fila no pasa de ella.</p></div>
+<div data-ficha="q2" data-nombre="¿Devuelve True?"><p>Si <code>es_lateral()</code> devuelve <code>True</code>, la posición se pinta. Si devuelve <code>False</code>, la posición está entre dos cuadrados, a distancia par del centro: se escriben dos espacios.</p></div>
 </div>
 </figure>
 

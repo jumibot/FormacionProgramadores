@@ -11,11 +11,15 @@
     fila: 'fila', columna: 'columna', tamano: 'tamano',
     distFila: 'distancia_fila', distColumna: 'distancia_columna', ejeFila: 'eje_fila', ejeColumna: 'eje_columna',
     totalFilas: 'total_filas', totalColumnas: 'total_columnas',
-    distancia: 'distancia_al_eje', tapa: 'es_tapa', lateral: 'es_lateral'
+    distancia: 'distancia_al_eje', distanciaBorde: 'distancia_al_borde', tapa: 'es_tapa', lateral: 'es_lateral'
   };
 
   function eje(total) { return Math.floor((total - 1) / 2); }
   function distanciaAlEje(posicion, ejeDe) { return posicion < ejeDe ? ejeDe - posicion : posicion - ejeDe; }
+  /* Figura 17: la distancia al borde más cercano (0 en el borde). Vale con tamaños pares e impares. */
+  function distanciaAlBorde(posicion, total) { return posicion < total - 1 - posicion ? posicion : total - 1 - posicion; }
+  /* Distancia de la fila o de la columna según el modo: al borde (m.borde) o al eje. */
+  function distanciaDe(m, posicion, total) { return m.borde ? distanciaAlBorde(posicion, total) : distanciaAlEje(posicion, eje(total)); }
 
   /* Una función de la figura: nombre, letra y clase (color) de su parte, la condición tal como está en el código,
      la prueba y la cuenta con los números de la posición, y sus parámetros (si no se dicen, fila, columna y tamano). */
@@ -48,13 +52,13 @@
   function sumaMenor(a) { return fn('es_relleno', 'R', 'lleno', 'el relleno', a + ' + distancia_columna < tamano - 1',
     function (f, d, t) { return f + d < t - 1; }, function (f, d, t) { return (f + d) + ' < ' + (t - 1); }, [a, DC, T]); }
 
-  /* Figura 17: los cuadrados están a distancia impar del eje. Cada lado combina dos comparaciones con «and» y un resto de división («%»). */
-  var tapa17 = fn(NOMBRES.tapa, 'T', 'lado', 'un lado horizontal', 'distancia_fila % 2 == 1 and distancia_columna <= distancia_fila',
-    function (df, dc) { return df % 2 === 1 && dc <= df; },
-    function (df, dc) { return df + ' % 2 == 1' + (df % 2 === 1 ? ' y ' + comp(dc, '<=', df) : ''); }, [DF, DC]);
-  var lateral17 = fn(NOMBRES.lateral, 'L', 'lado', 'un lado vertical', 'distancia_columna % 2 == 1 and distancia_fila <= distancia_columna',
-    function (df, dc) { return dc % 2 === 1 && df <= dc; },
-    function (df, dc) { return dc + ' % 2 == 1' + (dc % 2 === 1 ? ' y ' + comp(df, '<=', dc) : ''); }, [DF, DC]);
+  /* Figura 17: los lados de los cuadrados están a distancia par del borde (0, 2, 4…). Cada lado combina dos comparaciones con «and» y un resto de división («%»). */
+  var tapa17 = fn(NOMBRES.tapa, 'T', 'lado', 'un lado horizontal', 'distancia_fila % 2 == 0 and distancia_fila <= distancia_columna',
+    function (df, dc) { return df % 2 === 0 && df <= dc; },
+    function (df, dc) { return df + ' % 2 == 0' + (df % 2 === 0 ? ' y ' + comp(df, '<=', dc) : ''); }, [DF, DC]);
+  var lateral17 = fn(NOMBRES.lateral, 'L', 'lado', 'un lado vertical', 'distancia_columna % 2 == 0 and distancia_columna <= distancia_fila',
+    function (df, dc) { return dc % 2 === 0 && dc <= df; },
+    function (df, dc) { return dc + ' % 2 == 0' + (dc % 2 === 0 ? ' y ' + comp(dc, '<=', df) : ''); }, [DF, DC]);
 
   var NUM = function (a) { return a; };
   var diagI = fn('es_diagonal', 'D', 'diag', 'la diagonal', 'columna == fila',
@@ -121,7 +125,7 @@
     },
     anidados: {
       filas: function (t) { return t; }, columnas: function (t) { return t; },
-      hueco: { rf: true, rc: true, op: 'or', funciones: [tapa17, lateral17], donde: 'un lado horizontal o en uno vertical' }
+      hueco: { rf: true, rc: true, borde: true, op: 'or', funciones: [tapa17, lateral17], donde: 'un lado horizontal o en uno vertical' }
     }
   };
 
@@ -155,8 +159,8 @@
   function calcularPosicion(fig, modo, t, fila, col) {
     var m = fig[modo];
     var tf = fig.filas(t), tc = fig.columnas(t);
-    var df = m.rf ? distanciaAlEje(fila, eje(tf)) : null;
-    var dc = m.rc ? distanciaAlEje(col, eje(tc)) : null;
+    var df = m.rf ? distanciaDe(m, fila, tf) : null;
+    var dc = m.rc ? distanciaDe(m, col, tc) : null;
     var ev = evaluarFunciones(m, entorno(fig, t, fila, col, df, dc));
     var valores = {}, letras = '', clase = null;
     m.funciones.forEach(function (f) { valores[f.nombre] = null; });
@@ -185,11 +189,16 @@
     medidas: 'Medidas de la figura.', eje: 'Eje de simetría: la columna central.', ejes: 'Ejes de simetría: la fila y la columna centrales.',
     filas: 'Recorre las filas de arriba abajo.', columnas: 'En cada fila, recorre las columnas de izquierda a derecha.',
     distancia: 'Distancia de la columna al eje.', distancias: 'Distancias de la fila y de la columna a sus ejes.',
+    distanciasBorde: 'Distancias de la fila y de la columna al borde más cercano.',
     linea: 'Al acabar la fila, salta a la línea siguiente.',
     donde: { 'es_tapa es_lateral': 'una tapa o en un lateral', 'es_diagonal es_relleno': 'la diagonal o en el relleno',
       'es_diagonal es_base es_lateral': 'alguno de los tres lados', 'es_perfil es_relleno': 'el perfil o en el relleno',
       'es_perfil es_base': 'el perfil o en la base', 'es_perfil': 'el perfil' }
   };
+  /* La llamada que calcula una distancia, al borde o al eje. */
+  function llamadaDist(m, pos, total, ejeDe) {
+    return m.borde ? NOMBRES.distanciaBorde + '(' + pos + ', ' + total + ')' : NOMBRES.distancia + '(' + pos + ', ' + ejeDe + ')';
+  }
   function lineasDe(fig, modo, t) {
     var m = fig[modo], L = [];
     function add(texto, tipo, paso) { L.push({ texto: texto, tipo: tipo, paso: !!paso }); }
@@ -197,12 +206,12 @@
     add(NOMBRES.tamano + ' = ' + t, 'medida');
     add(NOMBRES.totalFilas + ' = ' + (fig.textoFilas || NOMBRES.tamano), 'medida');
     add(NOMBRES.totalColumnas + ' = ' + (fig.textoColumnas || NOMBRES.tamano), 'medida');
-    if (m.rc) { add('', 'blanco'); add('# ' + (m.rf ? COMENTARIOS.ejes : COMENTARIOS.eje), 'comentario'); }
-    if (m.rf) add(NOMBRES.ejeFila + ' = (' + NOMBRES.totalFilas + ' - 1) // 2', 'medida');
-    if (m.rc) add(NOMBRES.ejeColumna + ' = (' + NOMBRES.totalColumnas + ' - 1) // 2', 'medida');
+    if (m.rc && !m.borde) { add('', 'blanco'); add('# ' + (m.rf ? COMENTARIOS.ejes : COMENTARIOS.eje), 'comentario'); }
+    if (m.rf && !m.borde) add(NOMBRES.ejeFila + ' = (' + NOMBRES.totalFilas + ' - 1) // 2', 'medida');
+    if (m.rc && !m.borde) add(NOMBRES.ejeColumna + ' = (' + NOMBRES.totalColumnas + ' - 1) // 2', 'medida');
     add('', 'blanco');
     var ayudas = [];
-    if (m.rf || m.rc) ayudas.push(NOMBRES.distancia + '()');
+    if (m.rf || m.rc) ayudas.push((m.borde ? NOMBRES.distanciaBorde : NOMBRES.distancia) + '()');
     m.funciones.forEach(function (f) { ayudas.push(f.nombre + '()'); });
     if (ayudas.length) {
       var lista = ayudas.length > 1 ? ayudas.slice(0, -1).join(', ') + ' y ' + ayudas[ayudas.length - 1] : ayudas[0];
@@ -213,9 +222,9 @@
     add('for ' + NOMBRES.fila + ' in range(' + NOMBRES.totalFilas + '):', 'for-fila', true);
     add('    # ' + COMENTARIOS.columnas, 'comentario');
     add('    for ' + NOMBRES.columna + ' in range(' + NOMBRES.totalColumnas + '):', 'for-col', true);
-    if (m.rc) add('        # ' + (m.rf ? COMENTARIOS.distancias : COMENTARIOS.distancia), 'comentario');
-    if (m.rf) add('        ' + NOMBRES.distFila + ' = ' + NOMBRES.distancia + '(' + NOMBRES.fila + ', ' + NOMBRES.ejeFila + ')', 'dist-f', true);
-    if (m.rc) add('        ' + NOMBRES.distColumna + ' = ' + NOMBRES.distancia + '(' + NOMBRES.columna + ', ' + NOMBRES.ejeColumna + ')', 'dist-c', true);
+    if (m.rc) add('        # ' + (m.borde ? COMENTARIOS.distanciasBorde : m.rf ? COMENTARIOS.distancias : COMENTARIOS.distancia), 'comentario');
+    if (m.rf) add('        ' + NOMBRES.distFila + ' = ' + llamadaDist(m, NOMBRES.fila, NOMBRES.totalFilas, NOMBRES.ejeFila), 'dist-f', true);
+    if (m.rc) add('        ' + NOMBRES.distColumna + ' = ' + llamadaDist(m, NOMBRES.columna, NOMBRES.totalColumnas, NOMBRES.ejeColumna), 'dist-c', true);
     if ((m.rf || m.rc) && m.funciones.length) add('', 'blanco');
     if (m.funciones.length) {
       var llam = m.funciones.map(function (f) { return f.nombre + '(' + f.args.join(', ') + ')'; });
@@ -232,12 +241,59 @@
     return L;
   }
 
+  /* El mismo código resumido en C++ (los .cpp de la carpeta cpp/): los mismos pasos, con sus líneas de C++. Las llaves
+     de cierre y el «} else {» no son pasos, como el «else:» de Python. */
+  function lineasCpp(fig, modo, t) {
+    var m = fig[modo], L = [];
+    function add(texto, tipo, paso) { L.push({ texto: texto, tipo: tipo, paso: !!paso }); }
+    add('// ' + COMENTARIOS.medidas, 'comentario');
+    add('int ' + NOMBRES.tamano + ' = ' + t + ';', 'medida');
+    add('int ' + NOMBRES.totalFilas + ' = ' + (fig.textoFilas || NOMBRES.tamano) + ';', 'medida');
+    add('int ' + NOMBRES.totalColumnas + ' = ' + (fig.textoColumnas || NOMBRES.tamano) + ';', 'medida');
+    if (m.rc && !m.borde) { add('', 'blanco'); add('// ' + (m.rf ? COMENTARIOS.ejes : COMENTARIOS.eje), 'comentario'); }
+    if (m.rf && !m.borde) add('int ' + NOMBRES.ejeFila + ' = (' + NOMBRES.totalFilas + ' - 1) / 2;', 'medida');
+    if (m.rc && !m.borde) add('int ' + NOMBRES.ejeColumna + ' = (' + NOMBRES.totalColumnas + ' - 1) / 2;', 'medida');
+    add('', 'blanco');
+    var ayudas = [];
+    if (m.rf || m.rc) ayudas.push((m.borde ? NOMBRES.distanciaBorde : NOMBRES.distancia) + '()');
+    m.funciones.forEach(function (f) { ayudas.push(f.nombre + '()'); });
+    if (ayudas.length) {
+      var lista = ayudas.length > 1 ? ayudas.slice(0, -1).join(', ') + ' y ' + ayudas[ayudas.length - 1] : ayudas[0];
+      add('// ' + lista + ': están en el programa completo', 'comentario');
+      add('', 'blanco');
+    }
+    add('// ' + COMENTARIOS.filas, 'comentario');
+    add('for (int ' + NOMBRES.fila + ' = 0; ' + NOMBRES.fila + ' < ' + NOMBRES.totalFilas + '; ' + NOMBRES.fila + '++) {', 'for-fila', true);
+    add('    // ' + COMENTARIOS.columnas, 'comentario');
+    add('    for (int ' + NOMBRES.columna + ' = 0; ' + NOMBRES.columna + ' < ' + NOMBRES.totalColumnas + '; ' + NOMBRES.columna + '++) {', 'for-col', true);
+    if (m.rc) add('        // ' + (m.borde ? COMENTARIOS.distanciasBorde : m.rf ? COMENTARIOS.distancias : COMENTARIOS.distancia), 'comentario');
+    if (m.rf) add('        int ' + NOMBRES.distFila + ' = ' + llamadaDist(m, NOMBRES.fila, NOMBRES.totalFilas, NOMBRES.ejeFila) + ';', 'dist-f', true);
+    if (m.rc) add('        int ' + NOMBRES.distColumna + ' = ' + llamadaDist(m, NOMBRES.columna, NOMBRES.totalColumnas, NOMBRES.ejeColumna) + ';', 'dist-c', true);
+    if ((m.rf || m.rc) && m.funciones.length) add('', 'blanco');
+    if (m.funciones.length) {
+      var llam = m.funciones.map(function (f) { return f.nombre + '(' + f.args.join(', ') + ')'; });
+      add('        // Se pinta si la posición está en ' + (m.donde || COMENTARIOS.donde[m.funciones.map(function (f) { return f.nombre; }).join(' ')]) + '.', 'comentario');
+      add('        if (' + llam.join(m.op === 'and' ? ' && ' : ' || ') + ') {', 'if', true);
+      add('            cout << "* ";', 'print-ast', true);
+      add('        } else {', 'else');
+      add('            cout << "  ";', 'print-esp', true);
+      add('        }', 'cierre');
+    } else {
+      add('        cout << "* ";', 'print-ast', true);
+    }
+    add('    }', 'cierre');
+    add('    // ' + COMENTARIOS.linea, 'comentario');
+    add('    cout << endl;', 'print-nl', true);
+    add('}', 'cierre');
+    return L;
+  }
+
   /* Ejecuta el recorrido del programa y guarda el estado ANTES de ejecutar cada línea: la línea marcada (la siguiente), los
      valores de las variables y lo que lleva escrito la consola. Las llamadas a funciones se ejecutan de una vez. */
-  function trazar(figura, modo, t) {
+  function trazar(figura, modo, t, lenguaje) {
     var fig = FIGURAS[figura], m = fig[modo];
     var TF = fig.filas(t), TC = fig.columnas(t);
-    var L = lineasDe(fig, modo, t);
+    var L = lenguaje === 'cpp' ? lineasCpp(fig, modo, t) : lineasDe(fig, modo, t);
     var idx = {};
     L.forEach(function (l, i) { if (l.paso) idx[l.tipo] = i; });
     var datos = calcular(figura, modo, t);
@@ -263,14 +319,16 @@
         if (ci < TC) { vars.columna = ci++; cambiado = ['columna']; h.texto = 'range() da el siguiente valor: columna = ' + vars.columna + '.'; pc = primeroCuerpo; flag = vars.fila * TC + vars.columna; }
         else { h.texto = 'No quedan columnas: sale del bucle de las columnas.'; pc = idx['print-nl']; }
       } else if (tipo === 'dist-f') {
-        var ejeF = eje(TF), rf = distanciaAlEje(vars.fila, ejeF); vars.distancia_fila = rf; cambiado = ['distancia_fila'];
-        h.llamadas.push({ nombre: NOMBRES.distancia, args: [vars.fila, ejeF], ret: rf });
-        h.texto = 'distancia_fila = distancia_al_eje(' + vars.fila + ', ' + ejeF + ') = ' + rf + '.';
+        var ejeF = m.borde ? TF : eje(TF), rf = distanciaDe(m, vars.fila, TF), nF = m.borde ? NOMBRES.distanciaBorde : NOMBRES.distancia;
+        vars.distancia_fila = rf; cambiado = ['distancia_fila'];
+        h.llamadas.push({ nombre: nF, args: [vars.fila, ejeF], ret: rf });
+        h.texto = 'distancia_fila = ' + nF + '(' + vars.fila + ', ' + ejeF + ') = ' + rf + '.';
         pc = m.rc ? idx['dist-c'] : (m.funciones.length ? idx['if'] : idx['print-ast']);
       } else if (tipo === 'dist-c') {
-        var ejeC = eje(TC), rc = distanciaAlEje(vars.columna, ejeC); vars.distancia_columna = rc; cambiado = ['distancia_columna'];
-        h.llamadas.push({ nombre: NOMBRES.distancia, args: [vars.columna, ejeC], ret: rc });
-        h.texto = 'distancia_columna = distancia_al_eje(' + vars.columna + ', ' + ejeC + ') = ' + rc + '.';
+        var ejeC = m.borde ? TC : eje(TC), rc = distanciaDe(m, vars.columna, TC), nC = m.borde ? NOMBRES.distanciaBorde : NOMBRES.distancia;
+        vars.distancia_columna = rc; cambiado = ['distancia_columna'];
+        h.llamadas.push({ nombre: nC, args: [vars.columna, ejeC], ret: rc });
+        h.texto = 'distancia_columna = ' + nC + '(' + vars.columna + ', ' + ejeC + ') = ' + rc + '.';
         pc = m.funciones.length ? idx['if'] : idx['print-ast'];
       } else if (tipo === 'if') {
         var ev = evaluarFunciones(m, entorno(fig, t, vars.fila, vars.columna, vars.distancia_fila, vars.distancia_columna));
@@ -291,8 +349,8 @@
   }
 
   /* Lo que ejecuta cada paso, para compararlo con Python. */
-  function ejecuciones(figura, modo, t) {
-    var tr = trazar(figura, modo, t), out = [];
+  function ejecuciones(figura, modo, t, lenguaje) {
+    var tr = trazar(figura, modo, t, lenguaje), out = [];
     for (var i = 0; i < tr.pasos; i++) {
       out.push({ linea: tr.lineas[tr.estados[i].linea].texto, vars: tr.estados[i].vars, consola: tr.estados[i].consola, llamadas: tr.estados[i + 1].hecho.llamadas, omitidas: tr.estados[i + 1].hecho.omitidas });
     }
@@ -321,7 +379,7 @@
   }
 
   /* Colorea una línea de Python con las clases del documento (sx-…), sin copiar su código. */
-  var RE_TOKEN = /("[^"]*")|(#.*$)|\b(for|in|if|else|or|and)\b|\b(range|print|distancia_al_eje|es_tapa|es_lateral|es_diagonal|es_perfil|es_relleno|es_base)\b|\b(\d+)\b/g;
+  var RE_TOKEN_PY = /("[^"]*")|(#.*$)|\b(for|in|if|else|or|and)\b|\b(range|print|distancia_al_eje|distancia_al_borde|es_tapa|es_lateral|es_diagonal|es_perfil|es_relleno|es_base)\b|\b(\d+)\b/g;
   function conCortes(destino, s) {
     var partes = s.split('(');
     for (var i = 0; i < partes.length; i++) {
@@ -329,8 +387,10 @@
       if (i < partes.length - 1) { destino.appendChild(document.createTextNode('(')); destino.appendChild(document.createElement('wbr')); }
     }
   }
-  function colorear(linea, destino) {
-    var ult = 0, m;
+  /* La misma regla para C++: cadenas, comentarios //, palabras reservadas, funciones y números. */
+  var RE_TOKEN_CPP = /("[^"]*")|(\/\/.*$)|\b(for|int|bool|if|else|return)\b|\b(cout|endl|distancia_al_eje|distancia_al_borde|es_tapa|es_lateral|es_diagonal|es_perfil|es_relleno|es_base)\b|\b(\d+)\b/g;
+  function colorear(linea, destino, lenguaje) {
+    var ult = 0, m, RE_TOKEN = lenguaje === 'cpp' ? RE_TOKEN_CPP : RE_TOKEN_PY;
     RE_TOKEN.lastIndex = 0;
     while ((m = RE_TOKEN.exec(linea)) !== null) {
       if (m.index > ult) conCortes(destino, linea.slice(ult, m.index));
@@ -359,8 +419,13 @@
   /* ---- El código de los cuadros no se copia: se remite al repositorio. El texto que no es código se copia como siempre. ---- */
   var CODIGO_SEL = '.cm .cm-pre, .fragmento .fr-cod, .cd-codigo, .cd-s-codigo';
   var PIEZAS_SEL = '.cm-pre, .fr-cod, .cd-codigo, .cd-s-codigo, .cm-l, .fr-l, .cd-linea, .cd-s-l';
+  /* La dirección del programa del lenguaje de la caja (la que está dentro de .solo-cpp o .solo-py) o, si la caja vale para
+     los dos, del lenguaje elegido. Si la sección aún no tiene el programa de ese lenguaje, el de Python. */
   function urlCodigo(caja) {
-    var sec = caja.closest ? caja.closest('details.seccion') : null, a = sec ? sec.querySelector('a[href$=".py"]') : null;
+    var sec = caja.closest ? caja.closest('details.seccion') : null;
+    if (!sec) return '';
+    var len = caja.closest('.solo-cpp') ? 'cpp' : (caja.closest('.solo-py') ? 'py' : lenguajeActual());
+    var a = sec.querySelector('a[href$=".' + len + '"]') || sec.querySelector('a[href$=".py"]');
     return a ? a.href : '';
   }
   var avisoEl = null, avisoTxt = null, avisoMsg = null, avisoEnl = null;
@@ -500,6 +565,7 @@
 
   function Instancia(raiz) {
     var figura = raiz.getAttribute('data-figura');
+    var lenguaje = raiz.getAttribute('data-lenguaje') === 'cpp' ? 'cpp' : 'py';
     var fig = FIGURAS[figura];
     if (!fig) return;
     var modos = (raiz.getAttribute('data-modos') || 'relleno,hueco').split(',').filter(function (m) { return fig[m]; });
@@ -509,6 +575,10 @@
     var hayRef = modos.some(function (m) { return fig[m].rf || fig[m].rc; });
     var tr = null, celdas = [], cabC = [], cabF = [], total = 0, filas = 0, cols = 0, plegadoDep = null, lineasEls = [];
     var k = 0, timer = null, sim = false, celda = 40, cab = 30, foco = 0;
+    /* Opción data-colores="si" (figuras 11 a 17, las que comparan distancias): la fila y su distancia en rojo, la columna y la suya en azul,
+       con leyenda; y en el código se iluminan las variables que enseña la cuadrícula. */
+    var colores = raiz.getAttribute('data-colores') === 'si';
+    if (colores) { raiz.classList.add('cd-colores'); if (hayRef) sim = true; }
     contador++;
 
     var vivo = el('div', 'cuadricula-vivo');
@@ -556,10 +626,57 @@
       bSim.addEventListener('click', function () { sim = !sim; pintar(false); });
       barra.appendChild(bSim);
     }
+    if (colores) {
+      var ley = el('ul', 'cd-leyenda');
+      ley.setAttribute('aria-label', 'Leyenda de colores');
+      var bLey = fig[modo].borde, fLey = fig[modo].rf;
+      [['cd-c-fila', 'línea vertical', fLey ? 'Rojo: la fila y su distancia ' + (bLey ? 'al borde de arriba o de abajo' : 'al eje horizontal') + ' (' + NOMBRES.distFila + ').' : 'Rojo: la fila.'],
+       ['cd-c-col', 'línea horizontal', 'Azul: la columna y su distancia ' + (bLey ? 'al borde izquierdo o derecho' : 'al eje vertical') + ' (' + NOMBRES.distColumna + ').']].forEach(function (x) {
+        var li = el('li', ''), mu = el('span', 'cd-muestra ' + x[0]); mu.setAttribute('aria-hidden', 'true');
+        li.appendChild(mu); li.appendChild(document.createTextNode(x[2])); ley.appendChild(li);
+      });
+      vivo.insertBefore(ley, cuerpo);
+    }
+    /* Las variables de la fila y de la columna en el código, para iluminarlas (fuera de los comentarios). */
+    var VARS_FILA = {}, VARS_COL = {};
+    VARS_FILA[NOMBRES.fila] = VARS_FILA[NOMBRES.distFila] = VARS_FILA[NOMBRES.ejeFila] = 1;
+    VARS_COL[NOMBRES.columna] = VARS_COL[NOMBRES.distColumna] = VARS_COL[NOMBRES.ejeColumna] = 1;
+    var RE_VARS = new RegExp('\\b(' + [NOMBRES.distFila, NOMBRES.distColumna, NOMBRES.ejeFila, NOMBRES.ejeColumna, NOMBRES.fila, NOMBRES.columna].join('|') + ')\\b', 'g');
+    function marcarVariables(code) {
+      var nodos = [], w = document.createTreeWalker(code, NodeFilter.SHOW_TEXT, null);
+      while (w.nextNode()) if (!(w.currentNode.parentNode.closest && w.currentNode.parentNode.closest('.sx-c, .sx-s'))) nodos.push(w.currentNode);
+      nodos.forEach(function (t) {
+        var txt = t.nodeValue, m, ult = 0, frag = document.createDocumentFragment(), hay = false;
+        RE_VARS.lastIndex = 0;
+        while ((m = RE_VARS.exec(txt)) !== null) {
+          hay = true;
+          if (m.index > ult) frag.appendChild(document.createTextNode(txt.slice(ult, m.index)));
+          var sp = el('span', 'cd-var ' + (VARS_FILA[m[1]] ? 'cd-c-fila' : 'cd-c-col'), m[1]); sp.setAttribute('data-var', m[1]);
+          frag.appendChild(sp); ult = m.index + m[0].length;
+        }
+        if (!hay) return;
+        if (ult < txt.length) frag.appendChild(document.createTextNode(txt.slice(ult)));
+        t.parentNode.replaceChild(frag, t);
+      });
+    }
+    /* Las que la cuadrícula enseña en este paso: la fila y la columna marcadas en los bordes y, con la simetría, los ejes y las distancias. */
+    function variablesVistas(e, filaAct) {
+      var v = {};
+      if (filaAct >= 0) v[NOMBRES.fila] = 1;
+      if (e.pos) v[NOMBRES.columna] = 1;
+      var m = fig[modo];
+      if (sim && (m.rf || m.rc)) {
+        if (m.rf && !m.borde) v[NOMBRES.ejeFila] = 1;
+        if (m.rc && !m.borde) v[NOMBRES.ejeColumna] = 1;
+        if (e.pos && m.rf) v[NOMBRES.distFila] = 1;
+        if (e.pos && m.rc) v[NOMBRES.distColumna] = 1;
+      }
+      return v;
+    }
 
     function montar() {
       filas = fig.filas(tamano); cols = fig.columnas(tamano); total = filas * cols;
-      tr = trazar(figura, modo, tamano);
+      tr = trazar(figura, modo, tamano, lenguaje);
       rejilla.textContent = '';
       celdas = []; cabC = []; cabF = [];
       var hdr = el('div', 'cd-cab cd-esq', ''); hdr.setAttribute('aria-hidden', 'true'); rejilla.appendChild(hdr);
@@ -589,7 +706,8 @@
         var cd = el('code', 'cd-texto');
         var sangria = l.texto.length - l.texto.replace(/^ +/, '').length + 4;
         cd.style.paddingLeft = sangria + 'ch'; cd.style.textIndent = '-' + sangria + 'ch';
-        colorear(l.texto, cd);
+        colorear(l.texto, cd, lenguaje);
+        if (colores) marcarVariables(cd);
         d.appendChild(cd);
         codigo.appendChild(d);
         lineasEls.push(d);
@@ -626,22 +744,44 @@
       if (!sim || !(m.rf || m.rc)) return;
       var w = cab + cols * celda, h = cab + filas * celda;
       var x0 = cab, y0 = cab;
-      if (m.rc) sup.appendChild(sv('line', { 'class': 'cd-s-eje', x1: x0 + cols * celda / 2, y1: y0 - 6, x2: x0 + cols * celda / 2, y2: h }));
-      if (m.rf) sup.appendChild(sv('line', { 'class': 'cd-s-eje', x1: x0 - 6, y1: y0 + filas * celda / 2, x2: w, y2: y0 + filas * celda / 2 }));
+      var cF = colores ? ' cd-c-fila' : '', cC = colores ? ' cd-c-col' : '';
+      if (m.borde) { pintarBorde(m, x0, y0, cF, cC); return; }
+      if (m.rc) sup.appendChild(sv('line', { 'class': 'cd-s-eje' + cC, x1: x0 + cols * celda / 2, y1: y0 - 6, x2: x0 + cols * celda / 2, y2: h }));
+      if (m.rf) sup.appendChild(sv('line', { 'class': 'cd-s-eje' + cF, x1: x0 - 6, y1: y0 + filas * celda / 2, x2: w, y2: y0 + filas * celda / 2 }));
       var e = est();
       if (e.pos) {
         var d = tr.datos[e.pos[0] * cols + e.pos[1]];
         sup.appendChild(sv('rect', { 'class': 'cd-s-anillo', x: x0 + d.columna * celda + 3, y: y0 + d.fila * celda + 3, width: celda - 6, height: celda - 6 }));
         /* La distancia: una línea del eje a la posición, con su número en el centro; si es 0, el número va sobre la línea del eje */
         var px = x0 + (d.columna + .5) * celda, py = y0 + (d.fila + .5) * celda, ex = x0 + cols * celda / 2, ey = y0 + filas * celda / 2;
-        var dista = function (x1, y1, x2, y2, n) {
-          if (n) sup.appendChild(sv('line', { 'class': 'cd-s-dist', x1: x1, y1: y1, x2: x2, y2: y2 }));
-          var tx = sv('text', { 'class': 'cd-s-dist-n', x: (x1 + x2) / 2, y: (y1 + y2) / 2 });
+        var dista = function (x1, y1, x2, y2, n, c) {
+          if (n) sup.appendChild(sv('line', { 'class': 'cd-s-dist' + c, x1: x1, y1: y1, x2: x2, y2: y2 }));
+          var tx = sv('text', { 'class': 'cd-s-dist-n' + c, x: (x1 + x2) / 2, y: (y1 + y2) / 2 });
           tx.textContent = String(n); sup.appendChild(tx);
         };
-        if (m.rc) dista(ex, py, px, py, d.distColumna);
-        if (m.rf && (d.distFila || d.distColumna)) dista(px, ey, px, py, d.distFila);
+        if (m.rc) dista(ex, py, px, py, d.distColumna, cC);
+        if (m.rf && (d.distFila || d.distColumna)) dista(px, ey, px, py, d.distFila, cF);
       }
+    }
+
+    /* Figura 17: sin ejes. La distancia va del borde más cercano a la posición: una línea de tantas celdas como dice,
+       con su número en el centro; si es 0, el número va sobre el borde. */
+    function pintarBorde(m, x0, y0, cF, cC) {
+      var e = est();
+      if (!e.pos) return;
+      var d = tr.datos[e.pos[0] * cols + e.pos[1]];
+      sup.appendChild(sv('rect', { 'class': 'cd-s-anillo', x: x0 + d.columna * celda + 3, y: y0 + d.fila * celda + 3, width: celda - 6, height: celda - 6 }));
+      var px = x0 + (d.columna + .5) * celda, py = y0 + (d.fila + .5) * celda;
+      var izq = d.columna <= cols - 1 - d.columna, arriba = d.fila <= filas - 1 - d.fila;
+      var bx = izq ? x0 : x0 + cols * celda, cx = izq ? x0 + d.columna * celda : x0 + (d.columna + 1) * celda;
+      var by = arriba ? y0 : y0 + filas * celda, cy = arriba ? y0 + d.fila * celda : y0 + (d.fila + 1) * celda;
+      var dista = function (x1, y1, x2, y2, n, c) {
+        if (n) sup.appendChild(sv('line', { 'class': 'cd-s-dist' + c, x1: x1, y1: y1, x2: x2, y2: y2 }));
+        var tx = sv('text', { 'class': 'cd-s-dist-n' + c, x: (x1 + x2) / 2, y: (y1 + y2) / 2 });
+        tx.textContent = String(n); sup.appendChild(tx);
+      };
+      if (m.rc) dista(bx, py, cx, py, d.distColumna, cC);
+      if (m.rf) dista(px, by, px, cy, d.distFila, cF);
     }
 
     function textoLinea(l) { return l.texto.trim().replace(/\s+/g, ' '); }
@@ -669,8 +809,12 @@
       var tipoActual = e.linea >= 0 ? tr.lineas[e.linea].tipo : null;
       var filaAct = e.vars.fila !== null && tipoActual !== null && tipoActual !== 'for-fila' ? e.vars.fila : -1;
       var colAct = e.pos ? e.vars.columna : -1;
-      cabF.forEach(function (h, i) { h.className = 'cd-cab' + (i === filaAct ? ' cd-cab-act' : ''); });
-      cabC.forEach(function (h, i) { h.className = 'cd-cab' + (i === colAct ? ' cd-cab-act' : ''); });
+      cabF.forEach(function (h, i) { h.className = 'cd-cab' + (i === filaAct ? ' cd-cab-act' + (colores ? ' cd-c-fila' : '') : ''); });
+      cabC.forEach(function (h, i) { h.className = 'cd-cab' + (i === colAct ? ' cd-cab-act' + (colores ? ' cd-c-col' : '') : ''); });
+      if (colores) {
+        var vistas = variablesVistas(e, filaAct);
+        codigo.querySelectorAll('.cd-var').forEach(function (x) { x.classList.toggle('cd-var-on', !!vistas[x.getAttribute('data-var')]); });
+      }
       tamanos.forEach(function (t) { botonesTam[t].setAttribute('aria-pressed', t === tamano ? 'true' : 'false'); });
       if (bSim) bSim.setAttribute('aria-pressed', sim ? 'true' : 'false');
       bAnterior.setAttribute('aria-disabled', k <= 0 ? 'true' : 'false');
@@ -956,11 +1100,61 @@
     }
   }
 
+  /* ---- Lenguaje del código: Python o C++. Lo que solo vale para uno lleva .solo-py o .solo-cpp, y la hoja de estilos
+     oculta el otro según data-lenguaje en <html>. Sin JavaScript no hay atributo: se ve Python y no sale el selector.
+     Al abrir, Python; después, el último elegido, recordado en el navegador. ---- */
+  var LEN_CLAVE = 'bucles-anidados-lenguaje', LEN_NOMBRES = { py: 'Python', cpp: 'C++' };
+  function lenguajeActual() { return document.documentElement.getAttribute('data-lenguaje') === 'cpp' ? 'cpp' : 'py'; }
+  function lenguajeGuardado() { try { return localStorage.getItem(LEN_CLAVE) === 'cpp' ? 'cpp' : 'py'; } catch (e) { return 'py'; } }
+  function ponerLenguaje(len, guardar) {
+    document.documentElement.setAttribute('data-lenguaje', len);
+    if (guardar) { try { localStorage.setItem(LEN_CLAVE, len); } catch (e) { /* sin almacenamiento: vale para esta visita */ } }
+    document.querySelectorAll('.lenguaje-op').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lenguaje') === len ? 'true' : 'false'); });
+  }
+  /* Mientras se adapta el documento: en C++, cada sección sin nada propio de C++ lo dice al principio. */
+  function avisosLenguaje(raizDoc) {
+    var r = raizDoc && raizDoc.querySelectorAll ? raizDoc : document;
+    var secs = r.matches && r.matches('details.seccion') ? [r] : Array.prototype.slice.call(r.querySelectorAll('details.seccion'));
+    secs.forEach(function (sec) {
+      var cuerpo = sec.querySelector('.seccion-cuerpo');
+      if (!cuerpo || sec.querySelector('.solo-cpp') || cuerpo.querySelector('.lenguaje-aviso')) return;
+      var p = el('p', 'lenguaje-aviso solo-cpp', 'Esta figura aún no está en C++: su código y sus explicaciones siguen en Python.');
+      p.setAttribute('role', 'note');
+      cuerpo.insertBefore(p, cuerpo.firstChild);
+    });
+  }
+  function iniciarLenguaje() {
+    /* En la portada, bajo el título y el lema; si no hay portada, donde estaba, en los avisos de «Antes de empezar». */
+    var sitio = document.querySelector('.portada .portada-dentro') || document.querySelector('.avisos-globales');
+    if (sitio && !document.querySelector('.lenguaje-sel')) {
+      var caja = el('div', 'lenguaje-sel');
+      caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', 'Lenguaje del código');
+      caja.appendChild(el('span', 'lenguaje-etq', 'Lenguaje del código'));
+      ['py', 'cpp'].forEach(function (len) {
+        var b = boton(LEN_NOMBRES[len], 'lenguaje-op'); b.setAttribute('data-lenguaje', len);
+        b.addEventListener('click', function () { ponerLenguaje(len, true); });
+        caja.appendChild(b);
+      });
+      if (sitio.classList.contains('portada-dentro')) caja.classList.add('lenguaje-portada');
+      sitio.appendChild(caja);
+    }
+    avisosLenguaje(document);
+    ponerLenguaje(lenguajeGuardado(), false);
+  }
+  /* La copia guardada sale sin el selector ni los avisos (los vuelve a poner el script) y, sin JavaScript, en Python. */
+  (window.alCopiarDocumento = window.alCopiarDocumento || []).push(function (c) {
+    if (!c || !c.querySelectorAll) return;
+    c.querySelectorAll('.lenguaje-sel, .lenguaje-aviso').forEach(function (x) { x.remove(); });
+    if (c.removeAttribute) c.removeAttribute('data-lenguaje');
+    var h = c.querySelector && c.querySelector('html'); if (h) h.removeAttribute('data-lenguaje');
+  });
+  (window.sfAlActualizar = window.sfAlActualizar || []).push({ nombre: 'lenguaje', reiniciar: function (nueva) { avisosLenguaje(nueva); } });
+
   (window.sfAlActualizar = window.sfAlActualizar || []).push({ nombre: 'cuadricula', reiniciar: function (nueva) { iniciar(nueva); } });
   (window.sfAlActualizar = window.sfAlActualizar || []).push({ nombre: 'pie', reiniciar: function (nueva) { iniciarPie(nueva); } });
   (window.sfAlActualizar = window.sfAlActualizar || []).push({ nombre: 'navegacion', reiniciar: function () { iniciarNavegacion(); } });
 
   window.sfCuadricula = { calcular: calcular, trazar: trazar, ejecuciones: ejecuciones, iniciar: iniciar,
     figuras: function () { return Object.keys(FIGURAS); }, nombres: NOMBRES, ambitosSangria: ambitosSangria };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { iniciar(); iniciarNavegacion(); iniciarPie(); }); else { iniciar(); iniciarNavegacion(); iniciarPie(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { iniciarLenguaje(); iniciar(); iniciarNavegacion(); iniciarPie(); }); else { iniciarLenguaje(); iniciar(); iniciarNavegacion(); iniciarPie(); }
 })();

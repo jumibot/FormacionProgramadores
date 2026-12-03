@@ -4,13 +4,13 @@
 
 # Tutoriales de programación
 
-Programas cortos y comentados para quien empieza a programar. Están ordenados por lecciones: puedes ejecutarlos, leerlos y cambiarlos.
+Programas cortos y comentados para quien empieza a programar. Están ordenados por tutoriales: puedes ejecutarlos, leerlos y cambiarlos.
 
-## Lecciones
+## Tutoriales
 
-| N.º | Lección | Lenguaje | Contenido |
+| N.º | Tutorial | Lenguaje | Contenido |
 | :-: | --- | --- | --- |
-| 01 | [Bucles anidados](lecciones/01-bucles-anidados/README.md) | Python | 17 figuras de asteriscos en la consola |
+| 01 | [Bucles anidados](tutoriales/01-bucles-anidados/README.md) | Python y C++ | 17 figuras de asteriscos en la consola |
 
 ## Cómo usar los programas
 
@@ -28,7 +28,6 @@ Si la terminal no encuentra `python`, prueba con `py` en Windows o con `python3`
 
 ## Cómo está organizado
 
-- [`lecciones/`](lecciones/): una carpeta numerada por lección, con sus programas y un README que la explica.
 - [`recursos/`](recursos/): la imagen de la cabecera.
 
 ---

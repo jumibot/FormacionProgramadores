@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bucles anidados en Python · Apuntes</title>
+  <title>Bucles anidados en Python y C++ · Apuntes</title>
   <meta name="theme-color" content="#ffffff">
   <style>
     :root { --primario: #1d6fb6; --oscuro: #124571; --primario-vivo: #5693c8; --fondo: #f1f5f9; --borde: #e2e8f0; --linea: #e2e8f0; --fondo-medio: #e2e8f0; --fondo-suave: #f8fafc; --tenue: #99bede; --pagina: #f8fafc; --texto: #1f2937; --texto-suave: #4b5563; --texto-tenue: #8d9199; --acento: #be185d; --acento-fondo: #fbf1f5; --acento-borde: #edbed2; --segundo: #0f766e; --sobre-primario: #ffffff; --primario-texto: #1c69ad; --tinta-oscura: #124571; --superficie: #ffffff; --cabecera: #1d68a9; --sobre-cabecera: #ffffff; --primario-linea: #1d6fb6; --borde-campo: #8a929d; --primario-rgb: 29, 111, 182; --fuente-texto: 'DM Sans', Arial, sans-serif; --fuente-titulos: 'Outfit', 'DM Sans', sans-serif; --fuente-escena: 'Source Serif 4', Georgia, serif; }
@@ -1944,11 +1944,30 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
   .cuadricula *, .cuadricula *::before, .cuadricula *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
+/* Lenguaje del código: Python o C++. Sin JavaScript no hay data-lenguaje y solo se ve Python. Al imprimir, el elegido. */
+html:not([data-lenguaje="cpp"]) .solo-cpp { display: none !important; }
+html[data-lenguaje="cpp"] .solo-py { display: none !important; }
+.lenguaje-sel { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 1rem 0 0; }
+.lenguaje-etq { font-weight: 700; }
+.lenguaje-op { min-width: 44px; min-height: 44px; padding: 0 1.1rem; font: inherit; cursor: pointer;
+  color: var(--texto, #222); background: var(--superficie, var(--fondo, #fff)); border: 2px solid var(--primario-linea, var(--primario, #1f6f6b));
+  border-radius: var(--esquinas, 6px); }
+.lenguaje-op[aria-pressed="true"] { background: var(--primario, #1d6fb6); color: var(--sobre-primario, #fff); font-weight: 700; }
+.lenguaje-op:focus-visible { outline: 3px solid var(--oscuro, #000); outline-offset: 2px; }
+.lenguaje-nota { flex-basis: 100%; font-size: .95rem; color: var(--texto-suave, #555); }
+.lenguaje-aviso { margin: 0 0 1rem; padding: .6rem .9rem; border-left: 4px solid var(--acento-borde, #b45309);
+  background: var(--acento-fondo, #fbe3c4); color: var(--texto, #222); border-radius: var(--esquinas, 6px); }
+@media print {
+  .lenguaje-sel { display: none !important; }
+  /* Los depuradores no se imprimen, en ningún lenguaje: sale toda su subsección, con su título. */
+  details.subseccion:has(> .cuadricula) { display: none !important; }
+}
+
   </style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="portada"><div class="portada-dentro"><p class="portada-estado">Versión 0.74 · 01/12/2026</p><p class="marca">Introducción a la programación</p><h1 class="titular">Bucles anidados en Python<span class="lema">Figuras con asteriscos en la consola.<br>by Jumi</span></h1><p class="subtitulo">Repaso y profundización de bucles con figuras geométricas.</p></div></header>
+<header class="portada"><div class="portada-dentro"><p class="portada-estado">Versión 0.77 · 02/12/2026</p><p class="marca">Introducción a la programación</p><h1 class="titular">Bucles anidados en Python y C++<span class="lema">Figuras con asteriscos en la consola.<br>by Jumi</span></h1></div></header>
 <nav class="menu" aria-label="Secciones del documento"><div class="menu-dentro"><span class="menu-botones"><button type="button" class="plegar">Plegar todo</button><button type="button" class="imprimir" onclick="window.print()">Imprimir / PDF</button></span></div></nav>
 <div class="hoja">
   <main id="contenido" tabindex="-1"><div class="avisos-globales"><aside class="recuadro"><p class="recuadro-etiqueta">Antes de empezar</p><p>Objetivos:</p>
@@ -2049,7 +2068,8 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <div class="columna explicacion">
 <div class="exp-centro">
 <p><strong>Un bucle para una fila.</strong> Usamos un bucle <code>for</code>, porque en la fila se repite lo mismo en las cinco posiciones. Así la instrucción se escribe una sola vez y vale para cualquier tamaño.</p>
-<p><code>range(5)</code> da cinco números, del 0 al 4: empieza en 0 y no llega al 5. En cada vuelta, <code>columna</code> vale uno de ellos, en orden.</p>
+<p class="solo-py"><code>range(5)</code> da cinco números, del 0 al 4: empieza en 0 y no llega al 5. En cada vuelta, <code>columna</code> vale uno de ellos, en orden.</p>
+<p class="solo-cpp">El <code>for</code> empieza con <code>columna = 0</code> y sigue mientras <code>columna &lt; 5</code>: da cinco números, del 0 al 4, y no llega al 5. En cada vuelta, <code>columna</code> vale uno de ellos, en orden.</p>
 <p>En el gráfico, en la vuelta 3 <code>columna</code> vale 2 y se escribe <code>*</code>. No hay ninguna vuelta en la que valga 5.</p>
 </div>
 </div>
@@ -2094,14 +2114,19 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <div class="columna explicacion">
 <div class="exp-centro">
 <p><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>Empieza por una fila. Hay que escribir una posición por cada columna, de la 0 a la última (<code>total_columnas - 1</code>, porque se cuenta desde 0): un bucle recorre las columnas.</p>
-<p><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>En cada vuelta se escribe una posición, <code>*</code>. <code>end=""</code> evita el salto de línea, así que todas quedan en la misma línea.</p>
-<p><span class="cm-m" aria-hidden="true">3</span><span class="cm-sr">Parte 3. </span>Al acabar la fila, <code>print()</code> salta a la línea siguiente. Se ejecuta una sola vez, al acabar el bucle de las columnas.</p>
+<p class="solo-py"><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>En cada vuelta se escribe una posición, <code>*</code>. <code>end=""</code> evita el salto de línea, así que todas quedan en la misma línea.</p>
+<p class="solo-cpp"><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>En cada vuelta se escribe una posición, <code>*</code>. <code>cout</code> no salta de línea, así que todas quedan en la misma línea.</p>
+<p class="solo-py"><span class="cm-m" aria-hidden="true">3</span><span class="cm-sr">Parte 3. </span>Al acabar la fila, <code>print()</code> salta a la línea siguiente. Se ejecuta una sola vez, al acabar el bucle de las columnas.</p>
+<p class="solo-cpp"><span class="cm-m" aria-hidden="true">3</span><span class="cm-sr">Parte 3. </span>Al acabar la fila, <code>cout &lt;&lt; endl;</code> salta a la línea siguiente. Se ejecuta una sola vez, al acabar el bucle de las columnas.</p>
 </div>
 </div>
 <div class="columna figura-fija">
 <div class="figura-pegada">
-<div aria-label="Código de una fila: tres partes, de la 1 a la 3" class="cm" role="group">
+<div aria-label="Código de una fila: tres partes, de la 1 a la 3" class="cm solo-py" role="group">
 <pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c"># Medidas de la figura.</span></span><span class="cm-l" style="--h:4ch">tamano = <span class="sx-n">5</span></span><span class="cm-l" style="--h:4ch">total_filas = tamano</span><span class="cm-l" style="--h:4ch">total_columnas = tamano</span><span class="cm-l" style="--h:4ch"><br></span><span class="cm-l" style="--h:4ch"><span class="sx-c"># Recorre las columnas de la fila, de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="7" style="--h:4ch"><span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span></span><span class="cm-l" style="--h:4ch"><span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:4ch"><span class="sx-f">print</span>(<wbr>)</span></span></code></pre>
+</div>
+<div aria-label="Código de una fila: tres partes, de la 1 a la 3" class="cm solo-cpp" role="group">
+<pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c">// Medidas de la figura.</span></span><span class="cm-l" style="--h:4ch"><span class="sx-k">int</span> tamano = <span class="sx-n">5</span>;</span><span class="cm-l" style="--h:4ch"><span class="sx-k">int</span> total_filas = tamano;</span><span class="cm-l" style="--h:4ch"><span class="sx-k">int</span> total_columnas = tamano;</span><span class="cm-l" style="--h:4ch"><br></span><span class="cm-l" style="--h:4ch"><span class="sx-c">// Recorre las columnas de la fila, de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="7" style="--h:4ch"><span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> columna = <span class="sx-n">0</span>; columna &lt; total_columnas; columna++) {</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span></span><span class="cm-l" style="--h:4ch">}</span><span class="cm-l" style="--h:4ch"><span class="sx-c">// Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:4ch"><span class="sx-f">cout</span> &lt;&lt; <span class="sx-f">endl</span>;</span></span></code></pre>
 </div>
 </div>
 </div>
@@ -2183,13 +2208,17 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <p><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>Para repetir la fila cinco veces, un bucle recorre las filas, de arriba abajo.</p>
 <p><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>Dentro va el bucle de las columnas. Al empezar la fila siguiente, las columnas vuelven a empezar desde 0: por eso cada fila tiene sus 5 posiciones.</p>
 <p><span class="cm-m" aria-hidden="true">3</span><span class="cm-sr">Parte 3. </span>Aquí se escribe cada posición.</p>
-<p><span class="cm-m" aria-hidden="true">4</span><span class="cm-sr">Parte 4. </span>El <code>print()</code> va dentro del bucle de las filas pero fuera del de las columnas: se ejecuta una vez por fila, tras la última columna.</p>
+<p class="solo-py"><span class="cm-m" aria-hidden="true">4</span><span class="cm-sr">Parte 4. </span>El <code>print()</code> va dentro del bucle de las filas pero fuera del de las columnas: se ejecuta una vez por fila, tras la última columna.</p>
+<p class="solo-cpp"><span class="cm-m" aria-hidden="true">4</span><span class="cm-sr">Parte 4. </span>El <code>cout &lt;&lt; endl;</code> va dentro del bucle de las filas pero fuera del de las columnas: se ejecuta una vez por fila, tras la última columna.</p>
 </div>
 </div>
 <div class="columna figura-fija">
 <div class="figura-pegada">
-<div aria-label="Código de los dos bucles: cuatro partes, de la 1 a la 4" class="cm" role="group">
+<div aria-label="Código de los dos bucles: cuatro partes, de la 1 a la 4" class="cm solo-py" role="group">
 <pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c"># Recorre las filas de arriba abajo.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="6" style="--h:4ch"><span class="sx-k">for</span> fila <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_filas):</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" data-amb="4" style="--h:8ch">    <span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:12ch">        <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 4"><span class="cm-l cm-en" data-n="4" style="--h:8ch">    <span class="sx-f">print</span>(<wbr>)</span></span></code></pre>
+</div>
+<div aria-label="Código de los dos bucles: cuatro partes, de la 1 a la 4" class="cm solo-cpp" role="group">
+<pre class="cm-pre"><code><span class="cm-l" style="--h:4ch"><span class="sx-c">// Recorre las filas de arriba abajo.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="7" style="--h:4ch"><span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> fila = <span class="sx-n">0</span>; fila &lt; total_filas; fila++) {</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c">// En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" data-amb="4" style="--h:8ch">    <span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> columna = <span class="sx-n">0</span>; columna &lt; total_columnas; columna++) {</span></span><span class="cm-g" role="group" aria-label="Parte 3"><span class="cm-l cm-en" data-n="3" style="--h:12ch">        <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span></span><span class="cm-l" style="--h:8ch">    }</span><span class="cm-l" style="--h:8ch">    <span class="sx-c">// Al acabar la fila, salta a la línea siguiente.</span></span><span class="cm-g" role="group" aria-label="Parte 4"><span class="cm-l cm-en" data-n="4" style="--h:8ch">    <span class="sx-f">cout</span> &lt;&lt; <span class="sx-f">endl</span>;</span></span><span class="cm-l" style="--h:4ch">}</span></code></pre>
 </div>
 </div>
 </div>
@@ -2272,7 +2301,7 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 </div>
 </details><details id="e1-depurador" class="subseccion" open><summary class="subseccion-summary">El depurador</summary>
 <p>Observa en qué orden se recorren las posiciones. ▶ marca la siguiente línea que se va a ejecutar; «Siguiente posición» salta a la posición siguiente, y pulsar una casilla lleva a ella. La fila y la columna actuales se marcan en los bordes de la cuadrícula.</p>
-<div class="cuadricula" data-figura="cuadrado_lleno" data-modos="relleno" data-tamanos="3,4,5,6,7" data-defecto="5">
+<div class="cuadricula solo-py" data-figura="cuadrado_lleno" data-modos="relleno" data-tamanos="3,4,5,6,7" data-defecto="5">
 <div class="cuadricula-fija">
 <figure class="vertical">
 <svg viewBox="0 0 560 294" role="img" aria-label="Cuadrado relleno: cuadrícula de 5 filas y 5 columnas, con las posiciones pintadas y la parte de la figura a la que pertenece cada una">
@@ -2342,8 +2371,79 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <pre class="cd-s-codigo"><code><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># Medidas de la figura.</span></span><span class="cd-s-l" style="--h:4ch">tamano = <span class="sx-n">5</span></span><span class="cd-s-l" style="--h:4ch">total_filas = tamano</span><span class="cd-s-l" style="--h:4ch">total_columnas = tamano</span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># Recorre las filas de arriba abajo.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">for</span> fila <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_filas):</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c"># En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-f">print</span>(<wbr>)</span></code></pre>
 </div>
 </div>
+<div class="cuadricula solo-cpp" data-lenguaje="cpp" data-figura="cuadrado_lleno" data-modos="relleno" data-tamanos="3,4,5,6,7" data-defecto="5">
+<div class="cuadricula-fija">
+<figure class="vertical">
+<svg viewBox="0 0 560 294" role="img" aria-label="Cuadrado relleno: cuadrícula de 5 filas y 5 columnas, con las posiciones pintadas y la parte de la figura a la que pertenece cada una">
+<text class="cd-s-num" x="192" y="20">0</text>
+<text class="cd-s-num" x="240" y="20">1</text>
+<text class="cd-s-num" x="288" y="20">2</text>
+<text class="cd-s-num" x="336" y="20">3</text>
+<text class="cd-s-num" x="384" y="20">4</text>
+<text class="cd-s-num" x="154" y="60">0</text>
+<text class="cd-s-num" x="154" y="108">1</text>
+<text class="cd-s-num" x="154" y="156">2</text>
+<text class="cd-s-num" x="154" y="204">3</text>
+<text class="cd-s-num" x="154" y="252">4</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="36" width="48" height="48" data-fila="0" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="36" width="48" height="48" data-fila="0" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="36" width="48" height="48" data-fila="0" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="36" width="48" height="48" data-fila="0" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="36" width="48" height="48" data-fila="0" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="84" width="48" height="48" data-fila="1" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="84" width="48" height="48" data-fila="1" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="84" width="48" height="48" data-fila="1" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="84" width="48" height="48" data-fila="1" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="84" width="48" height="48" data-fila="1" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="132" width="48" height="48" data-fila="2" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="132" width="48" height="48" data-fila="2" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="132" width="48" height="48" data-fila="2" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="132" width="48" height="48" data-fila="2" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="132" width="48" height="48" data-fila="2" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="180" width="48" height="48" data-fila="3" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="180" width="48" height="48" data-fila="3" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="180" width="48" height="48" data-fila="3" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="180" width="48" height="48" data-fila="3" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="180" width="48" height="48" data-fila="3" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="228" width="48" height="48" data-fila="4" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="228" width="48" height="48" data-fila="4" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="228" width="48" height="48" data-fila="4" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="228" width="48" height="48" data-fila="4" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="228" width="48" height="48" data-fila="4" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="252">*</text>
+</svg>
+<figcaption>Cuadrado relleno resuelto con tamano = 5.</figcaption>
+</figure>
+<pre class="cd-s-codigo"><code><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// Medidas de la figura.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> tamano = <span class="sx-n">5</span>;</span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> total_filas = tamano;</span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> total_columnas = tamano;</span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// Recorre las filas de arriba abajo.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> fila = <span class="sx-n">0</span>; fila &lt; total_filas; fila++) {</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c">// En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> columna = <span class="sx-n">0</span>; columna &lt; total_columnas; columna++) {</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span><span class="cd-s-l" style="--h:8ch">    }</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c">// Al acabar la fila, salta a la línea siguiente.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-f">cout</span> &lt;&lt; <span class="sx-f">endl</span>;</span><span class="cd-s-l" style="--h:4ch">}</span></code></pre>
+</div>
+</div>
 
-<p>Para el código completo, ejecutable directamente: <a href="https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/01_cuadrado_relleno.py" class="externo" target="_blank" rel="noopener noreferrer"><code>01_cuadrado_relleno.py</code></a>, en el repositorio. Descárgalo, ejecútalo con <code>python 01_cuadrado_relleno.py</code> y cambia <code>tamano</code>.</p></details></div></details><details class="seccion" id="e2"><summary class="seccion-titulo sin-etiqueta"><h2><span class="seccion-numero">02</span> Cuadrado hueco</h2></summary><div class="seccion-cuerpo"><details id="e2-introduccion" class="subseccion" open><summary class="subseccion-summary">Introducción</summary>
+<p class="solo-py">Para el código completo, ejecutable directamente: <a href="https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/01_cuadrado_relleno.py" class="externo" target="_blank" rel="noopener noreferrer"><code>01_cuadrado_relleno.py</code></a>, en el repositorio. Descárgalo, ejecútalo con <code>python 01_cuadrado_relleno.py</code> y cambia <code>tamano</code>.</p>
+<p class="solo-cpp">Para el código completo: <a href="https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/cpp/01_cuadrado_relleno.cpp" class="externo" target="_blank" rel="noopener noreferrer"><code>01_cuadrado_relleno.cpp</code></a>, en el repositorio. Descárgalo y cambia <code>tamano</code>.</p></details></div></details><details class="seccion" id="e2"><summary class="seccion-titulo sin-etiqueta"><h2><span class="seccion-numero">02</span> Cuadrado hueco</h2></summary><div class="seccion-cuerpo"><details id="e2-introduccion" class="subseccion" open><summary class="subseccion-summary">Introducción</summary>
 <div class="columnas cols-2 figura-explicada" style="--explicacion:40%">
 <div class="columna explicacion">
 <div class="exp-centro">
@@ -2424,8 +2524,10 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <div class="columna explicacion">
 <div class="exp-centro">
 <p><strong>Elegir con un <code>if</code>.</strong> Los bucles pasan por todas las posiciones, pero ahora no se escribe lo mismo en todas. Usamos un <code>if</code>, porque hace una pregunta en cada posición y, según la respuesta, ejecuta una cosa u otra:</p>
-<p><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Posición 1. </span>La (fila 0, columna 3) se pinta. La respuesta es <code>True</code>: se ejecuta lo de dentro del <code>if</code>, que escribe <code>*</code>, y no lo del <code>else</code>.</p>
-<p><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Posición 2. </span>La (fila 2, columna 2) no se pinta. La respuesta es <code>False</code>: se ejecuta lo del <code>else</code>, que escribe dos espacios.</p>
+<p class="solo-py"><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Posición 1. </span>La (fila 0, columna 3) se pinta. La respuesta es <code>True</code>: se ejecuta lo de dentro del <code>if</code>, que escribe <code>*</code>, y no lo del <code>else</code>.</p>
+<p class="solo-cpp"><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Posición 1. </span>La (fila 0, columna 3) se pinta. La respuesta es <code>true</code>: se ejecuta lo de dentro del <code>if</code>, que escribe <code>*</code>, y no lo del <code>else</code>.</p>
+<p class="solo-py"><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Posición 2. </span>La (fila 2, columna 2) no se pinta. La respuesta es <code>False</code>: se ejecuta lo del <code>else</code>, que escribe dos espacios.</p>
+<p class="solo-cpp"><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Posición 2. </span>La (fila 2, columna 2) no se pinta. La respuesta es <code>false</code>: se ejecuta lo del <code>else</code>, que escribe dos espacios.</p>
 </div>
 </div>
 <div class="columna figura-fija">
@@ -2565,9 +2667,12 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <div class="columnas cols-2 figura-explicada" style="--explicacion:40%">
 <div class="columna explicacion">
 <div class="exp-centro">
-<p><strong>Funciones que responden <code>True</code> o <code>False</code>.</strong> Usamos una función para cada pregunta, porque así cada una tiene nombre y el <code>if</code> se lee casi como una frase.</p>
-<p>La función <a href="#e2-es_tapa"><code>es_tapa()</code></a> recibe la fila, la columna y el tamaño de la figura. Responde con <code>return</code>: devuelve <code>True</code> si la posición está en una tapa y <code>False</code> si no. La función <a href="#e2-es_lateral"><code>es_lateral()</code></a> hace lo mismo con los laterales.</p>
-<p>El <code>if</code> usa directamente lo que devuelve la función: no hace falta compararlo con <code>True</code>.</p>
+<p class="solo-py"><strong>Funciones que responden <code>True</code> o <code>False</code>.</strong> Usamos una función para cada pregunta, porque así cada una tiene nombre y el <code>if</code> se lee casi como una frase.</p>
+<p class="solo-cpp"><strong>Funciones que responden <code>true</code> o <code>false</code>.</strong> Usamos una función para cada pregunta, porque así cada una tiene nombre y el <code>if</code> se lee casi como una frase.</p>
+<p class="solo-py">La función <a href="#e2-es_tapa"><code>es_tapa()</code></a> recibe la fila, la columna y el tamaño de la figura. Responde con <code>return</code>: devuelve <code>True</code> si la posición está en una tapa y <code>False</code> si no. La función <a href="#e2-es_lateral"><code>es_lateral()</code></a> hace lo mismo con los laterales.</p>
+<p class="solo-cpp">La función <a href="#e2-es_tapa"><code>es_tapa()</code></a> recibe la fila, la columna y el tamaño de la figura. Responde con <code>return</code>: devuelve <code>true</code> si la posición está en una tapa y <code>false</code> si no. La función <a href="#e2-es_lateral"><code>es_lateral()</code></a> hace lo mismo con los laterales.</p>
+<p class="solo-py">El <code>if</code> usa directamente lo que devuelve la función: no hace falta compararlo con <code>True</code>.</p>
+<p class="solo-cpp">El <code>if</code> usa directamente lo que devuelve la función: no hace falta compararlo con <code>true</code>.</p>
 <p>La tabla tiene tres posiciones, con la respuesta de <code>es_tapa()</code> con tamaño 5.</p>
 </div>
 </div>
@@ -2587,19 +2692,19 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <td class="corta" data-label="Posición">F0, C3</td>
 <td class="corta" data-label="Su fila">0</td>
 <td data-label="¿Es la 0 o la 4?">sí</td>
-<td data-label="Respuesta"><code>True</code></td>
+<td data-label="Respuesta"><span class="solo-py"><code>True</code></span><span class="solo-cpp"><code>true</code></span></td>
 </tr>
 <tr>
 <td class="corta" data-label="Posición">F4, C2</td>
 <td class="corta" data-label="Su fila">4</td>
 <td data-label="¿Es la 0 o la 4?">sí</td>
-<td data-label="Respuesta"><code>True</code></td>
+<td data-label="Respuesta"><span class="solo-py"><code>True</code></span><span class="solo-cpp"><code>true</code></span></td>
 </tr>
 <tr>
 <td class="corta" data-label="Posición">F2, C2</td>
 <td class="corta" data-label="Su fila">2</td>
 <td data-label="¿Es la 0 o la 4?">no</td>
-<td data-label="Respuesta"><code>False</code></td>
+<td data-label="Respuesta"><span class="solo-py"><code>False</code></span><span class="solo-cpp"><code>false</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -2609,9 +2714,12 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <div class="columnas cols-2 figura-explicada" style="--explicacion:40%">
 <div class="columna explicacion">
 <div class="exp-centro">
-<p><strong>Basta con una respuesta, <code>or</code>.</strong> Para pintar una posición basta con que esté en una tapa o en un lateral. Por eso unimos las dos funciones con <code>or</code>: da <code>True</code> si al menos una de las dos es <code>True</code>, y <code>False</code> solo si las dos son <code>False</code>.</p>
-<p>La tabla tiene los cuatro casos. La segunda función es <code>es_lateral()</code>. Si <code>es_tapa()</code> devuelve <code>True</code>, Python no ejecuta la segunda, porque el resultado ya es <code>True</code>. Si devuelve <code>False</code>, hay que ejecutarla para saberlo.</p>
-<p>Así, las esquinas no se tratan aparte. Dentro de cada función hay otro <code>or</code>, que une las dos filas o las dos columnas.</p>
+<p class="solo-py"><strong>Basta con una respuesta, <code>or</code>.</strong> Para pintar una posición basta con que esté en una tapa o en un lateral. Por eso unimos las dos funciones con <code>or</code>: da <code>True</code> si al menos una de las dos es <code>True</code>, y <code>False</code> solo si las dos son <code>False</code>.</p>
+<p class="solo-cpp"><strong>Basta con una respuesta, <code>||</code>.</strong> Para pintar una posición basta con que esté en una tapa o en un lateral. Por eso unimos las dos funciones con <code>||</code>: da <code>true</code> si al menos una de las dos es <code>true</code>, y <code>false</code> solo si las dos son <code>false</code>.</p>
+<p class="solo-py">La tabla tiene los cuatro casos. La segunda función es <code>es_lateral()</code>. Si <code>es_tapa()</code> devuelve <code>True</code>, Python no ejecuta la segunda, porque el resultado ya es <code>True</code>. Si devuelve <code>False</code>, hay que ejecutarla para saberlo.</p>
+<p class="solo-cpp">La tabla tiene los cuatro casos. La segunda función es <code>es_lateral()</code>. Si <code>es_tapa()</code> devuelve <code>true</code>, C++ no ejecuta la segunda, porque el resultado ya es <code>true</code>. Si devuelve <code>false</code>, hay que ejecutarla para saberlo.</p>
+<p class="solo-py">Así, las esquinas no se tratan aparte. Dentro de cada función hay otro <code>or</code>, que une las dos filas o las dos columnas.</p>
+<p class="solo-cpp">Así, las esquinas no se tratan aparte. Dentro de cada función hay otro <code>||</code>, que une las dos filas o las dos columnas.</p>
 </div>
 </div>
 <div class="columna figura-fija">
@@ -2632,28 +2740,28 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <td data-label="En una tapa">sí</td>
 <td data-label="En un lateral">sí</td>
 <td data-label="Segunda función">no se ejecuta</td>
-<td data-label="Resultado"><code>True</code></td>
+<td data-label="Resultado"><span class="solo-py"><code>True</code></span><span class="solo-cpp"><code>true</code></span></td>
 </tr>
 <tr>
 <td class="corta" data-label="Posición">F0, C3</td>
 <td data-label="En una tapa">sí</td>
 <td data-label="En un lateral">no</td>
 <td data-label="Segunda función">no se ejecuta</td>
-<td data-label="Resultado"><code>True</code></td>
+<td data-label="Resultado"><span class="solo-py"><code>True</code></span><span class="solo-cpp"><code>true</code></span></td>
 </tr>
 <tr>
 <td class="corta" data-label="Posición">F2, C0</td>
 <td data-label="En una tapa">no</td>
 <td data-label="En un lateral">sí</td>
-<td data-label="Segunda función"><code>True</code></td>
-<td data-label="Resultado"><code>True</code></td>
+<td data-label="Segunda función"><span class="solo-py"><code>True</code></span><span class="solo-cpp"><code>true</code></span></td>
+<td data-label="Resultado"><span class="solo-py"><code>True</code></span><span class="solo-cpp"><code>true</code></span></td>
 </tr>
 <tr>
 <td class="corta" data-label="Posición">F2, C2</td>
 <td data-label="En una tapa">no</td>
 <td data-label="En un lateral">no</td>
-<td data-label="Segunda función"><code>False</code></td>
-<td data-label="Resultado"><code>False</code></td>
+<td data-label="Segunda función"><span class="solo-py"><code>False</code></span><span class="solo-cpp"><code>false</code></span></td>
+<td data-label="Resultado"><span class="solo-py"><code>False</code></span><span class="solo-cpp"><code>false</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -2667,16 +2775,18 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <p>El algoritmo del cuadrado hueco: los dos bucles y, dentro, la decisión. Cada bucle tiene los mismos pasos que el de la <a href="#e1-diagrama">sección 1</a>, pero con otros números, del 1 al 8, que son los mismos en todas las secciones siguientes. Una caja con una línea vertical a cada lado es la llamada a una función: el diagrama solo dice su nombre y, después de ella, un rombo pregunta por lo que devuelve.</p>
 <p><span class="cm-m" aria-hidden="true">1</span><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Pasos 1 y 2. </span><strong>Filas.</strong> La fila empieza en 0 y se repite mientras quede alguna.</p>
 <p><span class="cm-m" aria-hidden="true">3</span><span class="cm-m" aria-hidden="true">4</span><span class="cm-sr">Pasos 3 y 4. </span><strong>Columnas.</strong> Cada fila empieza otra vez en la columna 0 y recorre todas las columnas.</p>
-<p><span class="cm-m" aria-hidden="true">5</span><span class="cm-sr">Paso 5. </span><strong>Columnas.</strong> Se llama a <a href="#e2-es_tapa"><code>es_tapa()</code></a> (¿está en una tapa?). Si devuelve <code>True</code>, se escribe <code>*</code>; si devuelve <code>False</code>, se llama a <a href="#e2-es_lateral"><code>es_lateral()</code></a> (¿está en un lateral?), y con <code>True</code> se escribe <code>*</code> y con <code>False</code>, dos espacios. Las dos ramas se juntan y siguen en <span class="cm-m cm-ref" aria-hidden="true">6</span><span class="cm-sr">paso 6</span>.</p>
+<p class="solo-py"><span class="cm-m" aria-hidden="true">5</span><span class="cm-sr">Paso 5. </span><strong>Columnas.</strong> Se llama a <a href="#e2-es_tapa"><code>es_tapa()</code></a> (¿está en una tapa?). Si devuelve <code>True</code>, se escribe <code>*</code>; si devuelve <code>False</code>, se llama a <a href="#e2-es_lateral"><code>es_lateral()</code></a> (¿está en un lateral?), y con <code>True</code> se escribe <code>*</code> y con <code>False</code>, dos espacios. Las dos ramas se juntan y siguen en <span class="cm-m cm-ref" aria-hidden="true">6</span><span class="cm-sr">paso 6</span>.</p>
+<p class="solo-cpp"><span class="cm-m" aria-hidden="true">5</span><span class="cm-sr">Paso 5. </span><strong>Columnas.</strong> Se llama a <a href="#e2-es_tapa"><code>es_tapa()</code></a> (¿está en una tapa?). Si devuelve <code>true</code>, se escribe <code>*</code>; si devuelve <code>false</code>, se llama a <a href="#e2-es_lateral"><code>es_lateral()</code></a> (¿está en un lateral?), y con <code>true</code> se escribe <code>*</code> y con <code>false</code>, dos espacios. Las dos ramas se juntan y siguen en <span class="cm-m cm-ref" aria-hidden="true">6</span><span class="cm-sr">paso 6</span>.</p>
 <p><span class="cm-m" aria-hidden="true">6</span><span class="cm-sr">Paso 6. </span><strong>Columnas.</strong> Pasa a la columna siguiente y vuelve a <span class="cm-m cm-ref" aria-hidden="true">4</span><span class="cm-sr">paso 4</span>. Cuando <span class="cm-m cm-ref" aria-hidden="true">4</span><span class="cm-sr">paso 4</span> es FALSO, se sale a <span class="cm-m cm-ref" aria-hidden="true">7</span><span class="cm-sr">paso 7</span>.</p>
-<p><span class="cm-m" aria-hidden="true">7</span><span class="cm-sr">Paso 7. </span><strong>Filas.</strong> <code>print()</code> salta de línea: se ejecuta una vez por fila, al acabar las columnas.</p>
+<p class="solo-py"><span class="cm-m" aria-hidden="true">7</span><span class="cm-sr">Paso 7. </span><strong>Filas.</strong> <code>print()</code> salta de línea: se ejecuta una vez por fila, al acabar las columnas.</p>
+<p class="solo-cpp"><span class="cm-m" aria-hidden="true">7</span><span class="cm-sr">Paso 7. </span><strong>Filas.</strong> <code>cout &lt;&lt; endl;</code> salta de línea: se ejecuta una vez por fila, al acabar las columnas.</p>
 <p><span class="cm-m" aria-hidden="true">8</span><span class="cm-sr">Paso 8. </span><strong>Filas.</strong> Pasa a la fila siguiente y vuelve a <span class="cm-m cm-ref" aria-hidden="true">2</span><span class="cm-sr">paso 2</span>. Cuando <span class="cm-m cm-ref" aria-hidden="true">2</span><span class="cm-sr">paso 2</span> es FALSO, el programa termina.</p>
 </div>
 </div>
 <div class="columna figura-fija">
 <div class="figura-pegada">
 <figure class="diagrama fd-centro" data-diagrama="data-diagrama">
-<svg class="vertical" viewBox="0 0 660 843.0" role="img" aria-label="Diagrama de flujo del cuadrado hueco: los dos bucles anidados y, dentro, la llamada a es_tapa() y, si devuelve False, la llamada a es_lateral(), cada una como una caja seguida de un rombo que pregunta por lo que devuelve; con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
+<svg class="vertical solo-py" viewBox="0 0 660 843.0" role="img" aria-label="Diagrama de flujo del cuadrado hueco: los dos bucles anidados y, dentro, la llamada a es_tapa() y, si devuelve False, la llamada a es_lateral(), cada una como una caja seguida de un rombo que pregunta por lo que devuelve; con True se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
 <defs><marker id="pt-f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
 <g data-nodo="inicio">
 <rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
@@ -2795,6 +2905,125 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2)"/>
 <text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
 </svg>
+<svg class="vertical solo-cpp" viewBox="0 0 682 843.0" role="img" aria-label="Diagrama de flujo del cuadrado hueco: los dos bucles anidados y, dentro, la llamada a es_tapa() y, si devuelve false, la llamada a es_lateral(), cada una como una caja seguida de un rombo que pregunta por lo que devuelve; con true se escribe un asterisco y un espacio, y si ninguna lo devuelve, dos espacios." style="font-family:var(--fuente-texto);display:block" xml:space="preserve">
+<defs><marker id="pt-f2-cpp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--texto-suave)"/></marker></defs>
+<g data-nodo="inicio">
+<rect class="d-caja" x="270.0" y="2.0" width="120" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<text x="330" y="31.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Inicio</text>
+</g>
+<g data-nodo="af">
+<rect class="d-caja" x="220.0" y="64.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<circle cx="310.0" cy="81.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="310.0" y="86.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">1</text>
+<text x="326.0" y="86.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">filas</text>
+<text x="330" y="105.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila = 0</text>
+</g>
+<path data-de="inicio" data-a="af" d="M330,50 L330,64.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<g data-nodo="bf">
+<polygon class="d-caja" points="330,132.0 510.0,173.0 330,214.0 150.0,173.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<circle cx="310.0" cy="163.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="310.0" y="168.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">2</text>
+<text x="326.0" y="168.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">filas</text>
+<text x="330" y="187.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila &lt; total_filas</text>
+</g>
+<path data-de="af" data-a="bf" d="M330,118.0 L330,132.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="bf" data-a="ac" d="M330,214.0 L330,240.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<text x="342" y="232.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="ac">VERDADERO</text>
+<g data-nodo="ac">
+<rect class="d-caja" x="220.0" y="240.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<circle cx="292.0" cy="257.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="292.0" y="262.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">3</text>
+<text x="308.0" y="262.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
+<text x="330" y="281.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna = 0</text>
+</g>
+<g data-nodo="bc">
+<polygon class="d-caja" points="330,308.0 520.0,349.0 330,390.0 140.0,349.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<circle cx="292.0" cy="339.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="292.0" y="344.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">4</text>
+<text x="308.0" y="344.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
+<text x="330" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna &lt; total_columnas</text>
+</g>
+<path data-de="ac" data-a="bc" d="M330,294.0 L330,308.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="bc" data-a="f1" d="M330,390.0 L330,416.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<text x="342" y="408.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="f1">VERDADERO</text>
+<g data-nodo="f1">
+<rect class="d-caja" x="255.0" y="416.0" width="150" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<line x1="264.0" y1="416.0" x2="264.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
+<line x1="396.0" y1="416.0" x2="396.0" y2="466.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
+<text x="330" y="446.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">es_tapa()</text>
+</g>
+<circle cx="161.0" cy="441.0" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="161.0" y="446.0" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">5</text>
+<text x="177.0" y="446.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
+<g data-nodo="q1c">
+<polygon class="d-caja" points="480,413.0 530.0,441.0 480,469.0 430.0,441.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="480" y="446.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿true?</text>
+</g>
+<path data-de="f1" data-a="q1c" d="M405.0,441.0 L430.0,441.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<g data-nodo="f2">
+<rect class="d-caja" x="255.0" y="489.0" width="150" height="50" rx="3" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<line x1="264.0" y1="489.0" x2="264.0" y2="539.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
+<line x1="396.0" y1="489.0" x2="396.0" y2="539.0" stroke-width="2" style="stroke:var(--borde-campo, #777)"/>
+<text x="330" y="519.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">es_lateral()</text>
+</g>
+<g data-nodo="q2c">
+<polygon class="d-caja" points="480,486.0 530.0,514.0 480,542.0 430.0,514.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="480" y="519.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">¿true?</text>
+</g>
+<path data-de="f2" data-a="q2c" d="M405.0,514.0 L430.0,514.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="q1c" data-a="f2" d="M480,469.0 L480,479.0 L330,479.0 L330,489.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<text x="488" y="477.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1c" data-a="f2">FALSO</text>
+<g data-nodo="pa">
+<rect class="d-caja" x="350.0" y="612.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="440" y="642.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">cout &lt;&lt; "* ";</text>
+</g>
+<g data-nodo="pe">
+<rect class="d-caja" x="130.0" y="612.0" width="180" height="50" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<text x="220" y="642.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">cout &lt;&lt; "  ";</text>
+</g>
+<path data-de="q1c" data-a="pa" d="M530.0,441.0 L618,441.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<text x="534.0" y="433.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q1c" data-a="pa">VERDADERO</text>
+<path data-de="q2c" data-a="pa" d="M530.0,514.0 L618,514.0 L618,637.0 L530,637.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<text x="534.0" y="506.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2c" data-a="pa">VERDADERO</text>
+<path data-de="q2c" data-a="pe" d="M480,542.0 L480,552.0 L220,552.0 L220,612.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<text x="488" y="550.0" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="q2c" data-a="pe">FALSO</text>
+<g><circle cx="330" cy="684.0" r="6" style="fill:var(--texto-suave);stroke:var(--texto-suave)"/></g>
+<path data-de="pa" data-a="u" d="M440,662.0 L440,684.0 L336,684.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="pe" data-a="u" d="M220,662.0 L220,684.0 L324,684.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="u" data-a="cc" d="M330,690.0 L330,704.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<g data-nodo="cc">
+<rect class="d-caja" x="220.0" y="704.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--borde-campo, #777)"/>
+<circle cx="292.0" cy="721.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="292.0" y="726.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">6</text>
+<text x="308.0" y="726.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">columnas</text>
+<text x="330" y="745.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">columna = columna + 1</text>
+</g>
+<g data-nodo="pn">
+<rect class="d-caja" x="554.0" y="322.0" width="126" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<circle cx="579.0" cy="339.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="579.0" y="344.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">7</text>
+<text x="595.0" y="344.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">filas</text>
+<text x="617" y="363.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">cout &lt;&lt; endl;</text>
+</g>
+<g data-nodo="cf">
+<rect class="d-caja" x="220.0" y="768.0" width="220" height="54" rx="6" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<circle cx="310.0" cy="785.5" r="10" style="fill:var(--texto);stroke:none"/>
+<text x="310.0" y="790.5" font-size="15" text-anchor="middle" style="font-family:var(--fuente-texto);fill:var(--fondo);font-weight:700">8</text>
+<text x="326.0" y="790.5" font-size="15" text-anchor="start" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto-suave);white-space:pre;font-weight:700">filas</text>
+<text x="330" y="809.5" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre">fila = fila + 1</text>
+</g>
+<g data-nodo="fin">
+<rect class="d-caja" x="562.0" y="149.0" width="90" height="48" rx="24.0" stroke-width="2" style="fill:var(--superficie);stroke:var(--primario-linea)"/>
+<text x="607" y="178.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:var(--fuente-texto);fill:var(--texto);white-space:pre">Fin</text>
+</g>
+<path data-de="cc" data-a="bc" d="M220,731.0 L34,731.0 L34,349.0 L140,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="bc" data-a="pn" d="M520,349.0 L554,349.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<text x="530" y="339.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bc" data-a="pn">FALSO</text>
+<path data-de="pn" data-a="cf" d="M636,376.0 L636,795.0 L440,795.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="cf" data-a="bf" d="M220,795.0 L10,795.0 L10,173.0 L150,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<path data-de="bf" data-a="fin" d="M510,173.0 L562,173.0" fill="none" stroke-width="2" style="stroke:var(--texto-suave)" marker-end="url(#pt-f2-cpp)"/>
+<text x="535" y="163.0" font-size="15" text-anchor="middle" xml:space="preserve" style="font-family:ui-monospace,Consolas,'Courier New',monospace;fill:var(--texto);white-space:pre" data-de="bf" data-a="fin">FALSO</text>
+</svg>
 <figcaption>El algoritmo del cuadrado hueco.</figcaption>
 <div class="d-fichas" hidden="hidden">
 <div data-ficha="inicio" data-nombre="Inicio">Inicio.</div>
@@ -2812,6 +3041,8 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <div data-ficha="q1" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
 <div data-ficha="f2" data-nombre="es_lateral()">Llamada a la función.</div>
 <div data-ficha="q2" data-nombre="¿Devuelve True?">Decide con lo que devuelve.</div>
+<div data-ficha="q1c" data-nombre="¿Devuelve true?">Decide con lo que devuelve.</div>
+<div data-ficha="q2c" data-nombre="¿Devuelve true?">Decide con lo que devuelve.</div>
 </div>
 </figure>
 </div>
@@ -2821,15 +3052,19 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <div class="columnas cols-2 figura-explicada" style="--explicacion:40%">
 <div class="columna explicacion">
 <div class="exp-centro">
-<p>La función pregunta si la posición está en la fila de arriba o en la de abajo: con la (fila 4, columna 2) devuelve <code>True</code>, porque está en la última fila; con la (fila 2, columna 2), <code>False</code>, porque no está ni en la primera fila ni en la última.</p>
+<p class="solo-py">La función pregunta si la posición está en la fila de arriba o en la de abajo: con la (fila 4, columna 2) devuelve <code>True</code>, porque está en la última fila; con la (fila 2, columna 2), <code>False</code>, porque no está ni en la primera fila ni en la última.</p>
+<p class="solo-cpp">La función pregunta si la posición está en la fila de arriba o en la de abajo: con la (fila 4, columna 2) devuelve <code>true</code>, porque está en la última fila; con la (fila 2, columna 2), <code>false</code>, porque no está ni en la primera fila ni en la última.</p>
 <p><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>La función recibe la posición y el tamaño.</p>
 <p><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>Pregunta: ¿está la posición en la fila 0 o en la última?</p>
 </div>
 </div>
 <div class="columna figura-fija">
 <div class="figura-pegada">
-<div aria-label="Función es_tapa(): dos partes, la 1 y la 2" class="cm" role="group">
+<div aria-label="Función es_tapa(): dos partes, la 1 y la 2" class="cm solo-py" role="group">
 <pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">def</span> <span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano):</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># Tapa: la primera fila o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> fila == <span class="sx-n">0</span> <span class="sx-k">or</span> fila == tamano - <span class="sx-n">1</span></span></span></code></pre>
+</div>
+<div aria-label="Función es_tapa(): dos partes, la 1 y la 2" class="cm solo-cpp" role="group">
+<pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">bool</span> <span class="sx-f">es_tapa</span>(<wbr><span class="sx-k">int</span> fila, <span class="sx-k">int</span> columna, <span class="sx-k">int</span> tamano) {</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c">// Tapa: la primera fila o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> fila == <span class="sx-n">0</span> || fila == tamano - <span class="sx-n">1</span>;</span></span><span class="cm-l" style="--h:4ch">}</span></code></pre>
 </div>
 </div>
 </div>
@@ -2838,15 +3073,19 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <div class="columnas cols-2 figura-explicada" style="--explicacion:40%">
 <div class="columna explicacion">
 <div class="exp-centro">
-<p>La función pregunta si la posición está en la columna de la izquierda o en la de la derecha: con la (fila 3, columna 0) devuelve <code>True</code>, porque está en la primera columna; con la (fila 3, columna 4), <code>True</code>, porque está en la última; con la (fila 3, columna 2), <code>False</code>, porque no está en ninguna de las dos.</p>
+<p class="solo-py">La función pregunta si la posición está en la columna de la izquierda o en la de la derecha: con la (fila 3, columna 0) devuelve <code>True</code>, porque está en la primera columna; con la (fila 3, columna 4), <code>True</code>, porque está en la última; con la (fila 3, columna 2), <code>False</code>, porque no está en ninguna de las dos.</p>
+<p class="solo-cpp">La función pregunta si la posición está en la columna de la izquierda o en la de la derecha: con la (fila 3, columna 0) devuelve <code>true</code>, porque está en la primera columna; con la (fila 3, columna 4), <code>true</code>, porque está en la última; con la (fila 3, columna 2), <code>false</code>, porque no está en ninguna de las dos.</p>
 <p><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>La función recibe la misma posición y el mismo tamaño.</p>
 <p><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>Pregunta: ¿está la posición en la columna 0 o en la última?</p>
 </div>
 </div>
 <div class="columna figura-fija">
 <div class="figura-pegada">
-<div aria-label="Función es_lateral(): dos partes, la 1 y la 2" class="cm" role="group">
+<div aria-label="Función es_lateral(): dos partes, la 1 y la 2" class="cm solo-py" role="group">
 <pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">def</span> <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano):</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c"># Lateral: la primera columna o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> columna == <span class="sx-n">0</span> <span class="sx-k">or</span> columna == tamano - <span class="sx-n">1</span></span></span></code></pre>
+</div>
+<div aria-label="Función es_lateral(): dos partes, la 1 y la 2" class="cm solo-cpp" role="group">
+<pre class="cm-pre"><code><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:4ch"><span class="sx-k">bool</span> <span class="sx-f">es_lateral</span>(<wbr><span class="sx-k">int</span> fila, <span class="sx-k">int</span> columna, <span class="sx-k">int</span> tamano) {</span></span><span class="cm-l" style="--h:8ch">    <span class="sx-c">// Lateral: la primera columna o la última (se cuenta desde 0: tamano - 1).</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:8ch">    <span class="sx-k">return</span> columna == <span class="sx-n">0</span> || columna == tamano - <span class="sx-n">1</span>;</span></span><span class="cm-l" style="--h:4ch">}</span></code></pre>
 </div>
 </div>
 </div>
@@ -2855,22 +3094,27 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <div class="columnas cols-2 figura-explicada" style="--explicacion:40%">
 <div class="columna explicacion">
 <div class="exp-centro">
-<p>Una posición se pinta si está en una tapa o en un lateral: se unen con <code>or</code>, como en <a href="#e2-razonamiento">el razonamiento</a>.</p>
-<p><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>El <code>if</code> pregunta con <code>es_tapa()</code> y <code>es_lateral()</code>, unidas con <code>or</code>.</p>
+<p class="solo-py">Una posición se pinta si está en una tapa o en un lateral: se unen con <code>or</code>, como en <a href="#e2-razonamiento">el razonamiento</a>.</p>
+<p class="solo-cpp">Una posición se pinta si está en una tapa o en un lateral: se unen con <code>||</code>, como en <a href="#e2-razonamiento">el razonamiento</a>.</p>
+<p class="solo-py"><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>El <code>if</code> pregunta con <code>es_tapa()</code> y <code>es_lateral()</code>, unidas con <code>or</code>.</p>
+<p class="solo-cpp"><span class="cm-m" aria-hidden="true">1</span><span class="cm-sr">Parte 1. </span>El <code>if</code> pregunta con <code>es_tapa()</code> y <code>es_lateral()</code>, unidas con <code>||</code>.</p>
 <p><span class="cm-m" aria-hidden="true">2</span><span class="cm-sr">Parte 2. </span>Si la respuesta es verdadera escribe <code>*</code>; si no, dos espacios.</p>
 </div>
 </div>
 <div class="columna figura-fija">
 <div class="figura-pegada">
-<div aria-label="El if: dos partes, la 1 y la 2" class="cm" role="group">
+<div aria-label="El if: dos partes, la 1 y la 2" class="cm solo-py" role="group">
 <pre class="cm-pre"><code><span class="cm-l" style="--h:12ch">        <span class="sx-c"># Se pinta si la posición está en una tapa o en un lateral.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:12ch">        <span class="sx-k">if</span> <span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano) <span class="sx-k">or</span> <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano):</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span><span class="cm-l cm-en" data-amb="4" style="--h:12ch">        <span class="sx-k">else</span>:</span><span class="cm-l cm-en" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"  "</span>, end=<span class="sx-s">""</span>)</span></span></code></pre>
+</div>
+<div aria-label="El if: dos partes, la 1 y la 2" class="cm solo-cpp" role="group">
+<pre class="cm-pre"><code><span class="cm-l" style="--h:12ch">        <span class="sx-c">// Se pinta si la posición está en una tapa o en un lateral.</span></span><span class="cm-g" role="group" aria-label="Parte 1"><span class="cm-l cm-en" data-n="1" data-amb="2" style="--h:12ch">        <span class="sx-k">if</span> (<wbr><span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano) || <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano)) {</span></span><span class="cm-g" role="group" aria-label="Parte 2"><span class="cm-l cm-en" data-n="2" style="--h:16ch">            <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span><span class="cm-l cm-en" data-amb="4" style="--h:12ch">        } <span class="sx-k">else</span> {</span><span class="cm-l cm-en" style="--h:16ch">            <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"  "</span>;</span><span class="cm-l cm-en" style="--h:12ch">        }</span></span></code></pre>
 </div>
 </div>
 </div>
 </div>
 </details><details id="e2-depurador" class="subseccion" open><summary class="subseccion-summary">El depurador</summary>
 <p>Observa cómo cada posición pasa por el <code>if</code>.</p>
-<div class="cuadricula" data-figura="cuadrado" data-modos="hueco" data-tamanos="3,4,5,6,7" data-defecto="5">
+<div class="cuadricula solo-py" data-figura="cuadrado" data-modos="hueco" data-tamanos="3,4,5,6,7" data-defecto="5">
 <div class="cuadricula-fija">
 <figure class="vertical">
 <svg viewBox="0 0 560 294" role="img" aria-label="Cuadrado hueco: cuadrícula de 5 filas y 5 columnas, con las posiciones pintadas y la parte de la figura a la que pertenece cada una">
@@ -2940,8 +3184,79 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 <pre class="cd-s-codigo"><code><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># Medidas de la figura.</span></span><span class="cd-s-l" style="--h:4ch">tamano = <span class="sx-n">5</span></span><span class="cd-s-l" style="--h:4ch">total_filas = tamano</span><span class="cd-s-l" style="--h:4ch">total_columnas = tamano</span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># es_tapa() y es_lateral(): están en el programa completo</span></span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c"># Recorre las filas de arriba abajo.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">for</span> fila <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_filas):</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c"># En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-k">for</span> columna <span class="sx-k">in</span> <span class="sx-f">range</span>(<wbr>total_columnas):</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-c"># Se pinta si la posición está en una tapa o en un lateral.</span></span><span class="cd-s-l" style="--h:12ch">        <span class="sx-k">if</span> <span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano) <span class="sx-k">or</span> <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano):</span><span class="cd-s-l" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"* "</span>, end=<span class="sx-s">""</span>)</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-k">else</span>:</span><span class="cd-s-l" style="--h:16ch">            <span class="sx-f">print</span>(<wbr><span class="sx-s">"  "</span>, end=<span class="sx-s">""</span>)</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c"># Al acabar la fila, salta a la línea siguiente.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-f">print</span>(<wbr>)</span></code></pre>
 </div>
 </div>
+<div class="cuadricula solo-cpp" data-lenguaje="cpp" data-figura="cuadrado" data-modos="hueco" data-tamanos="3,4,5,6,7" data-defecto="5">
+<div class="cuadricula-fija">
+<figure class="vertical">
+<svg viewBox="0 0 560 294" role="img" aria-label="Cuadrado hueco: cuadrícula de 5 filas y 5 columnas, con las posiciones pintadas y la parte de la figura a la que pertenece cada una">
+<text class="cd-s-num" x="192" y="20">0</text>
+<text class="cd-s-num" x="240" y="20">1</text>
+<text class="cd-s-num" x="288" y="20">2</text>
+<text class="cd-s-num" x="336" y="20">3</text>
+<text class="cd-s-num" x="384" y="20">4</text>
+<text class="cd-s-num" x="154" y="60">0</text>
+<text class="cd-s-num" x="154" y="108">1</text>
+<text class="cd-s-num" x="154" y="156">2</text>
+<text class="cd-s-num" x="154" y="204">3</text>
+<text class="cd-s-num" x="154" y="252">4</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="36" width="48" height="48" data-fila="0" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="36" width="48" height="48" data-fila="0" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="36" width="48" height="48" data-fila="0" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="36" width="48" height="48" data-fila="0" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="36" width="48" height="48" data-fila="0" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="60">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="84" width="48" height="48" data-fila="1" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="108">*</text>
+<rect class="cd-s-celda" x="216" y="84" width="48" height="48" data-fila="1" data-columna="1" data-partes="·"/>
+<text class="cd-s-letra" x="240" y="108">·</text>
+<rect class="cd-s-celda" x="264" y="84" width="48" height="48" data-fila="1" data-columna="2" data-partes="·"/>
+<text class="cd-s-letra" x="288" y="108">·</text>
+<rect class="cd-s-celda" x="312" y="84" width="48" height="48" data-fila="1" data-columna="3" data-partes="·"/>
+<text class="cd-s-letra" x="336" y="108">·</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="84" width="48" height="48" data-fila="1" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="108">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="132" width="48" height="48" data-fila="2" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="156">*</text>
+<rect class="cd-s-celda" x="216" y="132" width="48" height="48" data-fila="2" data-columna="1" data-partes="·"/>
+<text class="cd-s-letra" x="240" y="156">·</text>
+<rect class="cd-s-celda" x="264" y="132" width="48" height="48" data-fila="2" data-columna="2" data-partes="·"/>
+<text class="cd-s-letra" x="288" y="156">·</text>
+<rect class="cd-s-celda" x="312" y="132" width="48" height="48" data-fila="2" data-columna="3" data-partes="·"/>
+<text class="cd-s-letra" x="336" y="156">·</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="132" width="48" height="48" data-fila="2" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="156">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="180" width="48" height="48" data-fila="3" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="204">*</text>
+<rect class="cd-s-celda" x="216" y="180" width="48" height="48" data-fila="3" data-columna="1" data-partes="·"/>
+<text class="cd-s-letra" x="240" y="204">·</text>
+<rect class="cd-s-celda" x="264" y="180" width="48" height="48" data-fila="3" data-columna="2" data-partes="·"/>
+<text class="cd-s-letra" x="288" y="204">·</text>
+<rect class="cd-s-celda" x="312" y="180" width="48" height="48" data-fila="3" data-columna="3" data-partes="·"/>
+<text class="cd-s-letra" x="336" y="204">·</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="180" width="48" height="48" data-fila="3" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="204">*</text>
+<rect class="cd-s-celda cd-lleno" x="168" y="228" width="48" height="48" data-fila="4" data-columna="0" data-partes="*"/>
+<text class="cd-s-letra" x="192" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="216" y="228" width="48" height="48" data-fila="4" data-columna="1" data-partes="*"/>
+<text class="cd-s-letra" x="240" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="264" y="228" width="48" height="48" data-fila="4" data-columna="2" data-partes="*"/>
+<text class="cd-s-letra" x="288" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="312" y="228" width="48" height="48" data-fila="4" data-columna="3" data-partes="*"/>
+<text class="cd-s-letra" x="336" y="252">*</text>
+<rect class="cd-s-celda cd-lleno" x="360" y="228" width="48" height="48" data-fila="4" data-columna="4" data-partes="*"/>
+<text class="cd-s-letra" x="384" y="252">*</text>
+</svg>
+<figcaption>Cuadrado hueco resuelto con tamano = 5.</figcaption>
+</figure>
+<pre class="cd-s-codigo"><code><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// Medidas de la figura.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> tamano = <span class="sx-n">5</span>;</span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> total_filas = tamano;</span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">int</span> total_columnas = tamano;</span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// es_tapa() y es_lateral(): están en el programa completo</span></span><span class="cd-s-l" style="--h:4ch"><br></span><span class="cd-s-l" style="--h:4ch"><span class="sx-c">// Recorre las filas de arriba abajo.</span></span><span class="cd-s-l" style="--h:4ch"><span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> fila = <span class="sx-n">0</span>; fila &lt; total_filas; fila++) {</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c">// En cada fila, recorre las columnas de izquierda a derecha.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-k">for</span> (<wbr><span class="sx-k">int</span> columna = <span class="sx-n">0</span>; columna &lt; total_columnas; columna++) {</span><span class="cd-s-l" style="--h:12ch">        <span class="sx-c">// Se pinta si la posición está en una tapa o en un lateral.</span></span><span class="cd-s-l" style="--h:12ch">        <span class="sx-k">if</span> (<wbr><span class="sx-f">es_tapa</span>(<wbr>fila, columna, tamano) || <span class="sx-f">es_lateral</span>(<wbr>fila, columna, tamano)) {</span><span class="cd-s-l" style="--h:16ch">            <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"* "</span>;</span><span class="cd-s-l" style="--h:12ch">        } <span class="sx-k">else</span> {</span><span class="cd-s-l" style="--h:16ch">            <span class="sx-f">cout</span> &lt;&lt; <span class="sx-s">"  "</span>;</span><span class="cd-s-l" style="--h:12ch">        }</span><span class="cd-s-l" style="--h:8ch">    }</span><span class="cd-s-l" style="--h:8ch">    <span class="sx-c">// Al acabar la fila, salta a la línea siguiente.</span></span><span class="cd-s-l" style="--h:8ch">    <span class="sx-f">cout</span> &lt;&lt; <span class="sx-f">endl</span>;</span><span class="cd-s-l" style="--h:4ch">}</span></code></pre>
+</div>
+</div>
 
-<p>Para el código completo, ejecutable directamente: <a href="https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/02_cuadrado_hueco.py" class="externo" target="_blank" rel="noopener noreferrer"><code>02_cuadrado_hueco.py</code></a>, en el repositorio. Descárgalo, ejecútalo con <code>python 02_cuadrado_hueco.py</code> y cambia <code>tamano</code>.</p></details></div></details><details class="seccion" id="e3"><summary class="seccion-titulo sin-etiqueta"><h2><span class="seccion-numero">03</span> Triángulo rectángulo, ángulo recto abajo a la izquierda, relleno</h2></summary><div class="seccion-cuerpo"><details id="e3-introduccion" class="subseccion" open><summary class="subseccion-summary">Introducción</summary>
+<p class="solo-py">Para el código completo, ejecutable directamente: <a href="https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/02_cuadrado_hueco.py" class="externo" target="_blank" rel="noopener noreferrer"><code>02_cuadrado_hueco.py</code></a>, en el repositorio. Descárgalo, ejecútalo con <code>python 02_cuadrado_hueco.py</code> y cambia <code>tamano</code>.</p>
+<p class="solo-cpp">Para el código completo: <a href="https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/cpp/02_cuadrado_hueco.cpp" class="externo" target="_blank" rel="noopener noreferrer"><code>02_cuadrado_hueco.cpp</code></a>, en el repositorio. Descárgalo y cambia <code>tamano</code>.</p></details></div></details><details class="seccion" id="e3"><summary class="seccion-titulo sin-etiqueta"><h2><span class="seccion-numero">03</span> Triángulo rectángulo, ángulo recto abajo a la izquierda, relleno</h2></summary><div class="seccion-cuerpo"><details id="e3-introduccion" class="subseccion" open><summary class="subseccion-summary">Introducción</summary>
 <div class="columnas cols-2 figura-explicada" style="--explicacion:40%">
 <div class="columna explicacion">
 <div class="exp-centro">
@@ -11275,7 +11590,7 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 </div>
 
 <p>Para el código completo, ejecutable directamente: <a href="https://github.com/jumibot/TutorialesProgramacion/blob/main/lecciones/01-bucles-anidados/17_cuadrados_huecos_anidados.py" class="externo" target="_blank" rel="noopener noreferrer"><code>17_cuadrados_huecos_anidados.py</code></a>, en el repositorio. Descárgalo, ejecútalo con <code>python 17_cuadrados_huecos_anidados.py</code> y cambia <code>tamano</code>.</p></details></div></details></main>
-  <footer class="pie"><p>Bucles anidados en Python · Apuntes · Versión 0.74 · 01/12/2026</p><p>Bucles anidados en Python, by Jumi · Materiales y ejercicios para aprender a programar: github.com/jumibot/TutorialesProgramacion · Hecho con mi Software Factory para Claude Code: github.com/jumibot/SoftwareFactory</p><p class="procedencia">Generado el 01/12/2026 13:57 · fuente repaso-bucles-python.md · huella 63c5bd4a12d3 · estilo v1</p></footer>
+  <footer class="pie"><p>Bucles anidados en Python y C++ · Apuntes · Versión 0.77 · 02/12/2026</p><p>Bucles anidados en Python y C++, by Jumi · Materiales y ejercicios para aprender a programar: github.com/jumibot/TutorialesProgramacion · Hecho con mi Software Factory para Claude Code: github.com/jumibot/SoftwareFactory</p><p class="procedencia">Generado el 02/12/2026 17:40 · fuente repaso-bucles-python.md · huella 05e6e4e718cd · commit 9755229 (con cambios sin commit) · estilo v1</p></footer>
 </div>
 <script data-kit="skills/crear_documentos/assets/plegado.js">
 /* Secciones y tarjetas plegables de los documentos del generador común (skill crear_documentos).
@@ -13469,7 +13784,7 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
   window.sfActualizar = { VERSION, trabajo, piezas, planear, cambios, aplicar: ejecutar, ofrecer, aviso, irA, get porVer() { return porVer.length; }, get conectada() { return conectada; }, get pendiente() { return pendiente; } };
 })();
 </script>
-<script type="application/json" id="sf-documento">{"titulo": "Bucles anidados en Python", "tipo": "Apuntes", "version": "0.74", "tarea": "", "fuente": "repaso-bucles-python.md", "huella": "63c5bd4a12d3", "skill": "documento_vision", "alResponder": ""}</script>
+<script type="application/json" id="sf-documento">{"titulo": "Bucles anidados en Python y C++", "tipo": "Apuntes", "version": "0.77", "tarea": "", "fuente": "repaso-bucles-python.md", "huella": "05e6e4e718cd", "skill": "documento_vision", "alResponder": ""}</script>
 <script data-kit="tools/kit_documentos/comentarios.js">
 /* Comentarios en la página (kit de la SF, tarea 475): en una página conectada, Ctrl+Mayús+clic (o Cmd+Mayús+clic) sobre cualquier punto
  * abre una ventana para escribir un comentario; al enviarlo, llega a Claude por sf_proxy como un mensaje del propietario
@@ -14557,12 +14872,59 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
     return L;
   }
 
+  /* El mismo código resumido en C++ (los .cpp de la carpeta cpp/): los mismos pasos, con sus líneas de C++. Las llaves
+     de cierre y el «} else {» no son pasos, como el «else:» de Python. */
+  function lineasCpp(fig, modo, t) {
+    var m = fig[modo], L = [];
+    function add(texto, tipo, paso) { L.push({ texto: texto, tipo: tipo, paso: !!paso }); }
+    add('// ' + COMENTARIOS.medidas, 'comentario');
+    add('int ' + NOMBRES.tamano + ' = ' + t + ';', 'medida');
+    add('int ' + NOMBRES.totalFilas + ' = ' + (fig.textoFilas || NOMBRES.tamano) + ';', 'medida');
+    add('int ' + NOMBRES.totalColumnas + ' = ' + (fig.textoColumnas || NOMBRES.tamano) + ';', 'medida');
+    if (m.rc) { add('', 'blanco'); add('// ' + (m.rf ? COMENTARIOS.ejes : COMENTARIOS.eje), 'comentario'); }
+    if (m.rf) add('int ' + NOMBRES.ejeFila + ' = (' + NOMBRES.totalFilas + ' - 1) / 2;', 'medida');
+    if (m.rc) add('int ' + NOMBRES.ejeColumna + ' = (' + NOMBRES.totalColumnas + ' - 1) / 2;', 'medida');
+    add('', 'blanco');
+    var ayudas = [];
+    if (m.rf || m.rc) ayudas.push(NOMBRES.distancia + '()');
+    m.funciones.forEach(function (f) { ayudas.push(f.nombre + '()'); });
+    if (ayudas.length) {
+      var lista = ayudas.length > 1 ? ayudas.slice(0, -1).join(', ') + ' y ' + ayudas[ayudas.length - 1] : ayudas[0];
+      add('// ' + lista + ': están en el programa completo', 'comentario');
+      add('', 'blanco');
+    }
+    add('// ' + COMENTARIOS.filas, 'comentario');
+    add('for (int ' + NOMBRES.fila + ' = 0; ' + NOMBRES.fila + ' < ' + NOMBRES.totalFilas + '; ' + NOMBRES.fila + '++) {', 'for-fila', true);
+    add('    // ' + COMENTARIOS.columnas, 'comentario');
+    add('    for (int ' + NOMBRES.columna + ' = 0; ' + NOMBRES.columna + ' < ' + NOMBRES.totalColumnas + '; ' + NOMBRES.columna + '++) {', 'for-col', true);
+    if (m.rc) add('        // ' + (m.rf ? COMENTARIOS.distancias : COMENTARIOS.distancia), 'comentario');
+    if (m.rf) add('        int ' + NOMBRES.distFila + ' = ' + NOMBRES.distancia + '(' + NOMBRES.fila + ', ' + NOMBRES.ejeFila + ');', 'dist-f', true);
+    if (m.rc) add('        int ' + NOMBRES.distColumna + ' = ' + NOMBRES.distancia + '(' + NOMBRES.columna + ', ' + NOMBRES.ejeColumna + ');', 'dist-c', true);
+    if ((m.rf || m.rc) && m.funciones.length) add('', 'blanco');
+    if (m.funciones.length) {
+      var llam = m.funciones.map(function (f) { return f.nombre + '(' + f.args.join(', ') + ')'; });
+      add('        // Se pinta si la posición está en ' + (m.donde || COMENTARIOS.donde[m.funciones.map(function (f) { return f.nombre; }).join(' ')]) + '.', 'comentario');
+      add('        if (' + llam.join(m.op === 'and' ? ' && ' : ' || ') + ') {', 'if', true);
+      add('            cout << "* ";', 'print-ast', true);
+      add('        } else {', 'else');
+      add('            cout << "  ";', 'print-esp', true);
+      add('        }', 'cierre');
+    } else {
+      add('        cout << "* ";', 'print-ast', true);
+    }
+    add('    }', 'cierre');
+    add('    // ' + COMENTARIOS.linea, 'comentario');
+    add('    cout << endl;', 'print-nl', true);
+    add('}', 'cierre');
+    return L;
+  }
+
   /* Ejecuta el recorrido del programa y guarda el estado ANTES de ejecutar cada línea: la línea marcada (la siguiente), los
      valores de las variables y lo que lleva escrito la consola. Las llamadas a funciones se ejecutan de una vez. */
-  function trazar(figura, modo, t) {
+  function trazar(figura, modo, t, lenguaje) {
     var fig = FIGURAS[figura], m = fig[modo];
     var TF = fig.filas(t), TC = fig.columnas(t);
-    var L = lineasDe(fig, modo, t);
+    var L = lenguaje === 'cpp' ? lineasCpp(fig, modo, t) : lineasDe(fig, modo, t);
     var idx = {};
     L.forEach(function (l, i) { if (l.paso) idx[l.tipo] = i; });
     var datos = calcular(figura, modo, t);
@@ -14616,8 +14978,8 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
   }
 
   /* Lo que ejecuta cada paso, para compararlo con Python. */
-  function ejecuciones(figura, modo, t) {
-    var tr = trazar(figura, modo, t), out = [];
+  function ejecuciones(figura, modo, t, lenguaje) {
+    var tr = trazar(figura, modo, t, lenguaje), out = [];
     for (var i = 0; i < tr.pasos; i++) {
       out.push({ linea: tr.lineas[tr.estados[i].linea].texto, vars: tr.estados[i].vars, consola: tr.estados[i].consola, llamadas: tr.estados[i + 1].hecho.llamadas, omitidas: tr.estados[i + 1].hecho.omitidas });
     }
@@ -14646,7 +15008,7 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
   }
 
   /* Colorea una línea de Python con las clases del documento (sx-…), sin copiar su código. */
-  var RE_TOKEN = /("[^"]*")|(#.*$)|\b(for|in|if|else|or|and)\b|\b(range|print|distancia_al_eje|es_tapa|es_lateral|es_diagonal|es_perfil|es_relleno|es_base)\b|\b(\d+)\b/g;
+  var RE_TOKEN_PY = /("[^"]*")|(#.*$)|\b(for|in|if|else|or|and)\b|\b(range|print|distancia_al_eje|es_tapa|es_lateral|es_diagonal|es_perfil|es_relleno|es_base)\b|\b(\d+)\b/g;
   function conCortes(destino, s) {
     var partes = s.split('(');
     for (var i = 0; i < partes.length; i++) {
@@ -14654,8 +15016,10 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
       if (i < partes.length - 1) { destino.appendChild(document.createTextNode('(')); destino.appendChild(document.createElement('wbr')); }
     }
   }
-  function colorear(linea, destino) {
-    var ult = 0, m;
+  /* La misma regla para C++: cadenas, comentarios //, palabras reservadas, funciones y números. */
+  var RE_TOKEN_CPP = /("[^"]*")|(\/\/.*$)|\b(for|int|bool|if|else|return)\b|\b(cout|endl|distancia_al_eje|es_tapa|es_lateral|es_diagonal|es_perfil|es_relleno|es_base)\b|\b(\d+)\b/g;
+  function colorear(linea, destino, lenguaje) {
+    var ult = 0, m, RE_TOKEN = lenguaje === 'cpp' ? RE_TOKEN_CPP : RE_TOKEN_PY;
     RE_TOKEN.lastIndex = 0;
     while ((m = RE_TOKEN.exec(linea)) !== null) {
       if (m.index > ult) conCortes(destino, linea.slice(ult, m.index));
@@ -14684,8 +15048,13 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
   /* ---- El código de los cuadros no se copia: se remite al repositorio. El texto que no es código se copia como siempre. ---- */
   var CODIGO_SEL = '.cm .cm-pre, .fragmento .fr-cod, .cd-codigo, .cd-s-codigo';
   var PIEZAS_SEL = '.cm-pre, .fr-cod, .cd-codigo, .cd-s-codigo, .cm-l, .fr-l, .cd-linea, .cd-s-l';
+  /* La dirección del programa del lenguaje de la caja (la que está dentro de .solo-cpp o .solo-py) o, si la caja vale para
+     los dos, del lenguaje elegido. Si la sección aún no tiene el programa de ese lenguaje, el de Python. */
   function urlCodigo(caja) {
-    var sec = caja.closest ? caja.closest('details.seccion') : null, a = sec ? sec.querySelector('a[href$=".py"]') : null;
+    var sec = caja.closest ? caja.closest('details.seccion') : null;
+    if (!sec) return '';
+    var len = caja.closest('.solo-cpp') ? 'cpp' : (caja.closest('.solo-py') ? 'py' : lenguajeActual());
+    var a = sec.querySelector('a[href$=".' + len + '"]') || sec.querySelector('a[href$=".py"]');
     return a ? a.href : '';
   }
   var avisoEl = null, avisoTxt = null, avisoMsg = null, avisoEnl = null;
@@ -14825,6 +15194,7 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 
   function Instancia(raiz) {
     var figura = raiz.getAttribute('data-figura');
+    var lenguaje = raiz.getAttribute('data-lenguaje') === 'cpp' ? 'cpp' : 'py';
     var fig = FIGURAS[figura];
     if (!fig) return;
     var modos = (raiz.getAttribute('data-modos') || 'relleno,hueco').split(',').filter(function (m) { return fig[m]; });
@@ -14884,7 +15254,7 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
 
     function montar() {
       filas = fig.filas(tamano); cols = fig.columnas(tamano); total = filas * cols;
-      tr = trazar(figura, modo, tamano);
+      tr = trazar(figura, modo, tamano, lenguaje);
       rejilla.textContent = '';
       celdas = []; cabC = []; cabF = [];
       var hdr = el('div', 'cd-cab cd-esq', ''); hdr.setAttribute('aria-hidden', 'true'); rejilla.appendChild(hdr);
@@ -14914,7 +15284,7 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
         var cd = el('code', 'cd-texto');
         var sangria = l.texto.length - l.texto.replace(/^ +/, '').length + 4;
         cd.style.paddingLeft = sangria + 'ch'; cd.style.textIndent = '-' + sangria + 'ch';
-        colorear(l.texto, cd);
+        colorear(l.texto, cd, lenguaje);
         d.appendChild(cd);
         codigo.appendChild(d);
         lineasEls.push(d);
@@ -15281,13 +15651,62 @@ figcaption .cm-m { margin-top: -3px; margin-bottom: -3px; }      /* el pie no cr
     }
   }
 
+  /* ---- Lenguaje del código: Python o C++. Lo que solo vale para uno lleva .solo-py o .solo-cpp, y la hoja de estilos
+     oculta el otro según data-lenguaje en <html>. Sin JavaScript no hay atributo: se ve Python y no sale el selector.
+     Al abrir, Python; después, el último elegido, recordado en el navegador. ---- */
+  var LEN_CLAVE = 'bucles-anidados-lenguaje', LEN_NOMBRES = { py: 'Python', cpp: 'C++' };
+  function lenguajeActual() { return document.documentElement.getAttribute('data-lenguaje') === 'cpp' ? 'cpp' : 'py'; }
+  function lenguajeGuardado() { try { return localStorage.getItem(LEN_CLAVE) === 'cpp' ? 'cpp' : 'py'; } catch (e) { return 'py'; } }
+  function ponerLenguaje(len, guardar) {
+    document.documentElement.setAttribute('data-lenguaje', len);
+    if (guardar) { try { localStorage.setItem(LEN_CLAVE, len); } catch (e) { /* sin almacenamiento: vale para esta visita */ } }
+    document.querySelectorAll('.lenguaje-op').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lenguaje') === len ? 'true' : 'false'); });
+  }
+  /* Mientras se adapta el documento: en C++, cada sección sin nada propio de C++ lo dice al principio. */
+  function avisosLenguaje(raizDoc) {
+    var r = raizDoc && raizDoc.querySelectorAll ? raizDoc : document;
+    var secs = r.matches && r.matches('details.seccion') ? [r] : Array.prototype.slice.call(r.querySelectorAll('details.seccion'));
+    secs.forEach(function (sec) {
+      var cuerpo = sec.querySelector('.seccion-cuerpo');
+      if (!cuerpo || sec.querySelector('.solo-cpp') || cuerpo.querySelector('.lenguaje-aviso')) return;
+      var p = el('p', 'lenguaje-aviso solo-cpp', 'Esta figura aún no está en C++: su código y sus explicaciones siguen en Python.');
+      p.setAttribute('role', 'note');
+      cuerpo.insertBefore(p, cuerpo.firstChild);
+    });
+  }
+  function iniciarLenguaje() {
+    var sitio = document.querySelector('.avisos-globales');
+    if (sitio && !document.querySelector('.lenguaje-sel')) {
+      var caja = el('div', 'lenguaje-sel');
+      caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', 'Lenguaje del código');
+      caja.appendChild(el('span', 'lenguaje-etq', 'Lenguaje del código'));
+      ['py', 'cpp'].forEach(function (len) {
+        var b = boton(LEN_NOMBRES[len], 'lenguaje-op'); b.setAttribute('data-lenguaje', len);
+        b.addEventListener('click', function () { ponerLenguaje(len, true); });
+        caja.appendChild(b);
+      });
+      caja.appendChild(el('span', 'lenguaje-nota solo-cpp', 'De momento, solo las figuras 1 y 2 están en C++.'));
+      sitio.appendChild(caja);
+    }
+    avisosLenguaje(document);
+    ponerLenguaje(lenguajeGuardado(), false);
+  }
+  /* La copia guardada sale sin el selector ni los avisos (los vuelve a poner el script) y, sin JavaScript, en Python. */
+  (window.alCopiarDocumento = window.alCopiarDocumento || []).push(function (c) {
+    if (!c || !c.querySelectorAll) return;
+    c.querySelectorAll('.lenguaje-sel, .lenguaje-aviso').forEach(function (x) { x.remove(); });
+    if (c.removeAttribute) c.removeAttribute('data-lenguaje');
+    var h = c.querySelector && c.querySelector('html'); if (h) h.removeAttribute('data-lenguaje');
+  });
+  (window.sfAlActualizar = window.sfAlActualizar || []).push({ nombre: 'lenguaje', reiniciar: function (nueva) { avisosLenguaje(nueva); } });
+
   (window.sfAlActualizar = window.sfAlActualizar || []).push({ nombre: 'cuadricula', reiniciar: function (nueva) { iniciar(nueva); } });
   (window.sfAlActualizar = window.sfAlActualizar || []).push({ nombre: 'pie', reiniciar: function (nueva) { iniciarPie(nueva); } });
   (window.sfAlActualizar = window.sfAlActualizar || []).push({ nombre: 'navegacion', reiniciar: function () { iniciarNavegacion(); } });
 
   window.sfCuadricula = { calcular: calcular, trazar: trazar, ejecuciones: ejecuciones, iniciar: iniciar,
     figuras: function () { return Object.keys(FIGURAS); }, nombres: NOMBRES, ambitosSangria: ambitosSangria };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { iniciar(); iniciarNavegacion(); iniciarPie(); }); else { iniciar(); iniciarNavegacion(); iniciarPie(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { iniciarLenguaje(); iniciar(); iniciarNavegacion(); iniciarPie(); }); else { iniciarLenguaje(); iniciar(); iniciarNavegacion(); iniciarPie(); }
 })();
 
 </script>

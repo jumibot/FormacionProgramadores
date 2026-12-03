@@ -5,7 +5,7 @@ version: Versión 0.86 · 02/12/2026
 tipo: Apuntes
 destino: usuario
 herramientas: -leyenda -notas -nota-texto -nota-seccion -nota-global -nota-a-parrafo -edicion -diagramas
-pie: Bucles anidados en Python y C++, by Jumi · Materiales y ejercicios para aprender a programar: github.com/jumibot/TutorialesProgramacion · Hecho con mi Software Factory para Claude Code: github.com/jumibot/SoftwareFactory
+pie: Bucles anidados en Python y C++, by Jumi · Materiales y ejercicios para aprender a programar: github.com/jumibot/tutoriales_programacion · Hecho con mi Software Factory para Claude Code: github.com/jumibot/SoftwareFactory
 ---
 # Bucles anidados en Python y C++
 
@@ -384,10 +384,10 @@ Observa en qué orden se recorren las posiciones. ▶ marca la siguiente línea 
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`01_cuadrado_relleno.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/01_cuadrado_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 01_cuadrado_relleno.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`01_cuadrado_relleno.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/01_cuadrado_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 01_cuadrado_relleno.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`01_cuadrado_relleno.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/01_cuadrado_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`01_cuadrado_relleno.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/01_cuadrado_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Cuadrado hueco {#e2}
@@ -1024,10 +1024,10 @@ Observa cómo cada posición pasa por el `if`.
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`02_cuadrado_hueco.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/02_cuadrado_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 02_cuadrado_hueco.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`02_cuadrado_hueco.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/02_cuadrado_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 02_cuadrado_hueco.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`02_cuadrado_hueco.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/02_cuadrado_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`02_cuadrado_hueco.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/02_cuadrado_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo rectángulo, ángulo recto abajo a la izquierda, relleno {#e3}
@@ -1555,10 +1555,10 @@ Observa qué posiciones pinta cada fila.
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`03_rectangulo_abajo_izquierda_relleno.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/03_rectangulo_abajo_izquierda_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 03_rectangulo_abajo_izquierda_relleno.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`03_rectangulo_abajo_izquierda_relleno.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/03_rectangulo_abajo_izquierda_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 03_rectangulo_abajo_izquierda_relleno.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`03_rectangulo_abajo_izquierda_relleno.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/03_rectangulo_abajo_izquierda_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`03_rectangulo_abajo_izquierda_relleno.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/03_rectangulo_abajo_izquierda_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo rectángulo, ángulo recto abajo a la izquierda, hueco {#e4}
@@ -2136,10 +2136,10 @@ Observa qué posiciones pinta cada fila.
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`04_rectangulo_abajo_izquierda_hueco.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/04_rectangulo_abajo_izquierda_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 04_rectangulo_abajo_izquierda_hueco.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`04_rectangulo_abajo_izquierda_hueco.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/04_rectangulo_abajo_izquierda_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 04_rectangulo_abajo_izquierda_hueco.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`04_rectangulo_abajo_izquierda_hueco.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/04_rectangulo_abajo_izquierda_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`04_rectangulo_abajo_izquierda_hueco.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/04_rectangulo_abajo_izquierda_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo rectángulo, ángulo recto arriba a la izquierda, relleno {#e5}
@@ -2391,10 +2391,10 @@ Observa qué posiciones pinta cada fila.
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`05_rectangulo_arriba_izquierda_relleno.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/05_rectangulo_arriba_izquierda_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 05_rectangulo_arriba_izquierda_relleno.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`05_rectangulo_arriba_izquierda_relleno.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/05_rectangulo_arriba_izquierda_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 05_rectangulo_arriba_izquierda_relleno.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`05_rectangulo_arriba_izquierda_relleno.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/05_rectangulo_arriba_izquierda_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`05_rectangulo_arriba_izquierda_relleno.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/05_rectangulo_arriba_izquierda_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo rectángulo, ángulo recto arriba a la izquierda, hueco {#e6}
@@ -2633,10 +2633,10 @@ Observa qué posiciones pinta cada fila.
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`06_rectangulo_arriba_izquierda_hueco.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/06_rectangulo_arriba_izquierda_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 06_rectangulo_arriba_izquierda_hueco.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`06_rectangulo_arriba_izquierda_hueco.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/06_rectangulo_arriba_izquierda_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 06_rectangulo_arriba_izquierda_hueco.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`06_rectangulo_arriba_izquierda_hueco.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/06_rectangulo_arriba_izquierda_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`06_rectangulo_arriba_izquierda_hueco.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/06_rectangulo_arriba_izquierda_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo rectángulo, ángulo recto abajo a la derecha, relleno {#e7}
@@ -2867,10 +2867,10 @@ Observa qué posiciones pinta cada fila.
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`07_rectangulo_abajo_derecha_relleno.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/07_rectangulo_abajo_derecha_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 07_rectangulo_abajo_derecha_relleno.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`07_rectangulo_abajo_derecha_relleno.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/07_rectangulo_abajo_derecha_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 07_rectangulo_abajo_derecha_relleno.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`07_rectangulo_abajo_derecha_relleno.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/07_rectangulo_abajo_derecha_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`07_rectangulo_abajo_derecha_relleno.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/07_rectangulo_abajo_derecha_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo rectángulo, ángulo recto abajo a la derecha, hueco {#e8}
@@ -3109,10 +3109,10 @@ Observa qué posiciones pinta cada fila.
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`08_rectangulo_abajo_derecha_hueco.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/08_rectangulo_abajo_derecha_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 08_rectangulo_abajo_derecha_hueco.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`08_rectangulo_abajo_derecha_hueco.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/08_rectangulo_abajo_derecha_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 08_rectangulo_abajo_derecha_hueco.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`08_rectangulo_abajo_derecha_hueco.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/08_rectangulo_abajo_derecha_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`08_rectangulo_abajo_derecha_hueco.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/08_rectangulo_abajo_derecha_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo rectángulo, ángulo recto arriba a la derecha, relleno {#e9}
@@ -3343,10 +3343,10 @@ Observa qué posiciones pinta cada fila.
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`09_rectangulo_arriba_derecha_relleno.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/09_rectangulo_arriba_derecha_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 09_rectangulo_arriba_derecha_relleno.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`09_rectangulo_arriba_derecha_relleno.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/09_rectangulo_arriba_derecha_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 09_rectangulo_arriba_derecha_relleno.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`09_rectangulo_arriba_derecha_relleno.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/09_rectangulo_arriba_derecha_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`09_rectangulo_arriba_derecha_relleno.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/09_rectangulo_arriba_derecha_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo rectángulo, ángulo recto arriba a la derecha, hueco {#e10}
@@ -3564,10 +3564,10 @@ Observa qué posiciones pinta cada fila.
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`10_rectangulo_arriba_derecha_hueco.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/10_rectangulo_arriba_derecha_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 10_rectangulo_arriba_derecha_hueco.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`10_rectangulo_arriba_derecha_hueco.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/10_rectangulo_arriba_derecha_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 10_rectangulo_arriba_derecha_hueco.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`10_rectangulo_arriba_derecha_hueco.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/10_rectangulo_arriba_derecha_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`10_rectangulo_arriba_derecha_hueco.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/10_rectangulo_arriba_derecha_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo isósceles hacia arriba (pirámide), relleno {#e11}
@@ -4346,10 +4346,10 @@ Observa cómo las columnas que están a la misma distancia del eje se deciden ig
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`11_triangulo_isosceles_arriba_relleno.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/11_triangulo_isosceles_arriba_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 11_triangulo_isosceles_arriba_relleno.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`11_triangulo_isosceles_arriba_relleno.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/11_triangulo_isosceles_arriba_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 11_triangulo_isosceles_arriba_relleno.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`11_triangulo_isosceles_arriba_relleno.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/11_triangulo_isosceles_arriba_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`11_triangulo_isosceles_arriba_relleno.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/11_triangulo_isosceles_arriba_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo isósceles hacia arriba (pirámide), hueco {#e12}
@@ -4959,10 +4959,10 @@ Observa qué posiciones de cada fila están en el perfil y cuáles en la base. �
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`12_triangulo_isosceles_arriba_hueco.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/12_triangulo_isosceles_arriba_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 12_triangulo_isosceles_arriba_hueco.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`12_triangulo_isosceles_arriba_hueco.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/12_triangulo_isosceles_arriba_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 12_triangulo_isosceles_arriba_hueco.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`12_triangulo_isosceles_arriba_hueco.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/12_triangulo_isosceles_arriba_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`12_triangulo_isosceles_arriba_hueco.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/12_triangulo_isosceles_arriba_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo isósceles hacia abajo, relleno {#e13}
@@ -5329,10 +5329,10 @@ Observa cómo, al bajar de fila, se pintan menos distancias. «Ver la simetría�
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`13_triangulo_isosceles_abajo_relleno.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/13_triangulo_isosceles_abajo_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 13_triangulo_isosceles_abajo_relleno.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`13_triangulo_isosceles_abajo_relleno.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/13_triangulo_isosceles_abajo_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 13_triangulo_isosceles_abajo_relleno.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`13_triangulo_isosceles_abajo_relleno.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/13_triangulo_isosceles_abajo_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`13_triangulo_isosceles_abajo_relleno.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/13_triangulo_isosceles_abajo_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Triángulo isósceles hacia abajo, hueco {#e14}
@@ -5680,10 +5680,10 @@ Observa qué posiciones de cada fila están en el perfil y cuáles en la base. �
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`14_triangulo_isosceles_abajo_hueco.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/14_triangulo_isosceles_abajo_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 14_triangulo_isosceles_abajo_hueco.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`14_triangulo_isosceles_abajo_hueco.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/14_triangulo_isosceles_abajo_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 14_triangulo_isosceles_abajo_hueco.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`14_triangulo_isosceles_abajo_hueco.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/14_triangulo_isosceles_abajo_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`14_triangulo_isosceles_abajo_hueco.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/14_triangulo_isosceles_abajo_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Rombo relleno {#e15}
@@ -6576,10 +6576,10 @@ Observa cómo se decide cada posición con sus dos distancias. «Ver la simetrí
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`15_rombo_relleno.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/15_rombo_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 15_rombo_relleno.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`15_rombo_relleno.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/15_rombo_relleno.py), en el repositorio. Descárgalo, ejecútalo con `python 15_rombo_relleno.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`15_rombo_relleno.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/15_rombo_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`15_rombo_relleno.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/15_rombo_relleno.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Rombo hueco {#e16}
@@ -7308,10 +7308,10 @@ Observa cómo los cuatro lados salen de una sola pregunta. «Ver la simetría» 
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`16_rombo_hueco.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/16_rombo_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 16_rombo_hueco.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`16_rombo_hueco.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/16_rombo_hueco.py), en el repositorio. Descárgalo, ejecútalo con `python 16_rombo_hueco.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`16_rombo_hueco.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/16_rombo_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`16_rombo_hueco.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/16_rombo_hueco.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}
 
 ## Cuadrados huecos anidados {#e17}
@@ -8442,8 +8442,8 @@ Observa cómo cada posición pasa por las dos funciones. «Ver la simetría» di
 </div>
 </div>
 
-Para el código completo, ejecutable directamente: [`17_cuadrados_huecos_anidados.py`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/python/17_cuadrados_huecos_anidados.py), en el repositorio. Descárgalo, ejecútalo con `python 17_cuadrados_huecos_anidados.py` y cambia `tamano`.
+Para el código completo, ejecutable directamente: [`17_cuadrados_huecos_anidados.py`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/python/17_cuadrados_huecos_anidados.py), en el repositorio. Descárgalo, ejecútalo con `python 17_cuadrados_huecos_anidados.py` y cambia `tamano`.
 {: .solo-py}
 
-Para el código completo: [`17_cuadrados_huecos_anidados.cpp`](https://github.com/jumibot/TutorialesProgramacion/blob/main/tutoriales/01-bucles-anidados/cpp/17_cuadrados_huecos_anidados.cpp), en el repositorio. Descárgalo y cambia `tamano`.
+Para el código completo: [`17_cuadrados_huecos_anidados.cpp`](https://github.com/jumibot/tutoriales_programacion/blob/main/tutoriales/01-bucles-anidados/cpp/17_cuadrados_huecos_anidados.cpp), en el repositorio. Descárgalo y cambia `tamano`.
 {: .solo-cpp}

@@ -1062,7 +1062,7 @@
 
 
   /* ---- Pie: las dos direcciones de GitHub pasan a ser enlaces (el pie del generador solo admite texto). Se hace con el DOM y una sola vez por párrafo. ---- */
-  var PIE_DIRS = ['github.com/jumibot/TutorialesProgramacion', 'github.com/jumibot/SoftwareFactory'];
+  var PIE_DIRS = ['github.com/jumibot/tutoriales_programacion', 'github.com/jumibot/SoftwareFactory'];
   function iniciarPie(raiz) {
     var ps = (raiz && raiz.querySelectorAll ? raiz : document).querySelectorAll('p');
     Array.prototype.forEach.call(ps, function (p) {

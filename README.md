@@ -16,7 +16,7 @@ Programas cortos y comentados para quien empieza a programar. Están ordenados p
 
 1. Instala [Python 3](https://www.python.org/downloads/).
 2. Descarga los programas:
-   - **Todos:** en la [página del repositorio](https://github.com/jumibot/TutorialesProgramacion), pulsa **Code**, después **Download ZIP**, y descomprime el archivo.
+   - **Todos:** en la [página del repositorio](https://github.com/jumibot/tutoriales_programacion), pulsa **Code**, después **Download ZIP**, y descomprime el archivo.
    - **Uno solo:** abre su archivo en GitHub y pulsa el botón de descarga (**Download raw file**).
 3. Abre una terminal en la carpeta donde esté el programa y ejecútalo:
 

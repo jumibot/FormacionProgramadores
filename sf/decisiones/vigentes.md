@@ -4,6 +4,7 @@ Las decisiones que se aplican, la más reciente arriba. Las superadas están en 
 
 | Nº | Fecha | Decisión |
 | --- | --- | --- |
+| 120 | 2026-12-03 | [La carpeta del proyecto se renombra ya, sin esperar a cerrar las demás tareas](120-2026-12-03-la-carpeta-del-proyecto-se-renombra-ya-sin-esperar-a-cerrar-las-demas-tareas.md) |
 | 119 | 2026-12-02 | [Se quita la carpeta lecciones/ y el término «lecciones»: todo son tutoriales](119-2026-12-02-se-quita-la-carpeta-lecciones-y-el-termino-lecciones-todo-son-tutoriales.md) |
 | 118 | 2026-12-02 | [El estilo de los tutoriales va a una carpeta común para reutilizarlo](118-2026-12-02-el-estilo-de-los-tutoriales-va-a-una-carpeta-comun-para-reutilizarlo.md) |
 | 117 | 2026-12-02 | [En los diagramas de flujo, una llamada a función que se pregunta es un solo rombo](117-2026-12-02-en-los-diagramas-de-flujo-una-llamada-a-funcion-que-se-pregunta-es-un-solo-rombo.md) |
